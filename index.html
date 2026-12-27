@@ -244,6 +244,11 @@
       display: inline-flex;
     }
 
+    body.is-client-only:has([dir="rtl"]) .restore-studio-btn {
+      inset-inline-start: auto;
+      inset-inline-end: 0.75rem;
+    }
+
     .xray-banner {
       display: none;
       background: #0F2920;
@@ -656,56 +661,33 @@
       mask-image: linear-gradient(90deg, #000 0%, transparent 15%, transparent 85%, #000 100%);
     }
 
-    /* Gilded Shamsa & Al-Sadu Section Ornament Divider (animates outward on scroll) */
+    /* Editorial Gold Hairline Lead-in (Zero cliché AI star icons — pure architectural luxury) */
     .shamsa-divider {
       display: inline-flex;
       align-items: center;
-      gap: 0.65rem;
-      color: var(--gold);
-      margin-block-end: 0.25rem;
-    }
-
-    .is-dark .shamsa-divider {
-      color: var(--gold-light);
+      margin-block-end: 0.15rem;
     }
 
     .shamsa-divider__rule {
-      inline-size: 2.6rem;
+      inline-size: 2.5rem;
       block-size: 1px;
-      background: linear-gradient(90deg, transparent, currentColor);
-      transform-origin: right center;
+      background: var(--gold);
+      transform-origin: left center;
       transform: scaleX(0);
-      transition: transform 900ms var(--ease-royal) 120ms;
+      transition: transform 820ms var(--ease-royal) 100ms;
     }
 
-    .shamsa-divider__rule--end {
-      background: linear-gradient(90deg, currentColor, transparent);
-      transform-origin: left center;
+    .proposal-viewport[dir="rtl"] .shamsa-divider__rule {
+      transform-origin: right center;
+    }
+
+    .is-dark .shamsa-divider__rule {
+      background: var(--gold-light);
     }
 
     .is-revealed .shamsa-divider__rule,
     .shamsa-divider.is-revealed .shamsa-divider__rule {
       transform: scaleX(1);
-    }
-
-    .shamsa-divider__svg {
-      inline-size: 1.35rem;
-      block-size: 1.35rem;
-      transform: rotate(-35deg) scale(0.8);
-      transition: transform 950ms var(--ease-royal) 80ms;
-    }
-
-    .is-revealed .shamsa-divider__svg,
-    .shamsa-divider.is-revealed .shamsa-divider__svg {
-      transform: rotate(0deg) scale(1);
-    }
-
-    .shamsa-divider__diamond {
-      inline-size: 0.3rem;
-      block-size: 0.3rem;
-      background: currentColor;
-      transform: rotate(45deg);
-      opacity: 0.78;
     }
 
     .pill-arch {
@@ -1168,84 +1150,406 @@
     }
 
     /* ==========================================================================
-       BAND 2: Frameless Host Anchor (Ms. Safa ONCE) + Hairline Wishes Ledger
+       BAND 2: Royal Personal Letter + Pre-Recorded Voice Player + Stamped Seal
        ========================================================================== */
     .letter-grid {
       display: grid;
-      grid-template-columns: 17.5rem minmax(0, 1fr);
-      gap: clamp(2rem, 5.5cqi, 4.75rem);
+      grid-template-columns: 16.5rem minmax(0, 1fr);
+      gap: clamp(1.75rem, 5cqi, 4.25rem);
       align-items: start;
     }
 
     .host-column {
       display: flex;
       flex-direction: column;
-      gap: 1rem;
+      gap: 0.9rem;
     }
 
     .host-column__portrait {
       inline-size: 100%;
-      max-inline-size: 17.5rem;
+      max-inline-size: 16.5rem;
     }
 
     .host-column__name {
-      font-size: 1.8rem;
+      font-size: 1.75rem;
       color: var(--forest);
     }
 
     .host-column__title {
       color: var(--ochre);
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       font-weight: 600;
-      margin-block-start: 0.15rem;
+      margin-block-start: 0.12rem;
     }
 
     .host-column__note {
       color: var(--muted);
-      font-size: 0.93rem;
-      margin-block-start: 0.3rem;
+      font-size: 0.91rem;
+      margin-block-start: 0.25rem;
     }
 
     .letter-content {
       display: flex;
       flex-direction: column;
-      gap: 2rem;
+      gap: 1.5rem;
       min-inline-size: 0;
     }
 
-    .wishes-ledger {
+    /* Royal Parchment Personal Letter Sheet (Compact on Mobile, Stamped with Official Seal) */
+    .vs-letter-sheet {
+      position: relative;
+      background: var(--card);
+      border: 1px solid var(--line);
+      padding: 6px;
+    }
+
+    .vs-letter-sheet__inner {
+      position: relative;
+      border: 1px solid rgba(198, 161, 91, 0.42);
+      padding: clamp(1.5rem, 3.6cqi, 2.85rem);
       display: flex;
       flex-direction: column;
-      border-block-end: 1px solid var(--line);
+      gap: 1.15rem;
     }
 
-    .wish-row {
-      display: grid;
-      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
-      gap: 0.45rem 2.25rem;
-      padding-block: 1.3rem;
-      border-block-start: 1px solid var(--line);
-      align-items: baseline;
-    }
-
-    .wish-row__spoken {
+    .vs-letter-sheet__salutation {
       font-family: var(--font-h3);
-      font-size: 1.45rem;
       font-style: italic;
+      font-size: 1.42rem;
       color: var(--ochre);
-      line-height: 1.26;
+      line-height: 1.28;
     }
 
-    .proposal-viewport[lang="ar"] .wish-row__spoken {
+    .proposal-viewport[lang="ar"] .vs-letter-sheet__salutation {
       font-style: normal;
-      font-size: 1.28rem;
+      font-size: 1.32rem;
       line-height: 1.55;
     }
 
-    .wish-row__plan {
+    .vs-letter-sheet__body {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
       color: var(--ink);
-      font-size: 0.96rem;
-      line-height: 1.64;
+      font-size: 0.99rem;
+      line-height: 1.72;
+      max-inline-size: 58ch;
+    }
+
+    /* Embedded Royal Pre-Recorded Voice Letter Bar */
+    .letter-voice-bar {
+      margin-block-start: 0.35rem;
+      background: var(--forest);
+      color: var(--on-dark);
+      border: 1px solid rgba(227, 203, 148, 0.48);
+      padding: 0.85rem 1.05rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .letter-voice-bar__play {
+      inline-size: 2.65rem;
+      block-size: 2.65rem;
+      border-radius: 50%;
+      border: 1px solid var(--gold-light);
+      background: linear-gradient(135deg, #E3CB94, #C6A15B);
+      color: var(--dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      padding: 0;
+      transition: transform 200ms var(--ease-royal), background-color 200ms ease;
+    }
+
+    .letter-voice-bar__play:hover {
+      transform: scale(1.06);
+    }
+
+    .letter-voice-bar__main {
+      flex: 1 1 auto;
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.38rem;
+    }
+
+    .letter-voice-bar__meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+      font-size: 0.78rem;
+      color: var(--gold-light);
+    }
+
+    .letter-voice-bar__label {
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .letter-voice-bar__time {
+      font-variant-numeric: tabular-nums;
+      color: var(--on-dark-soft);
+      white-space: nowrap;
+      font-size: 0.74rem;
+    }
+
+    .voice-wave {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      block-size: 1.55rem;
+      cursor: pointer;
+      user-select: none;
+    }
+
+    .voice-wave__bar {
+      flex: 1 1 0;
+      min-inline-size: 2.5px;
+      block-size: var(--h, 45%);
+      background: rgba(227, 203, 148, 0.28);
+      transition: background-color 140ms ease, transform 240ms ease;
+    }
+
+    .voice-wave__bar.is-played {
+      background: var(--gold-light);
+    }
+
+    .letter-voice-bar.is-playing .voice-wave__bar.is-played {
+      background: var(--gold-bright);
+      animation: wave-breathe 920ms ease-in-out var(--wd, 0ms) infinite alternate;
+    }
+
+    @keyframes wave-breathe {
+      from { transform: scaleY(0.74); }
+      to { transform: scaleY(1.18); }
+    }
+
+    .letter-voice-bar__mute {
+      border: 1px solid rgba(227, 203, 148, 0.36);
+      background: transparent;
+      color: var(--gold-light);
+      inline-size: 2.15rem;
+      block-size: 2.15rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      padding: 0;
+    }
+
+    /* Signature Row + Official Stamped Seal (Exact Brochure Drop-and-Bounce Seal!) */
+    .vs-letter-sig {
+      position: relative;
+      margin-block-start: 0.75rem;
+      padding-block-start: 1.15rem;
+      border-block-start: 1px solid var(--line);
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1rem;
+      min-block-size: 5.25rem;
+    }
+
+    .vs-letter-sig__text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.12rem;
+    }
+
+    .vs-letter-sig__warmly {
+      font-family: var(--font-h3);
+      font-style: italic;
+      font-size: 1.18rem;
+      color: var(--muted);
+    }
+
+    .proposal-viewport[lang="ar"] .vs-letter-sig__warmly {
+      font-style: normal;
+    }
+
+    .vs-letter-sig__name {
+      font-family: var(--font-h2);
+      font-size: 1.85rem;
+      color: var(--forest);
+      line-height: 1.1;
+    }
+
+    .vs-letter-sig__role {
+      font-size: 0.82rem;
+      color: var(--ochre);
+      font-weight: 500;
+    }
+
+    /* Stamped Seal Animation (exact Brochure LetterSealStamp.tsx choreography!) */
+    .vs-seal-wrap {
+      position: relative;
+      inline-size: 7.25rem;
+      block-size: 7.25rem;
+      flex: none;
+      margin-block-start: -1.85rem;
+      pointer-events: none;
+    }
+
+    .vs-seal-ink {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(168, 118, 42, 0.38) 0%, transparent 72%);
+      opacity: 0;
+    }
+
+    .vs-seal-svg {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: contain;
+      color: #8A5C22;
+      transform: rotate(-6deg);
+      mix-blend-mode: multiply;
+    }
+
+    .vs-seal-wrap.is-waiting .vs-seal-svg {
+      opacity: 0;
+    }
+
+    .vs-seal-wrap.is-stamped .vs-seal-svg {
+      animation: vs-seal-stamp 0.92s cubic-bezier(0.3, 0.9, 0.35, 1) 0.25s both;
+    }
+
+    .vs-seal-wrap.is-stamped .vs-seal-ink {
+      animation: vs-seal-ink-ring 1.15s ease-out 0.68s both;
+    }
+
+    @keyframes vs-seal-stamp {
+      0% { opacity: 0; transform: translateY(-64px) rotate(-18deg) scale(2.25); }
+      52% { opacity: 1; transform: translateY(0) rotate(-4deg) scale(0.88); }
+      70% { transform: rotate(-8deg) scale(1.05); }
+      100% { opacity: 0.94; transform: rotate(-7deg) scale(1); }
+    }
+
+    @keyframes vs-seal-ink-ring {
+      0% { opacity: 0.85; transform: scale(0.55); }
+      100% { opacity: 0; transform: scale(1.85); }
+    }
+
+    /* Floating Autoplay Voice Pill (Unobtrusive luxury sound bar across the proposal) */
+    .voice-float-pill {
+      position: fixed;
+      inset-block-end: 1.25rem;
+      inset-inline-start: 50%;
+      transform: translateX(-50%) translateY(16px);
+      z-index: 860;
+      background: rgba(6, 42, 32, 0.94);
+      color: var(--on-dark);
+      border: 1px solid rgba(227, 203, 148, 0.58);
+      backdrop-filter: blur(10px);
+      padding: 0.45rem 0.55rem 0.45rem 0.55rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.62rem;
+      font-size: 0.8rem;
+      max-inline-size: calc(100vw - 2rem);
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+      transition: opacity 280ms var(--ease-royal), transform 340ms var(--ease-royal), visibility 0s linear 280ms;
+    }
+
+    .voice-float-pill.is-visible {
+      opacity: 1;
+      visibility: visible;
+      pointer-events: auto;
+      transform: translateX(-50%) translateY(0);
+      transition: opacity 320ms var(--ease-royal), transform 380ms var(--ease-royal), visibility 0s linear 0s;
+    }
+
+    .voice-float-pill__btn {
+      inline-size: 2rem;
+      block-size: 2rem;
+      border-radius: 50%;
+      border: 0;
+      background: var(--gold);
+      color: var(--dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex: none;
+      padding: 0;
+    }
+
+    .voice-float-pill__text {
+      color: var(--gold-light);
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .voice-float-pill__eq {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 2px;
+      block-size: 12px;
+      flex: none;
+    }
+
+    .voice-float-pill__eq i {
+      display: block;
+      inline-size: 2px;
+      block-size: 4px;
+      background: var(--gold-bright);
+    }
+
+    .voice-float-pill.is-playing .voice-float-pill__eq i:nth-child(1) { animation: eq-bounce 520ms ease-in-out infinite alternate; }
+    .voice-float-pill.is-playing .voice-float-pill__eq i:nth-child(2) { animation: eq-bounce 440ms ease-in-out 140ms infinite alternate; }
+    .voice-float-pill.is-playing .voice-float-pill__eq i:nth-child(3) { animation: eq-bounce 580ms ease-in-out 260ms infinite alternate; }
+
+    @keyframes eq-bounce {
+      from { block-size: 3px; }
+      to { block-size: 12px; }
+    }
+
+    .voice-float-pill__close {
+      border: 0;
+      background: transparent;
+      color: var(--on-dark-soft);
+      cursor: pointer;
+      padding: 0.2rem 0.4rem;
+      font-size: 0.85rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 640px) {
+      .restore-studio-btn {
+        inset-block-start: 0.42rem;
+        inset-block-end: auto;
+        inset-inline-start: 0.5rem;
+        padding: 0.24rem 0.55rem;
+        font-size: 0.66rem;
+        opacity: 0.72;
+      }
+
+      .voice-float-pill {
+        inset-block-end: 0.8rem;
+        inset-inline-start: 0.75rem;
+        inset-inline-end: 5.1rem;
+        transform: translateY(16px);
+        max-inline-size: none;
+      }
+
+      .voice-float-pill.is-visible {
+        transform: translateY(0);
+      }
     }
 
     /* ==========================================================================
@@ -1716,7 +2020,7 @@
     }
 
     /* ==========================================================================
-       BAND 4: "The day follows your prayers" — Visual Arch Moments (#062A20)
+       BAND 4: Signature Trip Highlights for Gulf Families (#062A20)
        ========================================================================== */
     .prayer-head {
       display: flex;
@@ -1744,21 +2048,30 @@
       aspect-ratio: 4 / 5;
     }
 
-    .prayer-card__title {
-      font-size: 1.48rem;
-      color: var(--gold-light);
+    .prayer-card__kicker {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-block-end: 0.15rem;
     }
 
-    .prayer-card__time {
+    .proposal-viewport[lang="ar"] .prayer-card__kicker {
       font-size: 0.78rem;
-      color: var(--on-dark-soft);
-      font-variant-numeric: tabular-nums;
-      letter-spacing: 0.06em;
+      letter-spacing: 0;
+      text-transform: none;
+    }
+
+    .prayer-card__title {
+      font-size: 1.42rem;
+      color: var(--gold-light);
+      line-height: 1.18;
     }
 
     .prayer-card__txt {
       color: var(--on-dark-muted);
-      font-size: 0.91rem;
+      font-size: 0.9rem;
       line-height: 1.58;
     }
 
@@ -3019,8 +3332,37 @@
       }
 
       .host-column__portrait {
-        inline-size: 7rem;
+        inline-size: 6.5rem;
         flex: none;
+      }
+
+      .vs-letter-sheet__inner {
+        padding: 1.35rem 1.15rem 1.45rem;
+      }
+
+      .vs-seal-wrap {
+        inline-size: 5.75rem;
+        block-size: 5.75rem;
+        margin-block-start: -1rem;
+      }
+
+      .voice-float-pill {
+        inset-block-end: 0.75rem;
+        inset-inline-start: 0.75rem;
+        inset-inline-end: 5rem;
+        transform: translateY(16px);
+        max-inline-size: none;
+      }
+
+      .voice-float-pill.is-visible {
+        transform: translateY(0);
+      }
+
+      .restore-studio-btn {
+        inset-block-start: 0.55rem;
+        inset-block-end: auto;
+        inset-inline-start: 0.55rem;
+        opacity: 0.75;
       }
 
       .ledger-day__head {
@@ -3171,26 +3513,17 @@
 
   <script>
     /* ==========================================================================
-       Authentic Arabian SVG Ornaments (Shamsa Medallion & Khatam Brass Corner)
+       Restrained Architectural Hairline & Classical Engraving Corner Brackets
        ========================================================================== */
     const SHAMSA_DIVIDER_HTML = `
       <div class="shamsa-divider" data-reveal="up" aria-hidden="true">
         <span class="shamsa-divider__rule"></span>
-        <span class="shamsa-divider__diamond"></span>
-        <svg class="shamsa-divider__svg" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.15">
-          <polygon points="16,2 19.6,10.2 28.5,7.5 23.4,15 30,21 21,21.5 18.8,30 16,23.5 13.2,30 11,21.5 2,21 8.6,15 3.5,7.5 12.4,10.2" fill="currentColor" fill-opacity="0.14"/>
-          <circle cx="16" cy="16" r="4.2"/>
-          <circle cx="16" cy="16" r="1.4" fill="currentColor"/>
-        </svg>
-        <span class="shamsa-divider__diamond"></span>
-        <span class="shamsa-divider__rule shamsa-divider__rule--end"></span>
       </div>`;
 
     const KHATAM_CORNER_SVG = `
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
-        <path d="M2 22V6C2 3.8 3.8 2 6 2H22"/>
-        <path d="M6 16V8C6 6.9 6.9 6 8 6H16"/>
-        <polygon points="10,10 13,8 15,10 13,13 10,15 8,13" fill="currentColor" fill-opacity="0.35"/>
+      <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
+        <path d="M1 19V1H19"/>
+        <path d="M5 13V5H13" stroke-opacity="0.62"/>
       </svg>`;
 
     /* ==========================================================================
@@ -3221,12 +3554,16 @@
           partyLabel: "3 adults, 3 children"
         },
         narrative: {
-          journeyOverviewTitle: "You told me four things. | I planned around them.",
-          letterBody2:
-            "“My mother tires easily.” — No road journey over two and a half hours, and a quiet afternoon rest hour built into every day.\n\n" +
-            "“We never know what is halal.” — Every kitchen is checked ahead, so you know what is served before you sit down.\n\n" +
-            "“The children need more than temples.” — Over-sea cable car, Golden Bridge, a safari morning by buggy, and three nights by the beach.\n\n" +
-            "“We want our privacy.” — Your own vehicle and driver, connecting suites, walled pool villas, and screened family tables.",
+          journeyOverviewTitle: "A personal note | for your family",
+          letterSalutation: "Assalamu alaikum, Al Mansouri family,",
+          letterBody1:
+            "I arranged this private ten-day journey around what matters most to your family: gentle drives with a quiet afternoon rest hour for your mother, walled beachfront pool villas for complete privacy, verified halal kitchens at every stop, and moments the children will talk about all year.\n\n" +
+            "Take your time looking through — every stay, meal, and timing can still bend around how you wish to rest.",
+          letterSignoff: "Warmly from Hanoi,",
+          voiceAudioUrl: "./vietnam-safar-mockup-assets/voice-letter-en.mp3",
+          voiceLabel: "Voice letter from Ms. Safa",
+          voicePlayingLabel: "Ms. Safa is reading your letter",
+          voiceUnlockLabel: "Tap anywhere to hear Ms. Safa’s voice letter",
           licenceTitle: "International tour operator licence",
           licenceCode: "48-243/2023/TCDL-GP LHQT",
           licenceMeta1: "Issued in 2023 by the Vietnam National Administration of Tourism to Discovery Asia Travel Group JSC (DIAS Travel Group).",
@@ -3302,15 +3639,15 @@
           ]
         },
         itinerary: {
-          prayerEyebrow: "Friday 26 March · Hanoi",
-          rhythmTitle: "The day follows | your prayers",
-          rhythmLead: "Every evening, we send the next day to your phone like this — timing bends around prayer and family rest.",
-          rhythmMoments: [
-            { time: "08:30", label: "After Fajr", txt: "Slow breakfast at the hotel while Hoan Kiem Lake is still quiet.", img: "./assets/ha-noi/hanoi1.jpg", alt: "Golden dawn over Hoan Kiem Lake" },
-            { time: "09:45", label: "Mid-morning", txt: "Old Quarter by private cyclo while the streets stay shaded for grandmother.", img: "./vietnam-safar-mockup-assets/stop-hanoi.webp", alt: "Shaded morning street in Hanoi" },
-            { time: "12:02", label: "Dhuhr", txt: "Friday prayer at Al-Noor Mosque. Your car waits outside for private halal lunch.", img: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", alt: "Pullman Hanoi arrival court" },
-            { time: "15:27", label: "After Asr", txt: "Prayer mats and qibla ready in your suite. Quiet rest hour, then water puppets.", img: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", alt: "Calm suite interior prepared for rest" },
-            { time: "18:09", label: "After Maghrib", txt: "Maghrib and Isha unhurried, then a family halal dinner overlooking the water.", img: "./assets/quang-nam/hoian2.jpg", alt: "Warm evening lanterns by calm water" }
+          highlightsEyebrow: "Signature highlights · Crafted for Gulf families",
+          highlightsTitle: "Moments chosen | for your family",
+          highlightsLead: "Five highlights at the heart of this journey — complete privacy where it matters, effortless joy across three generations.",
+          highlights: [
+            { place: "Da Nang & Phu Quoc", title: "Walled Beachfront Pool Villas", txt: "Complete privacy for swimming with zero onlookers, plus a quiet ground-floor suite ready for grandmother.", img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", alt: "Secluded beachfront villa palm coastline" },
+            { place: "Ha Long Bay", title: "A Yacht on Calm Emerald Water", txt: "Wake to limestone peaks from private balcony suites — or charter the entire yacht — with a dedicated halal galley.", img: "./vietnam-safar-mockup-assets/stop-halong.webp", alt: "Emerald waters and limestone karst in Ha Long Bay" },
+            { place: "Ba Na & Phu Quoc", title: "Above the Clouds & Coral Sea", txt: "Private-cabin cable cars to the cool Golden Bridge and turquoise Hon Thom, plus golden-hour portraits at Kiss Bridge.", img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", alt: "Turquoise Phu Quoc bay from above" },
+            { place: "Phu Quoc & Hoi An", title: "Safari by Buggy & Dusk Lanterns", txt: "Giraffe feeding in a private electric buggy with zero long walks in the sun, and serene lantern-lit streets after Maghrib.", img: "./assets/quang-nam/hoian2.jpg", alt: "Lanterns glowing along Hoi An river at dusk" },
+            { place: "Every City", title: "Halal & Prayer, Ready Ahead", txt: "Friday prayer at Hanoi’s Al-Noor Mosque, prayer mats and qibla set in every suite, and alcohol-free verified kitchens.", img: "./assets/ha-noi/hanoi1.jpg", alt: "Golden sunrise light over Hoan Kiem Lake in Hanoi" }
           ],
           ledgerTitle: "Day-by-day | itinerary",
           ledgerLead: "Open any day to see the rhythm, overnight stay, and dining plan. Timing bends around flights, prayer, and rest.",
@@ -3521,12 +3858,16 @@
           partyLabel: "3 بالغين و3 أطفال"
         },
         narrative: {
-          journeyOverviewTitle: "أخبرتموني بأربعة أمور، | وعليها بنيتُ الرحلة.",
-          letterBody2:
-            "«والدتي تتعب بسرعة.» — لا يزيد أي انتقال بالسيارة على ساعتين ونصف، وفي كل عصر ساعة راحة هادئة في الفندق.\n\n" +
-            "«لا نعرف أبداً ما هو الحلال.» — نتحقق من كل مطبخ مسبقاً لتعرفوا ما يُقدَّم قبل أن تجلسوا.\n\n" +
-            "«الأطفال يحتاجون أكثر من المعابد.» — تلفريك فوق البحر، والجسر الذهبي، وصباح سفاري بعربة كهربائية، وثلاث ليالٍ على الشاطئ.\n\n" +
-            "«نريد خصوصيتنا.» — سيارة وسائق لكم وحدكم، وأجنحة متصلة، وفلل مسوّرة بمسبح خاص، وطاولات عائلية معزولة.",
+          journeyOverviewTitle: "رسالة خاصة | لعائلتكم الكريمة",
+          letterSalutation: "السلام عليكم عائلة المنصوري الكرام،",
+          letterBody1:
+            "أعددتُ لكم هذه الرحلة الخاصة بعناية لتناسب عائلتكم تماماً: تنقلات قصيرة وساعة راحة هادئة للوالدة، وفلل شاطئية مسوّرة بمسبح خاص لخصوصيتكم التامة، ومطابخ حلال موثّقة في كل محطة، ولحظات جميلة يتحدث عنها الأطفال طوال العام.\n\n" +
+            "تصفّحوا البرنامج على مهلكم — فكل فندق ووجبة وتوقيت يبقى مرناً وفق ما يريحكم.",
+          letterSignoff: "مع خالص التحية من هانوي،",
+          voiceAudioUrl: "./vietnam-safar-mockup-assets/voice-letter-ar.mp3",
+          voiceLabel: "رسالة صوتية من الأستاذة صفا",
+          voicePlayingLabel: "الأستاذة صفا تقرأ رسالتكم",
+          voiceUnlockLabel: "اضغطوا في أي مكان للاستماع لرسالة الأستاذة صفا",
           licenceTitle: "ترخيص منظّم الرحلات الدولية",
           licenceCode: "48-243/2023/TCDL-GP LHQT",
           licenceMeta1: "صادر عام 2023 عن الهيئة الوطنية للسياحة في فيتنام لصالح مجموعة Discovery Asia Travel Group (DIAS Travel Group).",
@@ -3564,15 +3905,15 @@
           ]
         },
         itinerary: {
-          prayerEyebrow: "الجمعة 26 مارس · هانوي",
-          rhythmTitle: "اليوم يدور | حول صلاتكم",
-          rhythmLead: "كل مساء نرسل لكم برنامج اليوم التالي على هاتفكم بهذه البساطة، مع مرونة كاملة حول الصلاة والراحة.",
-          rhythmMoments: [
-            { time: "08:30", label: "بعد الفجر", txt: "إفطار هادئ في الفندق بينما بحيرة هوان كيم لا تزال ساكنة.", img: "./assets/ha-noi/hanoi1.jpg", alt: "شروق هادئ فوق بحيرة هوان كيم" },
-            { time: "09:45", label: "الضحى", txt: "الحي القديم بسيكلو خاص في الظل لتستمتع الجدة بالهواء اللطيف.", img: "./vietnam-safar-mockup-assets/stop-hanoi.webp", alt: "شوارع هانوي المظللة صباحاً" },
-            { time: "12:02", label: "الظهر", txt: "صلاة الجمعة في مسجد النور، والسيارة بانتظاركم لغداء حلال في غرفة خاصة.", img: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", alt: "مدخل فندق بولمان هانوي" },
-            { time: "15:27", label: "بعد العصر", txt: "السجاد واتجاه القبلة جاهزان في الجناح، وساعة راحة ثم دمى الماء للأطفال.", img: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", alt: "جناح هادئ لراحة العائلة" },
-            { time: "18:09", label: "بعد المغرب", txt: "المغرب والعشاء دون استعجال، يليه عشاء عائلي حلال على ضفاف الماء.", img: "./assets/quang-nam/hoian2.jpg", alt: "فوانيس دافئة على الماء مساءً" }
+          highlightsEyebrow: "أبرز محطات رحلتكم · مصممة لعائلات الخليج",
+          highlightsTitle: "لحظات مختارة | لعائلتكم",
+          highlightsLead: "خمس تجارب مميزة في قلب هذه الرحلة — خصوصية تامة حيث تهمكم، وبهجة مريحة لثلاثة أجيال.",
+          highlights: [
+            { place: "دا نانغ وفو كوك", title: "فلل شاطئية مسوّرة بمسبح خاص", txt: "خصوصية كاملة للسباحة بعيداً عن الأنظار، مع جناح أرضي مريح ومجهّز للوالدة.", img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", alt: "شاطئ هادئ وفلل شاطئية خاصة" },
+            { place: "خليج ها لونغ", title: "يخت خاص فوق المياه الزمردية", txt: "إطلالة هادئة على الجزر الكلسية من أجنحة بشرفات أو يخت كامل لعائلتكم، مع مطبخ حلال مخصص.", img: "./vietnam-safar-mockup-assets/stop-halong.webp", alt: "مياه خليج ها لونغ الزمردية الهادئة" },
+            { place: "با نا وفو كوك", title: "فوق الغيوم وفوق البحر الفيروزي", txt: "تلفريك خاص إلى الجسر الذهبي البارد وجزيرة هون ثوم، وصور غروب عائلية عند كيس بريدج.", img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", alt: "مشهد خليج فو كوك الفيروزي من الأعلى" },
+            { place: "فو كوك وهوي آن", title: "سفاري بعربة خاصة وفوانيس المساء", txt: "إطعام الزرافات بعربة كهربائية مريحة دون مشي في الحر، وأمسية فوانيس هادئة بعد المغرب.", img: "./assets/quang-nam/hoian2.jpg", alt: "فوانيس هوي آن الدافئة على ضفاف النهر" },
+            { place: "في كل وجهة", title: "الحلال والصلاة مرتّبان مسبقاً", txt: "صلاة الجمعة في مسجد النور بهانوي، وسجاد الصلاة والقبلة في كل جناح، ومطابخ حلال دون كحول.", img: "./assets/ha-noi/hanoi1.jpg", alt: "شروق هادئ فوق بحيرة هوان كيم في هانوي" }
           ],
           ledgerTitle: "تفاصيل الرحلة | يوماً بيوم",
           ledgerLead: "افتحوا أي يوم للاطلاع على الإيقاع والإقامة وترتيبات الطعام. المواعيد مرنة حول الطيران والصلاة.",
@@ -4353,7 +4694,6 @@
       root.setAttribute("lang", state.lang);
       root.setAttribute("dir", isAr ? "rtl" : "ltr");
 
-      const pairs = parsePairs(doc.narrative.letterBody2);
       const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[1];
       const depMinor = Math.round(opt.groupTotalAmountMinor * (doc.pricing.depositPercent / 100));
       const balMinor = opt.groupTotalAmountMinor - depMinor;
@@ -4445,24 +4785,12 @@
                         <stop offset="100%" stop-color="#E7CF97"/>
                       </linearGradient>
                     </defs>
-                    <!-- Outer Rectangular Architectural Framing Hairline -->
-                    <rect x="4" y="4" width="392" height="462" stroke="url(#archGold)" stroke-opacity="0.28" stroke-width="1"/>
-                    <!-- Symmetrical Carved Islimi Arabesque Corner Spandrels -->
-                    <g class="spandrel-bloom" stroke="url(#archGold)" stroke-opacity="0.72" stroke-width="1.05" fill="url(#archGold)" fill-opacity="0.12">
-                      <!-- Left Spandrel Arabesque Vine & Rosette -->
-                      <path d="M 16,16 C 48,16 74,26 98,42 C 70,36 44,44 26,64 C 20,74 16,90 16,110 C 16,74 28,48 52,32 C 36,30 22,36 16,48 Z"/>
-                      <circle cx="34" cy="34" r="5"/>
-                      <circle cx="34" cy="34" r="1.8" fill="#F6E6BD"/>
-                      <path d="M 54,20 Q 74,18 90,28" fill="none"/>
-                      <path d="M 20,66 Q 18,86 28,104" fill="none"/>
-                      <!-- Right Spandrel Mirrored Arabesque Vine & Rosette -->
-                      <path d="M 384,16 C 352,16 326,26 302,42 C 330,36 356,44 374,64 C 380,74 384,90 384,110 C 384,74 372,48 348,32 C 364,30 378,36 384,48 Z"/>
-                      <circle cx="366" cy="34" r="5"/>
-                      <circle cx="366" cy="34" r="1.8" fill="#F6E6BD"/>
-                      <path d="M 346,20 Q 326,18 310,28" fill="none"/>
-                      <path d="M 380,66 Q 382,86 372,104" fill="none"/>
-                      <!-- Apex Shamsa Finial Jewel -->
-                      <polygon points="200,1 204,7 200,13 196,7" fill="#F6E6BD" fill-opacity="0.85" stroke="none"/>
+                    <!-- Outer Rectangular Architectural Framing Hairline & Fine Corner Ticks -->
+                    <rect x="4" y="4" width="392" height="462" stroke="url(#archGold)" stroke-opacity="0.24" stroke-width="1"/>
+                    <g class="spandrel-bloom" stroke="url(#archGold)" stroke-opacity="0.65" stroke-width="1">
+                      <path d="M 12,34 V 12 H 34" fill="none"/>
+                      <path d="M 388,34 V 12 H 366" fill="none"/>
+                      <polygon points="200,1 203.5,6.5 200,12 196.5,6.5" fill="#F6E6BD" fill-opacity="0.82" stroke="none"/>
                     </g>
                     <!-- Animated Self-Drawing Double Concentric Ogee Arch -->
                     <path class="arch-draw" d="M 4,466 L 4,160 C 4,93 58,65 122,42 C 162,27 185,14 200,3 C 215,14 238,27 278,42 C 342,65 396,93 396,160 L 396,466 Z" stroke="url(#archGold)" stroke-opacity="0.88" stroke-width="1.35" />
@@ -4474,7 +4802,7 @@
           </div>
         </header>
 
-        <!-- BAND 2: Frameless Host Anchor (Ms. Safa ONCE) + Hairline Spoken-Wishes Ledger -->
+        <!-- BAND 2: Royal Personal Letter + Pre-Recorded Voice Note + Stamped Official Seal -->
         <section id="letter" class="band band--paper">
           <div class="mashrabiya-light" aria-hidden="true"></div>
           <div class="wrap letter-grid">
@@ -4494,14 +4822,53 @@
                 <h2 class="section-title" data-field="/narrative/journeyOverviewTitle">${splitHeadline(doc.narrative.journeyOverviewTitle)}</h2>
               </div>
 
-              <div class="wishes-ledger" data-field="/narrative/letterBody2">
-                ${pairs.map((p, i) => `
-                  <div class="wish-row" data-reveal="start" style="--d: ${i * 85}ms;">
-                    <p class="wish-row__spoken">${esc(p.q)}</p>
-                    <p class="wish-row__plan">${esc(p.a)}</p>
+              <article class="vs-letter-sheet" data-reveal="up" style="--d: 90ms;">
+                <span class="licence-corner licence-corner--tl">${KHATAM_CORNER_SVG}</span>
+                <span class="licence-corner licence-corner--tr">${KHATAM_CORNER_SVG}</span>
+                <span class="licence-corner licence-corner--bl">${KHATAM_CORNER_SVG}</span>
+                <span class="licence-corner licence-corner--br">${KHATAM_CORNER_SVG}</span>
+
+                <div class="vs-letter-sheet__inner">
+                  <p class="vs-letter-sheet__salutation">${esc(doc.narrative.letterSalutation)}</p>
+                  <div class="vs-letter-sheet__body" data-field="/narrative/letterBody1">
+                    ${doc.narrative.letterBody1.split(/\n\s*\n/).map((para) => `<p>${esc(para.trim())}</p>`).join("")}
                   </div>
-                `).join("")}
-              </div>
+
+                  <!-- Pre-recorded Voice Note Player synced to this exact letter (autoplays on open) -->
+                  <div class="letter-voice-bar" id="letter-voice-bar" data-field="/designer/voiceNoteUrl">
+                    <button type="button" class="letter-voice-bar__play" id="btn-voice-toggle" aria-label="Play or pause Ms. Safa voice letter">
+                      <span id="voice-play-icon">▶</span>
+                    </button>
+                    <div class="letter-voice-bar__main">
+                      <div class="letter-voice-bar__meta">
+                        <span class="letter-voice-bar__label" id="voice-bar-label">${esc(doc.narrative.voiceLabel)}</span>
+                        <span class="letter-voice-bar__time" id="voice-bar-time"><bdi dir="ltr">0:00 / 0:24</bdi></span>
+                      </div>
+                      <div class="voice-wave" id="voice-wave" role="slider" aria-label="Voice letter playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                        ${[34,62,48,84,56,96,70,42,88,64,78,46,92,58,74,40,86,52,68,36].map((h, idx) =>
+                          `<span class="voice-wave__bar" data-bar-idx="${idx}" style="--h:${h}%;--wd:${(idx % 5) * 110}ms;"></span>`
+                        ).join("")}
+                      </div>
+                    </div>
+                    <button type="button" class="letter-voice-bar__mute" id="btn-voice-mute" aria-label="Mute or unmute voice">
+                      <span id="voice-mute-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+                    </button>
+                  </div>
+
+                  <!-- Signature & Animated Stamped Vietnam Safar Seal -->
+                  <div class="vs-letter-sig">
+                    <div class="vs-letter-sig__text">
+                      <span class="vs-letter-sig__warmly">${esc(doc.narrative.letterSignoff)}</span>
+                      <span class="vs-letter-sig__name">${esc(doc.hosts[0].name)}</span>
+                      <span class="vs-letter-sig__role">${esc(doc.hosts[0].role)}</span>
+                    </div>
+                    <span class="vs-seal-wrap" id="vs-letter-seal" aria-label="Official Vietnam Safar Seal">
+                      <span class="vs-seal-ink" aria-hidden="true"></span>
+                      <img class="vs-seal-svg" src="./vietnam-safar-mockup-assets/vietnam-safar-seal.svg" alt="" aria-hidden="true" width="220" height="220" />
+                    </span>
+                  </div>
+                </div>
+              </article>
             </div>
           </div>
         </section>
@@ -4568,30 +4935,30 @@
           </div>
         </section>
 
-        <!-- BAND 4: "The day follows your prayers" — Staggered Visual Arch Wave (#062A20) -->
-        <section id="prayer-rhythm" class="band band--dark is-dark">
+        <!-- BAND 4: Signature Trip Highlights Crafted for Gulf Families (#062A20) -->
+        <section id="trip-highlights" class="band band--dark is-dark">
           <div class="mashrabiya-edges" aria-hidden="true"></div>
           <div class="wrap">
             <div class="prayer-head">
               <div class="section-head" data-reveal="up">
                 ${SHAMSA_DIVIDER_HTML}
-                <p class="eyebrow">${esc(doc.itinerary.prayerEyebrow)}</p>
-                <h2 class="section-title" data-field="/itinerary/title">${splitHeadline(doc.itinerary.rhythmTitle)}</h2>
+                <p class="eyebrow">${esc(doc.itinerary.highlightsEyebrow)}</p>
+                <h2 class="section-title" data-field="/itinerary/title">${splitHeadline(doc.itinerary.highlightsTitle)}</h2>
               </div>
-              <p class="section-lede" data-reveal="end" style="--d: 100ms;" data-field="/itinerary/description">${esc(doc.itinerary.rhythmLead)}</p>
+              <p class="section-lede" data-reveal="end" style="--d: 100ms;" data-field="/itinerary/description">${esc(doc.itinerary.highlightsLead)}</p>
             </div>
 
-            <div class="prayer-moments" data-field="/itinerary/days/1/schedule">
-              ${doc.itinerary.rhythmMoments.map((m, i) => `
+            <div class="prayer-moments" data-field="/route/staySegments">
+              ${doc.itinerary.highlights.map((h, i) => `
                 <article class="prayer-card" data-reveal="up" style="--d: ${i * 80}ms;">
                   <div class="pill-arch prayer-card__arch">
-                    <img src="${esc(m.img)}" alt="${esc(m.alt)}" loading="lazy" />
+                    <img src="${esc(h.img)}" alt="${esc(h.alt)}" loading="lazy" />
                   </div>
                   <div>
-                    <h3 class="prayer-card__title">${esc(m.label)}</h3>
-                    <p class="prayer-card__time"><bdi dir="ltr">${esc(m.time)}</bdi></p>
+                    <p class="prayer-card__kicker">${esc(h.place)}</p>
+                    <h3 class="prayer-card__title">${esc(h.title)}</h3>
                   </div>
-                  <p class="prayer-card__txt">${esc(m.txt)}</p>
+                  <p class="prayer-card__txt">${esc(h.txt)}</p>
                 </article>
               `).join("")}
             </div>
@@ -4921,12 +5288,186 @@
         <button type="button" class="voice-fab" data-open-dialog aria-label="${esc(doc.ui.dialogTitle)}" title="${esc(doc.ui.dialogTitle)}">
           ${MIC_SVG}
         </button>
+
+        <!-- Floating Autoplay Voice Letter Pill -->
+        <div class="voice-float-pill" id="voice-float-pill" role="region" aria-label="Voice letter playback">
+          <button type="button" class="voice-float-pill__btn" id="btn-float-voice-toggle" aria-label="Play or pause voice letter">
+            <span id="float-play-icon">▶</span>
+          </button>
+          <span class="voice-float-pill__eq" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="voice-float-pill__text" id="float-voice-text">${esc(doc.narrative.voiceLabel)}</span>
+          <button type="button" class="voice-float-pill__close" id="btn-float-voice-close" aria-label="Dismiss voice bar">✕</button>
+        </div>
       `;
 
       renderDialog(doc, waMsg);
       wireHandlers(doc);
       setupRevealObserver();
+      setupSealObserver();
+      initVoiceLetter(doc);
       mountBrochureMap(doc);
+    }
+
+    /* Animated Official Seal Stamp Observer (Exact Brochure LetterSealStamp.tsx!) */
+    let sealObserver = null;
+    function setupSealObserver() {
+      if (sealObserver) sealObserver.disconnect();
+      const seal = document.getElementById("vs-letter-seal");
+      if (!seal) return;
+      if (prefersReducedMotion() || typeof IntersectionObserver === "undefined") {
+        seal.classList.add("is-stamped");
+        return;
+      }
+      seal.classList.add("is-waiting");
+      sealObserver = new IntersectionObserver((entries) => {
+        if (!entries.some((e) => e.isIntersecting)) return;
+        sealObserver.disconnect();
+        seal.classList.remove("is-waiting");
+        seal.classList.add("is-stamped");
+      }, { threshold: 0.08, rootMargin: "0px 0px -2% 0px" });
+      sealObserver.observe(seal);
+    }
+
+    /* Pre-Recorded Voice Letter Engine (Auto-plays on open + Seamless First-Gesture Fallback!) */
+    let letterAudio = null;
+    let voiceUnlockCleanup = null;
+    let voiceDismissed = false;
+
+    function fmtSec(sec) {
+      if (!Number.isFinite(sec) || sec < 0) return "0:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${m}:${String(s).padStart(2, "0")}`;
+    }
+
+    function initVoiceLetter(doc) {
+      if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
+      if (!letterAudio) {
+        letterAudio = new Audio();
+        letterAudio.preload = "auto";
+      }
+
+      const desiredSrc = doc.narrative.voiceAudioUrl;
+      const curAttr = letterAudio.getAttribute("data-src-key");
+      if (curAttr !== desiredSrc) {
+        letterAudio.pause();
+        letterAudio.src = desiredSrc;
+        letterAudio.setAttribute("data-src-key", desiredSrc);
+        letterAudio.currentTime = 0;
+      }
+
+      const bar = document.getElementById("letter-voice-bar");
+      const pill = document.getElementById("voice-float-pill");
+      const playIcon = document.getElementById("voice-play-icon");
+      const floatIcon = document.getElementById("float-play-icon");
+      const floatText = document.getElementById("float-voice-text");
+      const barLabel = document.getElementById("voice-bar-label");
+      const barTime = document.getElementById("voice-bar-time");
+      const muteIcon = document.getElementById("voice-mute-icon");
+      const wave = document.getElementById("voice-wave");
+      const waveBars = wave ? [...wave.querySelectorAll(".voice-wave__bar")] : [];
+
+      function syncVoiceUi(waitingForTap = false) {
+        const playing = !letterAudio.paused && !letterAudio.ended;
+        const dur = Number.isFinite(letterAudio.duration) ? letterAudio.duration : (doc.lang === "ar" ? 41.9 : 23.6);
+        const cur = letterAudio.currentTime || 0;
+        const ratio = dur > 0 ? Math.min(1, cur / dur) : 0;
+
+        bar?.classList.toggle("is-playing", playing);
+        pill?.classList.toggle("is-playing", playing);
+        if (playIcon) playIcon.textContent = playing ? "❚❚" : "▶";
+        if (floatIcon) floatIcon.textContent = playing ? "❚❚" : "▶";
+        if (muteIcon) muteIcon.innerHTML = letterAudio.muted
+          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
+          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
+        if (barTime) barTime.innerHTML = `<bdi dir="ltr">${fmtSec(cur)} / ${fmtSec(dur)}</bdi>`;
+        if (barLabel) barLabel.textContent = playing ? doc.narrative.voicePlayingLabel : (waitingForTap ? doc.narrative.voiceUnlockLabel : doc.narrative.voiceLabel);
+        if (floatText) floatText.textContent = playing ? `${doc.narrative.voicePlayingLabel} · ${fmtSec(cur)}` : (waitingForTap ? doc.narrative.voiceUnlockLabel : doc.narrative.voiceLabel);
+
+        const activeCount = Math.round(ratio * waveBars.length);
+        waveBars.forEach((b, i) => b.classList.toggle("is-played", i < activeCount));
+        wave?.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
+
+        if (pill && !voiceDismissed) {
+          pill.classList.toggle("is-visible", playing || waitingForTap);
+        }
+      }
+
+      letterAudio.onloadedmetadata = () => syncVoiceUi(false);
+      letterAudio.ontimeupdate = () => syncVoiceUi(false);
+      letterAudio.onplay = () => {
+        if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
+        syncVoiceUi(false);
+      };
+      letterAudio.onpause = () => syncVoiceUi(false);
+      letterAudio.onended = () => {
+        letterAudio.currentTime = 0;
+        syncVoiceUi(false);
+        pill?.classList.remove("is-visible");
+      };
+
+      const togglePlay = () => {
+        voiceDismissed = false;
+        if (letterAudio.paused || letterAudio.ended) {
+          letterAudio.play().catch(() => {});
+        } else {
+          letterAudio.pause();
+        }
+      };
+
+      document.getElementById("btn-voice-toggle")?.addEventListener("click", (e) => { e.stopPropagation(); togglePlay(); });
+      document.getElementById("btn-float-voice-toggle")?.addEventListener("click", (e) => { e.stopPropagation(); togglePlay(); });
+      document.getElementById("btn-voice-mute")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        letterAudio.muted = !letterAudio.muted;
+        syncVoiceUi(false);
+      });
+      document.getElementById("btn-float-voice-close")?.addEventListener("click", (e) => {
+        e.stopPropagation();
+        voiceDismissed = true;
+        letterAudio.pause();
+        pill?.classList.remove("is-visible");
+        if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
+      });
+
+      if (wave) {
+        wave.addEventListener("click", (e) => {
+          const rect = wave.getBoundingClientRect();
+          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
+          const dur = Number.isFinite(letterAudio.duration) ? letterAudio.duration : 24;
+          letterAudio.currentTime = (doc.lang === "ar" ? (1 - ratio) : ratio) * dur;
+          if (letterAudio.paused) letterAudio.play().catch(() => {});
+          syncVoiceUi(false);
+        });
+      }
+
+      // Attempt automatic playback on proposal open!
+      if (!voiceDismissed) {
+        const playPromise = letterAudio.play();
+        if (playPromise && typeof playPromise.then === "function") {
+          playPromise.then(() => {
+            syncVoiceUi(false);
+          }).catch(() => {
+            // Browser blocked unmuted autoplay until first gesture -> arm seamless one-time unlock!
+            syncVoiceUi(true);
+            const unlock = (ev) => {
+              if (ev.target?.closest?.("#btn-float-voice-close, #btn-voice-mute, #btn-voice-toggle, #btn-float-voice-toggle")) return;
+              if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
+              if (!voiceDismissed && letterAudio.paused) {
+                letterAudio.play().catch(() => {});
+              }
+            };
+            window.addEventListener("pointerdown", unlock, { passive: true });
+            window.addEventListener("keydown", unlock, { passive: true });
+            voiceUnlockCleanup = () => {
+              window.removeEventListener("pointerdown", unlock);
+              window.removeEventListener("keydown", unlock);
+            };
+          });
+        }
+      } else {
+        syncVoiceUi(false);
+      }
     }
 
     function wireHandlers(doc) {
