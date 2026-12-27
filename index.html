@@ -229,15 +229,39 @@
       inset-block-end: 0.75rem;
       inset-inline-start: 0.75rem;
       z-index: 950;
-      border: 1px solid rgba(198, 161, 91, 0.55);
-      background: rgba(4, 27, 20, 0.88);
+      border: 1px solid rgba(198, 161, 91, 0.42);
+      background: rgba(4, 27, 20, 0.68);
       color: var(--gold-light);
-      padding: 0.36rem 0.8rem;
+      inline-size: 1.95rem;
+      block-size: 1.95rem;
+      padding: 0;
+      border-radius: 50%;
       font-family: var(--sans-en);
-      font-size: 0.72rem;
+      font-size: 0.7rem;
       cursor: pointer;
       backdrop-filter: blur(8px);
       white-space: nowrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.35rem;
+      opacity: 0.38;
+      transition: opacity 220ms ease, border-color 220ms ease, inline-size 220ms ease, padding 220ms ease;
+    }
+
+    .restore-studio-btn__label {
+      display: none;
+    }
+
+    .restore-studio-btn:hover {
+      opacity: 0.96;
+      border-color: var(--gold-light);
+      inline-size: auto;
+      padding: 0 0.72rem;
+      border-radius: 999px;
+    }
+
+    .restore-studio-btn:hover .restore-studio-btn__label {
+      display: inline;
     }
 
     body.is-client-only .restore-studio-btn {
@@ -1532,11 +1556,18 @@
     @media (max-width: 640px) {
       .restore-studio-btn {
         inset-block-start: auto;
-        inset-block-end: 0.72rem;
+        inset-block-end: 0.65rem;
         inset-inline-start: 0.65rem;
-        padding: 0.24rem 0.55rem;
-        font-size: 0.64rem;
-        opacity: 0.52;
+        inline-size: 1.9rem;
+        block-size: 1.9rem;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+        opacity: 0.38;
+      }
+
+      .restore-studio-btn__label {
+        display: none;
       }
 
       body:has(.voice-float-pill.is-visible) .restore-studio-btn {
@@ -2080,8 +2111,12 @@
     }
 
     /* ==========================================================================
-       BAND 5: Fora-Inspired Luxury Day-by-Day Editorial Split & Scroll Motion
+       BAND 5: Royal Gulf x Fora Cinematic Split Theater (Sticky Stage + 24k Gold Curtain Wipe!)
        ========================================================================== */
+    .band--fora {
+      padding-block-end: 0;
+    }
+
     .fora-top {
       display: flex;
       flex-wrap: wrap;
@@ -2093,7 +2128,7 @@
 
     .fora-count-meta {
       font-family: var(--serif-en);
-      font-size: 1.15rem;
+      font-size: 1.18rem;
       font-style: italic;
       color: var(--ochre);
       white-space: nowrap;
@@ -2105,22 +2140,24 @@
       font-size: 1.05rem;
     }
 
-    /* Sticky Minimalist Chapter Ribbon + Continuous Golden Scroll Progress */
+    /* Royal Emerald & Gold Sticky Chapter Ribbon */
     .fora-ribbon {
       position: sticky;
       inset-block-start: 0;
-      z-index: 45;
-      background: rgba(248, 244, 234, 0.92);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
-      border-block-start: 1px solid var(--line);
-      border-block-end: 1px solid var(--line);
-      margin-inline: calc(var(--gutter) * -1);
-      padding-inline: var(--gutter);
-      margin-block-end: clamp(1.5rem, 3cqi, 2.5rem);
+      z-index: 50;
+      background: rgba(6, 42, 32, 0.96);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-block-start: 1px solid rgba(227, 203, 148, 0.28);
+      border-block-end: 1px solid rgba(227, 203, 148, 0.22);
+      color: var(--on-dark);
     }
 
     .fora-ribbon__inner {
+      inline-size: 100%;
+      max-inline-size: calc(var(--wrap) + var(--gutter) * 2);
+      padding-inline: var(--gutter);
+      margin-inline: auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -2131,10 +2168,10 @@
     .fora-ribbon__days {
       display: flex;
       align-items: center;
-      gap: 0.25rem;
+      gap: 0.22rem;
       overflow-x: auto;
       scrollbar-width: none;
-      padding-block: 0.35rem;
+      padding-block: 0.3rem;
     }
 
     .fora-ribbon__days::-webkit-scrollbar {
@@ -2145,35 +2182,35 @@
       appearance: none;
       border: 0;
       background: transparent;
-      color: var(--muted);
+      color: rgba(216, 226, 220, 0.56);
       font-family: var(--serif-en);
-      font-size: 1.08rem;
+      font-size: 1.12rem;
       font-weight: 500;
-      padding: 0.42rem 0.68rem;
+      padding: 0.4rem 0.68rem;
       cursor: pointer;
       position: relative;
       flex: none;
-      transition: color 220ms var(--ease-royal);
+      transition: color 240ms var(--ease-royal), transform 240ms var(--ease-royal);
     }
 
     .fora-jump-btn::after {
       content: "";
       position: absolute;
-      inset-inline: 0.45rem;
+      inset-inline: 0.42rem;
       inset-block-end: 0.1rem;
-      block-size: 1.5px;
-      background: var(--gold);
+      block-size: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
       transform: scaleX(0);
       transform-origin: center;
-      transition: transform 280ms var(--ease-royal);
+      transition: transform 320ms var(--ease-royal);
     }
 
     .fora-jump-btn:hover {
-      color: var(--forest);
+      color: var(--gold-light);
     }
 
     .fora-jump-btn.is-active {
-      color: var(--forest);
+      color: var(--gold-bright);
       font-weight: 600;
     }
 
@@ -2182,14 +2219,21 @@
     }
 
     .fora-ribbon__active-label {
-      font-size: 0.82rem;
-      color: var(--ochre);
-      font-weight: 600;
-      letter-spacing: 0.04em;
+      font-size: 0.8rem;
+      color: var(--gold-light);
+      font-weight: 500;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-      max-inline-size: 22rem;
+      max-inline-size: 24rem;
+    }
+
+    .proposal-viewport[lang="ar"] .fora-ribbon__active-label {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.86rem;
     }
 
     .fora-ribbon__progress {
@@ -2197,7 +2241,8 @@
       inset-inline: 0;
       inset-block-end: -1px;
       block-size: 2px;
-      background: linear-gradient(90deg, var(--gold) 0%, var(--forest) 100%);
+      background: linear-gradient(90deg, #B58C43 0%, #F6E6BD 55%, #D9B670 100%);
+      box-shadow: 0 0 12px rgba(246, 230, 189, 0.55);
       transform-origin: left center;
       transform: scaleX(var(--fora-progress, 0));
       will-change: transform;
@@ -2208,204 +2253,431 @@
       transform-origin: right center;
     }
 
-    /* Editorial Full-Height Split Chapters */
-    .fora-days {
-      display: flex;
-      flex-direction: column;
-      gap: clamp(2rem, 4cqi, 3.25rem);
-    }
-
-    .fora-day {
-      --p: 0;
-      --focus: 1;
+    /* THE CINEMATIC 50/50 SPLIT THEATER */
+    .fora-theater {
       display: grid;
-      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
-      align-items: stretch;
-      min-block-size: clamp(28rem, 62vh, 38rem);
-      background: var(--card);
-      border: 1px solid var(--line);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      align-items: start;
+      background: var(--paper);
       position: relative;
-      scroll-margin-block-start: 4.6rem;
-      transition: border-color 420ms var(--ease-royal), box-shadow 420ms var(--ease-royal);
+      border-block-end: 1px solid var(--line);
     }
 
-    .fora-day.is-active {
-      border-color: rgba(198, 161, 91, 0.72);
-      box-shadow: 0 22px 54px rgba(11, 61, 46, 0.055);
-    }
-
-    /* Full-Height Matched Photo Column (Exact height = height of the day!) */
-    .fora-day__media {
-      position: relative;
-      align-self: stretch;
+    /* PINNED FULL-VIEWPORT-HEIGHT CINEMATIC PHOTO STAGE (Left 50% on Desktop) */
+    .fora-stage {
+      position: sticky;
+      inset-block-start: 3.35rem;
+      block-size: calc(100vh - 3.35rem);
+      block-size: calc(100dvh - 3.35rem);
+      background: var(--dark);
       overflow: hidden;
-      background: var(--sand);
-      min-block-size: 100%;
-      opacity: calc(0.68 + var(--focus, 1) * 0.32);
-      will-change: opacity;
+      z-index: 20;
     }
 
-    .fora-day__img-track {
-      position: absolute;
-      inset-inline: 0;
-      inset-block: -12%;
+    .fora-stage__frame {
+      position: relative;
       inline-size: 100%;
-      block-size: 124%;
-      transform: translate3d(0, calc(var(--p, 0) * -36px), 0) scale(calc(1.075 - var(--focus, 1) * 0.065));
-      will-change: transform;
+      block-size: 100%;
+      overflow: hidden;
+      background: var(--dark-deep);
     }
 
-    .fora-day__img {
+    /* Individual Layered Slides Driven by Scroll-Scrubbed Golden Curtain Wipe */
+    .fora-slide {
+      --wipe: 0;
+      --beam: 0;
+      --recede: 0;
+      position: absolute;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(calc((1 - var(--wipe)) * 100%) 0 0 0);
+      will-change: clip-path;
+      pointer-events: none;
+    }
+
+    .fora-slide.is-base {
+      --wipe: 1;
+      clip-path: none;
+    }
+
+    .fora-slide__img {
       display: block;
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
-      filter: brightness(calc(0.9 + var(--focus, 1) * 0.1));
+      /* Incoming Ken Burns zoom + Outgoing cinematic 3D depth recession */
+      transform:
+        translate3d(0, calc((1 - var(--wipe)) * 34px - var(--recede) * 26px), 0)
+        scale(calc(1.14 - var(--wipe) * 0.13 - var(--recede) * 0.055));
+      filter: brightness(calc(1 - var(--recede) * 0.42)) saturate(calc(1.04 - var(--recede) * 0.15));
+      will-change: transform, filter;
     }
 
-    .fora-day__media::before {
-      content: "";
+    /* Molten 24k Gold Light Beam Riding the Curtain Wipe Edge! */
+    .fora-slide__beam {
       position: absolute;
-      inset: 0.75rem;
-      border: 1px solid rgba(246, 230, 189, calc(0.22 + var(--focus, 1) * 0.4));
-      z-index: 2;
+      inset-inline: 0;
+      inset-block-start: calc((1 - var(--wipe)) * 100%);
+      block-size: 2px;
+      background: linear-gradient(90deg, rgba(198, 161, 91, 0.2) 0%, #FFF3CE 50%, rgba(198, 161, 91, 0.2) 100%);
+      box-shadow:
+        0 0 18px 3px rgba(246, 230, 189, 0.92),
+        0 0 48px 10px rgba(198, 161, 91, 0.52);
+      opacity: var(--beam, 0);
+      z-index: 6;
+      pointer-events: none;
+      will-change: top, opacity;
+    }
+
+    /* Subtle Royal Architectural Hairline & Engraved Corner L-Brackets over Stage */
+    .fora-stage__ornament {
+      position: absolute;
+      inset: 1rem;
+      border: 1px solid rgba(246, 230, 189, 0.34);
+      z-index: 12;
       pointer-events: none;
     }
 
-    .fora-day__media::after {
+    .fora-stage__ornament::before,
+    .fora-stage__ornament::after {
       content: "";
+      position: absolute;
+      inline-size: 1.15rem;
+      block-size: 1.15rem;
+      border-color: var(--gold-bright);
+      border-style: solid;
+      opacity: 0.85;
+    }
+
+    .fora-stage__ornament::before {
+      inset-block-start: -1px;
+      inset-inline-start: -1px;
+      border-width: 2px 0 0 2px;
+    }
+
+    .fora-stage__ornament::after {
+      inset-block-start: -1px;
+      inset-inline-end: -1px;
+      border-width: 2px 2px 0 0;
+    }
+
+    .proposal-viewport[dir="rtl"] .fora-stage__ornament::before {
+      border-width: 2px 2px 0 0;
+    }
+
+    .proposal-viewport[dir="rtl"] .fora-stage__ornament::after {
+      border-width: 2px 0 0 2px;
+    }
+
+    /* Cinematic Bottom Velvet Scrim + Swiss Watch-Dial Chapter HUD */
+    .fora-stage__scrim {
       position: absolute;
       inset: 0;
-      background: linear-gradient(180deg, rgba(6, 42, 32, 0.04) 0%, transparent 45%, rgba(6, 42, 32, 0.48) 100%);
-      z-index: 1;
+      background: linear-gradient(
+        180deg,
+        rgba(6, 42, 32, 0.14) 0%,
+        transparent 32%,
+        rgba(6, 42, 32, 0.18) 60%,
+        rgba(4, 24, 18, 0.88) 100%
+      );
+      z-index: 10;
       pointer-events: none;
     }
 
-    .fora-day__stamp {
+    .fora-stage__hud {
       position: absolute;
-      inset-block-end: 1.35rem;
-      inset-inline-start: 1.45rem;
-      z-index: 3;
+      inset-inline: 2.15rem;
+      inset-block-end: 2.25rem;
+      z-index: 14;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem;
       color: var(--on-dark);
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
-      text-shadow: 0 2px 12px rgba(4, 24, 18, 0.55);
     }
 
-    .proposal-viewport[lang="ar"] .fora-day__stamp {
+    .fora-stage__counter {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      flex: none;
+    }
+
+    /* Continuous Rolling Watch-Dial Chapter Number (01 -> 10) with Mechanical Slot Fade */
+    .fora-dial {
+      block-size: 3.85rem;
+      overflow: hidden;
+      position: relative;
+      display: inline-block;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+    }
+
+    .fora-dial__strip {
+      display: flex;
+      flex-direction: column;
+      transform: translate3d(0, calc(var(--float-idx, 0) * -3.85rem), 0);
+      will-change: transform;
+    }
+
+    .fora-dial__strip span {
+      display: block;
+      block-size: 3.85rem;
+      line-height: 3.85rem;
+      font-family: var(--serif-en);
+      font-size: 3.6rem;
+      font-weight: 500;
+      letter-spacing: -0.03em;
+      background: linear-gradient(180deg, #FFF5D4 0%, #E3CB94 55%, #B89146 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .fora-stage__slash {
+      font-family: var(--serif-en);
+      font-size: 1.15rem;
+      color: rgba(227, 203, 148, 0.7);
+      letter-spacing: 0.08em;
+    }
+
+    .fora-stage__caption {
+      text-align: end;
+      min-inline-size: 0;
+    }
+
+    .fora-stage__date {
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-block-end: 0.2rem;
+    }
+
+    .proposal-viewport[lang="ar"] .fora-stage__date {
       letter-spacing: 0;
       text-transform: none;
       font-size: 0.82rem;
     }
 
-    .fora-day__stamp-rule {
-      inline-size: 1.35rem;
-      block-size: 1px;
-      background: var(--gold-light);
+    .fora-stage__stay {
+      font-family: var(--serif-en);
+      font-size: 1.25rem;
+      color: var(--on-dark);
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-inline-size: 24ch;
     }
 
-    /* Minimalist, Ultra-Clear Editorial Copy Column with Scroll-Linked Typographic Velocity */
-    .fora-day__copy {
+    .proposal-viewport[lang="ar"] .fora-stage__stay {
+      font-family: var(--serif-ar);
+      font-size: 1.15rem;
+    }
+
+    .fora-stage__illus {
+      position: absolute;
+      inset-block-start: 1.65rem;
+      inset-inline-end: 1.65rem;
+      z-index: 14;
+      background: rgba(6, 42, 32, 0.72);
+      border: 1px solid rgba(227, 203, 148, 0.35);
+      color: var(--gold-light);
+      font-size: 0.68rem;
+      padding: 0.22rem 0.6rem;
+      letter-spacing: 0.04em;
+      backdrop-filter: blur(6px);
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+
+    .fora-stage__illus.is-visible {
+      opacity: 1;
+    }
+
+    /* SCROLLING EDITORIAL TEXT CHAPTERS (Right 50% on Desktop) */
+    .fora-chapters {
       position: relative;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      gap: clamp(1.35rem, 2.5cqi, 1.9rem);
-      padding: clamp(2.1rem, 3.8cqi, 3.4rem) clamp(1.6rem, 4.2cqi, 3.6rem);
-      min-inline-size: 0;
+      background: var(--paper);
     }
 
-    .fora-day__copy::before {
+    .fora-chapter {
+      --p: 0;
+      --focus: 1;
+      position: relative;
+      min-block-size: clamp(32rem, 78vh, 44rem);
+      display: flex;
+      align-items: center;
+      padding: clamp(3rem, 5.5cqi, 4.75rem) clamp(1.75rem, 5cqi, 4.75rem);
+      border-block-end: 1px solid var(--line);
+      scroll-margin-block-start: 4.5rem;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--paper) 0%, #FDFBF5 50%, var(--paper) 100%);
+    }
+
+    .fora-chapter:last-child {
+      border-block-end: 0;
+    }
+
+    /* Glowing Gold Spine Rail Along Active Chapter Edge */
+    .fora-chapter::before {
       content: "";
       position: absolute;
       inset-inline-start: 0;
-      inset-block: 14%;
-      inline-size: 2px;
-      background: linear-gradient(180deg, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+      inset-block: 12%;
+      inline-size: 3px;
+      background: linear-gradient(180deg, transparent 0%, #D9B670 30%, #F6E6BD 50%, #D9B670 70%, transparent 100%);
       transform-origin: center;
-      transform: scaleY(var(--focus, 1));
-      opacity: calc(0.18 + var(--focus, 1) * 0.82);
+      transform: scaleY(var(--focus, 0));
+      opacity: var(--focus, 0);
       pointer-events: none;
-    }
-
-    .fora-day__header {
-      display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      transform: translate3d(0, calc(var(--p, 0) * 16px), 0);
-      opacity: calc(0.54 + var(--focus, 1) * 0.46);
       will-change: transform, opacity;
     }
 
-    .fora-day__index {
+    /* Giant Shimmering Metallic Gold Watermark Numeral Gliding Behind Text */
+    .fora-chapter__watermark {
+      position: absolute;
+      inset-block-start: clamp(1rem, 3cqi, 2.25rem);
+      inset-inline-end: clamp(1.25rem, 3.5cqi, 3rem);
+      font-family: var(--serif-en);
+      font-size: clamp(5.5rem, 11cqi, 9.5rem);
+      font-weight: 500;
+      line-height: 0.85;
+      letter-spacing: -0.04em;
+      background: linear-gradient(180deg, rgba(198, 161, 91, 0.24) 0%, rgba(198, 161, 91, 0.04) 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      pointer-events: none;
+      user-select: none;
+      transform: translate3d(0, calc(var(--p, 0) * -52px), 0);
+      opacity: calc(0.25 + var(--focus, 1) * 0.75);
+      will-change: transform, opacity;
+    }
+
+    .fora-chapter__inner {
+      position: relative;
+      z-index: 2;
+      inline-size: 100%;
+      max-inline-size: 34rem;
+      display: flex;
+      flex-direction: column;
+      gap: clamp(1.4rem, 2.6cqi, 2rem);
+    }
+
+    .fora-chapter__head {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      transform: translate3d(0, calc(var(--p, 0) * 24px), 0) scale(calc(0.97 + var(--focus, 1) * 0.03));
+      opacity: calc(0.32 + var(--focus, 1) * 0.68);
+      transform-origin: left center;
+      will-change: transform, opacity;
+    }
+
+    .proposal-viewport[dir="rtl"] .fora-chapter__head {
+      transform-origin: right center;
+    }
+
+    .fora-chapter__kicker {
       display: inline-flex;
       align-items: center;
       gap: 0.75rem;
     }
 
-    .fora-day__num {
-      font-family: var(--serif-en);
-      font-size: clamp(2.15rem, 3.2cqi, 2.85rem);
-      font-weight: 500;
-      line-height: 0.92;
-      color: var(--ochre);
-      letter-spacing: -0.02em;
-      transition: color 320ms ease;
-    }
-
-    .fora-day.is-active .fora-day__num {
-      color: var(--gold);
-    }
-
-    .fora-day__index-rule {
-      inline-size: 1.85rem;
-      block-size: 1px;
-      background: var(--gold);
-      opacity: 0.75;
-    }
-
-    .fora-day__date {
-      font-size: 0.75rem;
+    .fora-chapter__badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 0.24rem 0.68rem;
+      background: var(--forest);
+      color: var(--gold-bright);
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--muted);
     }
 
-    .proposal-viewport[lang="ar"] .fora-day__date {
+    .proposal-viewport[lang="ar"] .fora-chapter__badge {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 0.84rem;
+      font-size: 0.8rem;
     }
 
-    .fora-day__title {
+    .fora-chapter__rule {
+      position: relative;
+      inline-size: 2.6rem;
+      block-size: 1px;
+      background: rgba(198, 161, 91, 0.45);
+      overflow: hidden;
+    }
+
+    .fora-chapter__rule::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), transparent);
+      transform: translateX(-100%);
+    }
+
+    .fora-chapter.is-active .fora-chapter__rule::after {
+      animation: gold-rule-glint 1.3s var(--ease-royal) 80ms both;
+    }
+
+    @keyframes gold-rule-glint {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(100%); }
+    }
+
+    .fora-chapter__date {
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .proposal-viewport[lang="ar"] .fora-chapter__date {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.86rem;
+    }
+
+    .fora-chapter__title {
       font-family: var(--font-h3);
-      font-size: clamp(1.55rem, 2.45cqi, 2.2rem);
+      font-size: clamp(1.75rem, 2.9cqi, 2.55rem);
       font-weight: 500;
       color: var(--forest);
-      line-height: 1.18;
-      letter-spacing: -0.015em;
-      max-inline-size: 24ch;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
     }
 
-    .proposal-viewport[lang="ar"] .fora-day__title {
+    .proposal-viewport[lang="ar"] .fora-chapter__title {
       line-height: 1.38;
       letter-spacing: 0;
     }
 
-    .fora-day__beats {
+    .fora-chapter__beats {
       display: flex;
       flex-direction: column;
-      gap: 1.15rem;
-      padding-inline-start: 1.15rem;
-      border-inline-start: 1px solid rgba(198, 161, 91, 0.38);
-      transform: translate3d(0, calc(var(--p, 0) * 26px), 0);
-      opacity: calc(0.48 + var(--focus, 1) * 0.52);
+      gap: 1.25rem;
+      padding-inline-start: 1.25rem;
+      border-inline-start: 1.5px solid rgba(198, 161, 91, 0.46);
+    }
+
+    .fora-beat:nth-child(1) {
+      transform: translate3d(0, calc(var(--p, 0) * 34px), 0);
+      opacity: calc(0.28 + var(--focus, 1) * 0.72);
+      will-change: transform, opacity;
+    }
+
+    .fora-beat:nth-child(2) {
+      transform: translate3d(0, calc(var(--p, 0) * 46px), 0);
+      opacity: calc(0.24 + var(--focus, 1) * 0.76);
       will-change: transform, opacity;
     }
 
@@ -2415,45 +2687,44 @@
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: var(--ochre);
-      margin-block-end: 0.3rem;
+      margin-block-end: 0.32rem;
     }
 
     .proposal-viewport[lang="ar"] .fora-beat__label {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 0.84rem;
+      font-size: 0.85rem;
     }
 
     .fora-beat__text {
       color: var(--ink);
-      font-size: 0.96rem;
-      line-height: 1.7;
-      max-inline-size: 46ch;
+      font-size: 0.99rem;
+      line-height: 1.72;
     }
 
-    .fora-day__meta {
+    .fora-chapter__meta {
       display: flex;
       flex-direction: column;
-      gap: 0.52rem;
-      padding-block-start: 1.15rem;
+      gap: 0.55rem;
+      padding-block-start: 1.25rem;
       border-block-start: 1px solid var(--line);
-      transform: translate3d(0, calc(var(--p, 0) * 34px), 0);
-      opacity: calc(0.46 + var(--focus, 1) * 0.54);
+      transform: translate3d(0, calc(var(--p, 0) * 56px), 0);
+      opacity: calc(0.24 + var(--focus, 1) * 0.76);
       will-change: transform, opacity;
     }
 
     .fora-meta-row {
       display: flex;
       align-items: center;
-      gap: 0.55rem;
-      font-size: 0.85rem;
+      gap: 0.58rem;
+      font-size: 0.87rem;
       line-height: 1.45;
       color: var(--muted);
     }
 
     .fora-meta-row--stay {
       color: var(--forest);
-      font-weight: 500;
+      font-weight: 600;
     }
 
     .fora-meta-row--halal {
@@ -2462,11 +2733,15 @@
     }
 
     .status-dot {
-      inline-size: 0.46rem;
-      block-size: 0.46rem;
+      inline-size: 0.48rem;
+      block-size: 0.48rem;
       border-radius: 50%;
       background: var(--ok);
       flex: none;
+    }
+
+    .fora-chapter__print-img {
+      display: none;
     }
 
     .illus-tag {
@@ -3407,47 +3682,88 @@
         scroll-snap-align: start;
       }
 
-      .fora-day {
+      .fora-theater {
         grid-template-columns: minmax(0, 1fr);
-        min-block-size: 0;
       }
 
-      .fora-day__media {
-        aspect-ratio: 4 / 3.15;
-        min-block-size: 15.5rem;
-        opacity: calc(0.76 + var(--focus, 1) * 0.24);
+      /* Mobile Sticky Full-Bleed Cinema Stage Pinned Directly Under Royal Ribbon! */
+      .fora-stage {
+        position: sticky;
+        inset-block-start: 3.1rem;
+        block-size: clamp(14.5rem, 37svh, 19.5rem);
+        inline-size: 100%;
+        z-index: 35;
+        box-shadow: 0 14px 36px rgba(4, 24, 18, 0.24);
       }
 
-      .fora-day__img-track {
-        transform: translate3d(0, calc(var(--p, 0) * -20px), 0) scale(calc(1.06 - var(--focus, 1) * 0.05));
-      }
-
-      .fora-day__copy {
-        padding: 1.5rem 1.25rem 1.75rem;
-        gap: 1.15rem;
-      }
-
-      .fora-day__copy::before {
-        display: none;
-      }
-
-      .fora-day__header {
-        transform: translate3d(0, calc(var(--p, 0) * 10px), 0);
-        opacity: calc(0.68 + var(--focus, 1) * 0.32);
-      }
-
-      .fora-day__beats {
-        transform: translate3d(0, calc(var(--p, 0) * 15px), 0);
-        opacity: calc(0.65 + var(--focus, 1) * 0.35);
-      }
-
-      .fora-day__meta {
-        transform: translate3d(0, calc(var(--p, 0) * 19px), 0);
-        opacity: calc(0.62 + var(--focus, 1) * 0.38);
+      .fora-ribbon__inner {
+        min-block-size: 3.1rem;
       }
 
       .fora-ribbon__active-label {
         display: none;
+      }
+
+      .fora-stage__ornament {
+        inset: 0.65rem;
+      }
+
+      .fora-stage__hud {
+        inset-inline: 1.15rem;
+        inset-block-end: 0.95rem;
+      }
+
+      .fora-dial {
+        block-size: 2.75rem;
+      }
+
+      .fora-dial__strip {
+        transform: translate3d(0, calc(var(--float-idx, 0) * -2.75rem), 0);
+      }
+
+      .fora-dial__strip span {
+        block-size: 2.75rem;
+        line-height: 2.75rem;
+        font-size: 2.55rem;
+      }
+
+      .fora-stage__stay {
+        font-size: 0.94rem;
+        max-inline-size: 21ch;
+        white-space: nowrap;
+      }
+
+      .fora-chapter {
+        min-block-size: clamp(23rem, 52svh, 29rem);
+        padding: 2rem var(--gutter) 2.35rem;
+        scroll-margin-block-start: calc(3.1rem + clamp(14.5rem, 37svh, 19.5rem));
+      }
+
+      .fora-chapter__watermark {
+        font-size: 4.8rem;
+        inset-block-start: 0.9rem;
+        inset-inline-end: var(--gutter);
+        transform: translate3d(0, calc(var(--p, 0) * -28px), 0);
+      }
+
+      .fora-chapter__head {
+        transform: translate3d(0, calc(var(--p, 0) * 14px), 0);
+        opacity: calc(0.48 + var(--focus, 1) * 0.52);
+      }
+
+      .fora-beat:nth-child(1) {
+        transform: translate3d(0, calc(var(--p, 0) * 20px), 0);
+        opacity: calc(0.45 + var(--focus, 1) * 0.55);
+      }
+
+      .fora-beat:nth-child(2) {
+        transform: translate3d(0, calc(var(--p, 0) * 28px), 0);
+        opacity: calc(0.42 + var(--focus, 1) * 0.58);
+      }
+
+      .fora-chapter__meta {
+        transform: translate3d(0, calc(var(--p, 0) * 34px), 0);
+        opacity: calc(0.42 + var(--focus, 1) * 0.58);
       }
 
       /* Exact Brochure Route Map Mobile Behavior (route.css lines 285-339) */
@@ -3659,9 +3975,18 @@
 
       .restore-studio-btn {
         inset-block-start: auto;
-        inset-block-end: 0.72rem;
+        inset-block-end: 0.65rem;
         inset-inline-start: 0.65rem;
-        opacity: 0.52;
+        inline-size: 1.9rem;
+        block-size: 1.9rem;
+        padding: 0;
+        justify-content: center;
+        border-radius: 50%;
+        opacity: 0.38;
+      }
+
+      .restore-studio-btn__label {
+        display: none;
       }
 
       .care-four,
@@ -3719,18 +4044,32 @@
         transform: none;
       }
 
-      .fora-day__media,
-      .fora-day__img-track,
-      .fora-day__header,
-      .fora-day__beats,
-      .fora-day__meta,
-      .fora-day__copy::before {
+      .fora-slide,
+      .fora-slide__img,
+      .fora-chapter__watermark,
+      .fora-chapter__head,
+      .fora-beat:nth-child(1),
+      .fora-beat:nth-child(2),
+      .fora-chapter__meta,
+      .fora-chapter::before {
         transform: none !important;
+        clip-path: none !important;
+        filter: none !important;
         opacity: 1 !important;
       }
 
-      .fora-day__img {
-        filter: none !important;
+      .fora-slide {
+        opacity: 0 !important;
+        transition: opacity 160ms ease !important;
+      }
+
+      .fora-slide.is-reduced-active {
+        opacity: 1 !important;
+      }
+
+      .fora-slide__beam,
+      .fora-chapter.is-active .fora-chapter__rule::after {
+        display: none !important;
       }
 
       .stay-card:hover,
@@ -3741,19 +4080,29 @@
     }
 
     @media print {
-      .studio-bar, .xray-banner, .restore-studio-btn, .cover-nav__actions, .voice-fab, .map-replay-btn, .fora-ribbon {
+      .studio-bar, .xray-banner, .restore-studio-btn, .cover-nav__actions, .voice-fab, .map-replay-btn, .fora-ribbon, .fora-stage {
         display: none !important;
       }
-      .fora-day {
+      .fora-theater {
+        display: block;
+      }
+      .fora-chapter {
         break-inside: avoid;
         page-break-inside: avoid;
         min-block-size: 0;
+        padding: 1.25rem 0;
       }
-      .fora-day__media,
-      .fora-day__img-track,
-      .fora-day__header,
-      .fora-day__beats,
-      .fora-day__meta {
+      .fora-chapter__print-img {
+        display: block;
+        inline-size: 100%;
+        max-block-size: 14rem;
+        object-fit: cover;
+        margin-block-end: 1rem;
+      }
+      .fora-chapter__watermark,
+      .fora-chapter__head,
+      .fora-beat,
+      .fora-chapter__meta {
         transform: none !important;
         opacity: 1 !important;
       }
@@ -3806,7 +4155,10 @@
     </div>
   </div>
 
-  <button type="button" class="restore-studio-btn" id="btn-restore-studio">Show Controls</button>
+  <button type="button" class="restore-studio-btn" id="btn-restore-studio" aria-label="Show preview controls" title="Show Controls">
+    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.85 1 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+    <span class="restore-studio-btn__label">Show Controls</span>
+  </button>
 
   <!-- X-Ray Governance Banner -->
   <div class="xray-banner" role="region" aria-label="Canonical schema governance">
@@ -5286,8 +5638,8 @@
           </div>
         </section>
 
-        <!-- BAND 5: Fora-Inspired Luxury Day-by-Day Editorial Split & Scroll Choreography -->
-        <section id="day-by-day" class="band band--paper">
+        <!-- BAND 5: Royal Gulf x Fora Cinematic Split Theater (Sticky Full-Height Photo Stage + 24k Gold Curtain Wipe) -->
+        <section id="day-by-day" class="band band--paper band--fora">
           <div class="wrap">
             <div class="fora-top">
               <div class="section-head" data-reveal="up">
@@ -5297,67 +5649,89 @@
               </div>
               <p class="fora-count-meta" data-reveal="end">${esc(doc.trip.durationText)}</p>
             </div>
+          </div>
 
-            <!-- Sticky Minimalist Day-Jump Ribbon + Continuous Golden Scroll Progress -->
-            <nav class="fora-ribbon" id="fora-ribbon" aria-label="Jump to itinerary day">
-              <div class="fora-ribbon__inner">
-                <div class="fora-ribbon__days" id="fora-ribbon-days">
-                  ${doc.itinerary.days.map((d, idx) => `
-                    <button
-                      type="button"
-                      class="fora-jump-btn ${idx === 0 ? "is-active" : ""}"
-                      data-fora-jump="${idx}"
-                      aria-current="${idx === 0 ? "step" : "false"}"
-                    >${String(idx + 1).padStart(2, "0")}</button>
-                  `).join("")}
-                </div>
-                <span class="fora-ribbon__active-label" id="fora-active-label">
-                  ${esc(doc.itinerary.days[0].day)} · <bdi dir="ltr">${esc(doc.itinerary.days[0].date)}</bdi>
-                </span>
+          <!-- Royal Emerald & Gold Sticky Chapter Ribbon + Continuous 24k Gold Progress -->
+          <nav class="fora-ribbon" id="fora-ribbon" aria-label="Jump to itinerary day">
+            <div class="fora-ribbon__inner">
+              <div class="fora-ribbon__days" id="fora-ribbon-days">
+                ${doc.itinerary.days.map((d, idx) => `
+                  <button
+                    type="button"
+                    class="fora-jump-btn ${idx === 0 ? "is-active" : ""}"
+                    data-fora-jump="${idx}"
+                    aria-current="${idx === 0 ? "step" : "false"}"
+                  >${String(idx + 1).padStart(2, "0")}</button>
+                `).join("")}
               </div>
-              <div class="fora-ribbon__progress" id="fora-progress-bar" aria-hidden="true"></div>
-            </nav>
+              <span class="fora-ribbon__active-label" id="fora-active-label">
+                ${esc(doc.itinerary.days[0].day)} · <bdi dir="ltr">${esc(doc.itinerary.days[0].date)}</bdi>
+              </span>
+            </div>
+            <div class="fora-ribbon__progress" id="fora-progress-bar" aria-hidden="true"></div>
+          </nav>
 
-            <!-- Full-Height Photo + Minimalist Copy Editorial Chapters -->
-            <div class="fora-days" id="fora-days" data-field="/itinerary/days">
+          <!-- CINEMATIC SPLIT THEATER -->
+          <div class="fora-theater" id="fora-theater">
+            <!-- PINNED FULL-HEIGHT PHOTO STAGE (50% Desktop = 100vh | Full-Bleed Top 37svh Mobile!) -->
+            <div class="fora-stage" id="fora-stage" aria-hidden="true">
+              <div class="fora-stage__frame">
+                ${doc.itinerary.days.map((d, idx) => `
+                  <div class="fora-slide ${idx === 0 ? "is-base is-reduced-active" : ""}" data-fora-slide="${idx}" style="z-index: ${idx + 1};">
+                    <img class="fora-slide__img" src="${esc(d.img)}" alt="${esc(d.title)}" loading="${idx < 3 ? "eager" : "lazy"}" />
+                    ${idx > 0 ? `<div class="fora-slide__beam"></div>` : ""}
+                  </div>
+                `).join("")}
+                <div class="fora-stage__scrim"></div>
+                <div class="fora-stage__ornament"></div>
+                <span class="fora-stage__illus ${doc.itinerary.days[0].illus ? "is-visible" : ""}" id="fora-stage-illus">${esc(doc.ui.illusBadge)}</span>
+                <div class="fora-stage__hud">
+                  <div class="fora-stage__counter">
+                    <div class="fora-dial">
+                      <div class="fora-dial__strip" id="fora-dial-strip">
+                        ${doc.itinerary.days.map((_, idx) => `<span>${String(idx + 1).padStart(2, "0")}</span>`).join("")}
+                      </div>
+                    </div>
+                    <span class="fora-stage__slash">/ ${String(doc.itinerary.days.length).padStart(2, "0")}</span>
+                  </div>
+                  <div class="fora-stage__caption">
+                    <p class="fora-stage__date" id="fora-stage-date">${esc(doc.itinerary.days[0].day)} · <bdi dir="ltr">${esc(doc.itinerary.days[0].date)}</bdi></p>
+                    <p class="fora-stage__stay" id="fora-stage-stay">${esc(doc.itinerary.days[0].overnight)}</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- SCROLLING MINIMALIST EDITORIAL CHAPTERS -->
+            <div class="fora-chapters" id="fora-days" data-field="/itinerary/days">
               ${doc.itinerary.days.map((d, idx) => {
                 const num = String(idx + 1).padStart(2, "0");
                 return `
-                  <article class="fora-day ${idx === 0 ? "is-active" : ""}" id="fora-day-${idx}" data-fora-day="${idx}" data-field="/itinerary/days/${idx}">
-                    <div class="fora-day__media">
-                      <div class="fora-day__img-track">
-                        <img class="fora-day__img" src="${esc(d.img)}" alt="${esc(d.title)}" loading="lazy" />
-                      </div>
-                      <span class="fora-day__stamp">
-                        <span>${num}</span>
-                        <span class="fora-day__stamp-rule" aria-hidden="true"></span>
-                        <bdi dir="ltr">${esc(d.date)}</bdi>
-                      </span>
-                      ${d.illus ? `<span class="illus-tag">${esc(doc.ui.illusBadge)}</span>` : ""}
-                    </div>
-
-                    <div class="fora-day__copy">
-                      <header class="fora-day__header">
-                        <div class="fora-day__index">
-                          <span class="fora-day__num">${num}</span>
-                          <span class="fora-day__index-rule" aria-hidden="true"></span>
-                          <span class="fora-day__date">${esc(d.day)} · <bdi dir="ltr">${esc(d.date)}</bdi></span>
+                  <article class="fora-chapter ${idx === 0 ? "is-active" : ""}" id="fora-day-${idx}" data-fora-day="${idx}" data-field="/itinerary/days/${idx}">
+                    <div class="fora-chapter__watermark" aria-hidden="true">${num}</div>
+                    <div class="fora-chapter__inner">
+                      <img class="fora-chapter__print-img" src="${esc(d.img)}" alt="${esc(d.title)}" />
+                      <header class="fora-chapter__head">
+                        <div class="fora-chapter__kicker">
+                          <span class="fora-chapter__badge">${esc(d.day)}</span>
+                          <span class="fora-chapter__rule" aria-hidden="true"></span>
+                          <span class="fora-chapter__date"><bdi dir="ltr">${esc(d.date)}</bdi></span>
                         </div>
-                        <h3 class="fora-day__title">${esc(d.title)}</h3>
+                        <h3 class="fora-chapter__title">${esc(d.title)}</h3>
                       </header>
 
-                      <div class="fora-day__beats">
-                        <div>
+                      <div class="fora-chapter__beats">
+                        <div class="fora-beat">
                           <p class="fora-beat__label">${esc(doc.ui.firstPartLabel)}</p>
                           <p class="fora-beat__text">${esc(d.firstPart)}</p>
                         </div>
-                        <div>
+                        <div class="fora-beat">
                           <p class="fora-beat__label">${esc(doc.ui.laterPartLabel)}</p>
                           <p class="fora-beat__text">${esc(d.laterPart)}</p>
                         </div>
                       </div>
 
-                      <footer class="fora-day__meta">
+                      <footer class="fora-chapter__meta">
                         <p class="fora-meta-row fora-meta-row--stay">
                           <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg>
                           <span>${esc(d.overnight)}</span>
@@ -5654,18 +6028,30 @@
       mountBrochureMap(doc);
     }
 
-    /* Fora-Style Continuous Scroll-Driven Itinerary Choreography (GPU-Only rAF Scrub) */
+    /* Royal Gulf x Fora Cinematic Scroll Theater Engine (24k Gold Curtain Wipe + Dial Roll + Depth Parallax) */
     let foraScrollCleanup = null;
     function initForaItineraryScroll(doc) {
       if (foraScrollCleanup) { foraScrollCleanup(); foraScrollCleanup = null; }
       const container = document.getElementById("fora-days");
-      if (!container) return;
-      const cards = Array.from(container.querySelectorAll("[data-fora-day]"));
+      const stage = document.getElementById("fora-stage");
+      if (!container || !stage) return;
+
+      const chapters = Array.from(container.querySelectorAll("[data-fora-day]"));
+      const slides = Array.from(stage.querySelectorAll("[data-fora-slide]"));
       const jumpBtns = Array.from(document.querySelectorAll("[data-fora-jump]"));
       const progressBar = document.getElementById("fora-progress-bar");
       const activeLabel = document.getElementById("fora-active-label");
       const ribbonStrip = document.getElementById("fora-ribbon-days");
-      if (!cards.length) return;
+      const dialStrip = document.getElementById("fora-dial-strip");
+      const stageDate = document.getElementById("fora-stage-date");
+      const stageStay = document.getElementById("fora-stage-stay");
+      const stageIllus = document.getElementById("fora-stage-illus");
+      if (!chapters.length || !slides.length) return;
+
+      const smoothstep = (e0, e1, x) => {
+        const t = Math.max(0, Math.min(1, (x - e0) / (e1 - e0)));
+        return t * t * (3 - 2 * t);
+      };
 
       let rafId = 0;
       let lastActiveIdx = -1;
@@ -5673,50 +6059,102 @@
       const update = () => {
         rafId = 0;
         const vh = window.innerHeight || 900;
+        const vw = window.innerWidth || 1440;
+        const isStacked = vw <= 940 || document.body.classList.contains("is-mobile-frame");
         const reduced = prefersReducedMotion();
 
+        // Optical focal line: centered in desktop viewport; centered in lower reading zone under pinned stage on mobile!
+        const stageRect = stage.getBoundingClientRect();
+        const focusY = isStacked
+          ? Math.min(vh * 0.72, stageRect.bottom + Math.max(120, (vh - stageRect.bottom) * 0.45))
+          : vh * 0.50;
+
         // Batch DOM reads first (zero layout thrash)
-        const cRect = container.getBoundingClientRect();
-        const rects = cards.map((el) => el.getBoundingClientRect());
+        const rects = chapters.map((el) => el.getBoundingClientRect());
+        const centers = rects.map((r) => r.top + r.height * 0.5);
 
-        // Compute section progress [0..1]
-        const totalScrollable = Math.max(1, cRect.height - vh * 0.55);
-        const secProgress = Math.max(0, Math.min(1, (-cRect.top + vh * 0.22) / totalScrollable));
+        // Compute continuous floatIdx in [0, N-1] across chapter centers
+        const lastIdx = centers.length - 1;
+        let floatIdx = 0;
+        if (focusY <= centers[0]) {
+          floatIdx = 0;
+        } else if (focusY >= centers[lastIdx]) {
+          floatIdx = lastIdx;
+        } else {
+          for (let i = 0; i < lastIdx; i++) {
+            if (focusY >= centers[i] && focusY <= centers[i + 1]) {
+              const span = Math.max(1, centers[i + 1] - centers[i]);
+              floatIdx = i + (focusY - centers[i]) / span;
+              break;
+            }
+          }
+        }
 
-        // Find day closest to optical center (46% of viewport height)
-        const focusY = vh * 0.48;
-        let bestIdx = 0;
-        let bestDist = Infinity;
-        const metrics = rects.map((r, i) => {
-          const center = r.top + r.height * 0.5;
-          const dist = Math.abs(center - focusY);
-          if (dist < bestDist) { bestDist = dist; bestIdx = i; }
-          const rawP = Math.max(-1, Math.min(1, (center - focusY) / Math.max(260, vh * 0.68)));
-          const linearFocus = Math.max(0, Math.min(1, 1 - Math.abs(rawP) * 0.88));
-          const smoothFocus = linearFocus * linearFocus * (3 - 2 * linearFocus);
-          return { rawP, smoothFocus };
-        });
+        const activeIdx = Math.max(0, Math.min(lastIdx, Math.round(floatIdx)));
+        const secProgress = lastIdx > 0 ? floatIdx / lastIdx : 0;
 
-        // Batch DOM writes
+        // Batch DOM writes: ribbon progress & rolling golden watch-dial
         if (progressBar) {
           progressBar.style.setProperty("--fora-progress", secProgress.toFixed(4));
         }
+        if (dialStrip) {
+          dialStrip.style.setProperty("--float-idx", (reduced ? activeIdx : floatIdx).toFixed(4));
+        }
 
-        cards.forEach((el, i) => {
+        // Drive 24k Gold Curtain Wipe + Ken Burns Zoom + 3D Recession across all 10 slides
+        slides.forEach((slide, i) => {
+          slide.classList.toggle("is-reduced-active", i === activeIdx);
+          if (reduced) return;
+
+          if (i === 0) {
+            const nextWipe = smoothstep(0.16, 0.78, floatIdx);
+            slide.style.setProperty("--wipe", "1");
+            slide.style.setProperty("--beam", "0");
+            slide.style.setProperty("--recede", nextWipe.toFixed(4));
+            return;
+          }
+
+          // Slide i enters as floatIdx crosses [i - 1 -> i], locking cleanly at 1.0 before center
+          const localIn = floatIdx - (i - 1);
+          const wipe = smoothstep(0.16, 0.78, localIn);
+          // Molten 24k gold beam glows brightest mid-wipe (sin curve) and vanishes cleanly at 0 & 1
+          const beam = wipe > 0.01 && wipe < 0.99 ? Math.sin(wipe * Math.PI) : 0;
+          // Slide i recedes softly once slide i+1 begins wiping over it
+          const localOut = floatIdx - i;
+          const recede = i < lastIdx ? smoothstep(0.16, 0.78, localOut) : 0;
+
+          slide.style.setProperty("--wipe", wipe.toFixed(4));
+          slide.style.setProperty("--beam", beam.toFixed(4));
+          slide.style.setProperty("--recede", recede.toFixed(4));
+        });
+
+        // Drive staggered parallax & focus bloom across text chapters
+        chapters.forEach((el, i) => {
+          const rawP = Math.max(-1, Math.min(1, (centers[i] - focusY) / Math.max(240, vh * 0.62)));
+          const linFocus = Math.max(0, Math.min(1, 1 - Math.abs(rawP) * 0.92));
+          const focus = linFocus * linFocus * (3 - 2 * linFocus);
           if (reduced) {
             el.style.setProperty("--p", "0");
             el.style.setProperty("--focus", "1");
           } else {
-            el.style.setProperty("--p", metrics[i].rawP.toFixed(4));
-            el.style.setProperty("--focus", metrics[i].smoothFocus.toFixed(4));
+            el.style.setProperty("--p", rawP.toFixed(4));
+            el.style.setProperty("--focus", focus.toFixed(4));
           }
-          el.classList.toggle("is-active", i === bestIdx);
+          el.classList.toggle("is-active", i === activeIdx);
         });
 
-        if (bestIdx !== lastActiveIdx) {
-          lastActiveIdx = bestIdx;
+        // Update HUD text, illus badge, and active ribbon pill only when integer day changes
+        if (activeIdx !== lastActiveIdx) {
+          lastActiveIdx = activeIdx;
+          const d = doc.itinerary.days[activeIdx];
+          if (d) {
+            if (activeLabel) activeLabel.innerHTML = `${esc(d.day)} · <bdi dir="ltr">${esc(d.date)}</bdi>`;
+            if (stageDate) stageDate.innerHTML = `${esc(d.day)} · <bdi dir="ltr">${esc(d.date)}</bdi>`;
+            if (stageStay) stageStay.textContent = d.overnight;
+            if (stageIllus) stageIllus.classList.toggle("is-visible", Boolean(d.illus));
+          }
           jumpBtns.forEach((btn, i) => {
-            const on = i === bestIdx;
+            const on = i === activeIdx;
             btn.classList.toggle("is-active", on);
             btn.setAttribute("aria-current", on ? "step" : "false");
             if (on && ribbonStrip && ribbonStrip.scrollWidth > ribbonStrip.clientWidth) {
@@ -5724,10 +6162,6 @@
               ribbonStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: reduced ? "auto" : "smooth" });
             }
           });
-          if (activeLabel && doc.itinerary.days[bestIdx]) {
-            const d = doc.itinerary.days[bestIdx];
-            activeLabel.innerHTML = `${esc(d.day)} · <bdi dir="ltr">${esc(d.date)}</bdi>`;
-          }
         }
       };
 
@@ -5737,7 +6171,7 @@
 
       window.addEventListener("scroll", schedule, { passive: true });
       window.addEventListener("resize", schedule, { passive: true });
-      // Synchronous initial paint so there is ZERO scroll-flash on first render
+      // Synchronous initial paint -> zero scroll-flash
       update();
 
       foraScrollCleanup = () => {
@@ -5926,15 +6360,16 @@
         });
       });
 
-      // Smooth jump from sticky Fora day-ribbon buttons directly to each Day Chapter
+      // Smooth jump from sticky Royal Emerald day-ribbon buttons directly to each Day Chapter
       root.querySelectorAll("[data-fora-jump]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.getAttribute("data-fora-jump"));
           const target = document.getElementById(`fora-day-${idx}`);
           if (target) {
+            const isStacked = (window.innerWidth || 1440) <= 940 || document.body.classList.contains("is-mobile-frame");
             target.scrollIntoView({
               behavior: prefersReducedMotion() ? "auto" : "smooth",
-              block: "center"
+              block: isStacked ? "start" : "center"
             });
           }
         });
