@@ -1043,9 +1043,9 @@
 
     .cover-facts {
       margin: 0;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1rem 2.25rem;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.95rem 2rem;
       padding-block: 1rem;
       border-block-start: 1px solid var(--line-dark);
       border-block-end: 1px solid var(--line-dark);
@@ -1531,12 +1531,16 @@
 
     @media (max-width: 640px) {
       .restore-studio-btn {
-        inset-block-start: 0.42rem;
-        inset-block-end: auto;
-        inset-inline-start: 0.5rem;
+        inset-block-start: auto;
+        inset-block-end: 0.72rem;
+        inset-inline-start: 0.65rem;
         padding: 0.24rem 0.55rem;
-        font-size: 0.66rem;
-        opacity: 0.72;
+        font-size: 0.64rem;
+        opacity: 0.52;
+      }
+
+      body:has(.voice-float-pill.is-visible) .restore-studio-btn {
+        inset-block-end: 4.1rem;
       }
 
       .voice-float-pill {
@@ -2076,193 +2080,403 @@
     }
 
     /* ==========================================================================
-       BAND 5: Day-by-Day Editorial Itinerary Ledger (Smooth CSS Grid Accordion!)
+       BAND 5: Fora-Inspired Luxury Day-by-Day Editorial Split & Scroll Motion
        ========================================================================== */
-    .ledger-top {
+    .fora-top {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
       gap: 1.25rem 2.5rem;
-      margin-block-end: 2.25rem;
+      margin-block-end: 2rem;
     }
 
-    .ledger-controls {
-      display: inline-flex;
-      gap: 0.5rem;
-    }
-
-    .ledger-ctrl-btn {
-      border: 1px solid var(--line);
-      background: var(--card);
-      color: var(--forest);
-      padding: 0.5rem 1rem;
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: border-color 180ms ease, background-color 180ms ease;
-    }
-
-    .ledger-ctrl-btn:hover {
-      border-color: var(--forest);
-    }
-
-    .itinerary-ledger {
-      border-block-end: 1px solid var(--line);
-    }
-
-    .ledger-day {
-      border-block-start: 1px solid var(--line);
-    }
-
-    .ledger-day__head {
-      appearance: none;
-      background: transparent;
-      border: 0;
-      inline-size: 100%;
-      text-align: start;
-      cursor: pointer;
-      padding-block: 1.3rem;
-      padding-inline: 0.35rem;
-      display: grid;
-      grid-template-columns: 6.2rem minmax(0, 1fr) 2rem;
-      gap: 0.45rem 1.4rem;
-      align-items: center;
-      transition: background-color 200ms ease;
-    }
-
-    .ledger-day__head:hover {
-      background: rgba(240, 232, 214, 0.48);
-    }
-
-    .ledger-day__num {
-      font-size: 0.88rem;
-      font-weight: 600;
+    .fora-count-meta {
+      font-family: var(--serif-en);
+      font-size: 1.15rem;
+      font-style: italic;
       color: var(--ochre);
       white-space: nowrap;
     }
 
-    .ledger-day__titles {
+    .proposal-viewport[lang="ar"] .fora-count-meta {
+      font-family: var(--serif-ar);
+      font-style: normal;
+      font-size: 1.05rem;
+    }
+
+    /* Sticky Minimalist Chapter Ribbon + Continuous Golden Scroll Progress */
+    .fora-ribbon {
+      position: sticky;
+      inset-block-start: 0;
+      z-index: 45;
+      background: rgba(248, 244, 234, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-block-start: 1px solid var(--line);
+      border-block-end: 1px solid var(--line);
+      margin-inline: calc(var(--gutter) * -1);
+      padding-inline: var(--gutter);
+      margin-block-end: clamp(1.5rem, 3cqi, 2.5rem);
+    }
+
+    .fora-ribbon__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-block-size: 3.35rem;
+    }
+
+    .fora-ribbon__days {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-block: 0.35rem;
+    }
+
+    .fora-ribbon__days::-webkit-scrollbar {
+      display: none;
+    }
+
+    .fora-jump-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-family: var(--serif-en);
+      font-size: 1.08rem;
+      font-weight: 500;
+      padding: 0.42rem 0.68rem;
+      cursor: pointer;
+      position: relative;
+      flex: none;
+      transition: color 220ms var(--ease-royal);
+    }
+
+    .fora-jump-btn::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0.45rem;
+      inset-block-end: 0.1rem;
+      block-size: 1.5px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform 280ms var(--ease-royal);
+    }
+
+    .fora-jump-btn:hover {
+      color: var(--forest);
+    }
+
+    .fora-jump-btn.is-active {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    .fora-jump-btn.is-active::after {
+      transform: scaleX(1);
+    }
+
+    .fora-ribbon__active-label {
+      font-size: 0.82rem;
+      color: var(--ochre);
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-inline-size: 22rem;
+    }
+
+    .fora-ribbon__progress {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: -1px;
+      block-size: 2px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--forest) 100%);
+      transform-origin: left center;
+      transform: scaleX(var(--fora-progress, 0));
+      will-change: transform;
+      pointer-events: none;
+    }
+
+    .proposal-viewport[dir="rtl"] .fora-ribbon__progress {
+      transform-origin: right center;
+    }
+
+    /* Editorial Full-Height Split Chapters */
+    .fora-days {
       display: flex;
       flex-direction: column;
-      gap: 0.18rem;
+      gap: clamp(2rem, 4cqi, 3.25rem);
+    }
+
+    .fora-day {
+      --p: 0;
+      --focus: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.94fr) minmax(0, 1.06fr);
+      align-items: stretch;
+      min-block-size: clamp(28rem, 62vh, 38rem);
+      background: var(--card);
+      border: 1px solid var(--line);
+      position: relative;
+      scroll-margin-block-start: 4.6rem;
+      transition: border-color 420ms var(--ease-royal), box-shadow 420ms var(--ease-royal);
+    }
+
+    .fora-day.is-active {
+      border-color: rgba(198, 161, 91, 0.72);
+      box-shadow: 0 22px 54px rgba(11, 61, 46, 0.055);
+    }
+
+    /* Full-Height Matched Photo Column (Exact height = height of the day!) */
+    .fora-day__media {
+      position: relative;
+      align-self: stretch;
+      overflow: hidden;
+      background: var(--sand);
+      min-block-size: 100%;
+      opacity: calc(0.68 + var(--focus, 1) * 0.32);
+      will-change: opacity;
+    }
+
+    .fora-day__img-track {
+      position: absolute;
+      inset-inline: 0;
+      inset-block: -12%;
+      inline-size: 100%;
+      block-size: 124%;
+      transform: translate3d(0, calc(var(--p, 0) * -36px), 0) scale(calc(1.075 - var(--focus, 1) * 0.065));
+      will-change: transform;
+    }
+
+    .fora-day__img {
+      display: block;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      filter: brightness(calc(0.9 + var(--focus, 1) * 0.1));
+    }
+
+    .fora-day__media::before {
+      content: "";
+      position: absolute;
+      inset: 0.75rem;
+      border: 1px solid rgba(246, 230, 189, calc(0.22 + var(--focus, 1) * 0.4));
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .fora-day__media::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 42, 32, 0.04) 0%, transparent 45%, rgba(6, 42, 32, 0.48) 100%);
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .fora-day__stamp {
+      position: absolute;
+      inset-block-end: 1.35rem;
+      inset-inline-start: 1.45rem;
+      z-index: 3;
+      color: var(--on-dark);
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      text-shadow: 0 2px 12px rgba(4, 24, 18, 0.55);
+    }
+
+    .proposal-viewport[lang="ar"] .fora-day__stamp {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.82rem;
+    }
+
+    .fora-day__stamp-rule {
+      inline-size: 1.35rem;
+      block-size: 1px;
+      background: var(--gold-light);
+    }
+
+    /* Minimalist, Ultra-Clear Editorial Copy Column with Scroll-Linked Typographic Velocity */
+    .fora-day__copy {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: clamp(1.35rem, 2.5cqi, 1.9rem);
+      padding: clamp(2.1rem, 3.8cqi, 3.4rem) clamp(1.6rem, 4.2cqi, 3.6rem);
       min-inline-size: 0;
     }
 
-    .ledger-day__title {
-      font-family: var(--font-h3);
-      font-size: clamp(1.36rem, 2.1cqi, 1.78rem);
-      color: var(--forest);
-      line-height: 1.22;
+    .fora-day__copy::before {
+      content: "";
+      position: absolute;
+      inset-inline-start: 0;
+      inset-block: 14%;
+      inline-size: 2px;
+      background: linear-gradient(180deg, transparent 0%, var(--gold) 30%, var(--gold) 70%, transparent 100%);
+      transform-origin: center;
+      transform: scaleY(var(--focus, 1));
+      opacity: calc(0.18 + var(--focus, 1) * 0.82);
+      pointer-events: none;
     }
 
-    .ledger-day__overnight {
-      font-size: 0.85rem;
+    .fora-day__header {
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      transform: translate3d(0, calc(var(--p, 0) * 16px), 0);
+      opacity: calc(0.54 + var(--focus, 1) * 0.46);
+      will-change: transform, opacity;
+    }
+
+    .fora-day__index {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .fora-day__num {
+      font-family: var(--serif-en);
+      font-size: clamp(2.15rem, 3.2cqi, 2.85rem);
+      font-weight: 500;
+      line-height: 0.92;
+      color: var(--ochre);
+      letter-spacing: -0.02em;
+      transition: color 320ms ease;
+    }
+
+    .fora-day.is-active .fora-day__num {
+      color: var(--gold);
+    }
+
+    .fora-day__index-rule {
+      inline-size: 1.85rem;
+      block-size: 1px;
+      background: var(--gold);
+      opacity: 0.75;
+    }
+
+    .fora-day__date {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
-    .ledger-day__toggle {
-      font-size: 1.35rem;
+    .proposal-viewport[lang="ar"] .fora-day__date {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.84rem;
+    }
+
+    .fora-day__title {
+      font-family: var(--font-h3);
+      font-size: clamp(1.55rem, 2.45cqi, 2.2rem);
+      font-weight: 500;
       color: var(--forest);
-      justify-self: end;
-      line-height: 1;
-      transition: transform 320ms var(--ease-royal);
+      line-height: 1.18;
+      letter-spacing: -0.015em;
+      max-inline-size: 24ch;
     }
 
-    .ledger-day.is-open .ledger-day__toggle {
-      transform: rotate(180deg);
+    .proposal-viewport[lang="ar"] .fora-day__title {
+      line-height: 1.38;
+      letter-spacing: 0;
     }
 
-    /* Smooth Silky Grid-Row Accordion Animation */
-    .ledger-day__collapse {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 440ms var(--ease-royal), opacity 340ms ease;
-    }
-
-    .ledger-day.is-open .ledger-day__collapse {
-      grid-template-rows: 1fr;
-      opacity: 1;
-    }
-
-    .ledger-day__collapse-inner {
-      overflow: hidden;
-    }
-
-    .ledger-day__body {
-      padding-block: 0.25rem 2.15rem;
-      padding-inline-start: 7.6rem;
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 0.92fr);
-      gap: 1.65rem 2.75rem;
-      align-items: start;
-    }
-
-    .ledger-day__prose {
+    .fora-day__beats {
       display: flex;
       flex-direction: column;
       gap: 1.15rem;
+      padding-inline-start: 1.15rem;
+      border-inline-start: 1px solid rgba(198, 161, 91, 0.38);
+      transform: translate3d(0, calc(var(--p, 0) * 26px), 0);
+      opacity: calc(0.48 + var(--focus, 1) * 0.52);
+      will-change: transform, opacity;
     }
 
-    .ledger-part__label {
-      font-size: 0.82rem;
+    .fora-beat__label {
+      font-size: 0.72rem;
       font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       color: var(--ochre);
-      margin-block-end: 0.28rem;
+      margin-block-end: 0.3rem;
     }
 
-    .ledger-part__text {
+    .proposal-viewport[lang="ar"] .fora-beat__label {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.84rem;
+    }
+
+    .fora-beat__text {
       color: var(--ink);
-      font-size: 0.95rem;
-      line-height: 1.66;
+      font-size: 0.96rem;
+      line-height: 1.7;
+      max-inline-size: 46ch;
     }
 
-    .ledger-part__halal {
-      padding-block-start: 0.85rem;
+    .fora-day__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.52rem;
+      padding-block-start: 1.15rem;
       border-block-start: 1px solid var(--line);
-      font-size: 0.87rem;
-      color: var(--ok);
+      transform: translate3d(0, calc(var(--p, 0) * 34px), 0);
+      opacity: calc(0.46 + var(--focus, 1) * 0.54);
+      will-change: transform, opacity;
+    }
+
+    .fora-meta-row {
       display: flex;
       align-items: center;
-      gap: 0.5rem;
+      gap: 0.55rem;
+      font-size: 0.85rem;
+      line-height: 1.45;
+      color: var(--muted);
+    }
+
+    .fora-meta-row--stay {
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .fora-meta-row--halal {
+      color: var(--ok);
       font-weight: 500;
     }
 
     .status-dot {
-      inline-size: 0.48rem;
-      block-size: 0.48rem;
+      inline-size: 0.46rem;
+      block-size: 0.46rem;
       border-radius: 50%;
       background: var(--ok);
       flex: none;
     }
 
-    .ledger-day__photo {
-      position: relative;
-      aspect-ratio: 16 / 10;
-      overflow: hidden;
-      background: var(--sand);
-    }
-
-    .ledger-day__photo img {
-      inline-size: 100%;
-      block-size: 100%;
-      object-fit: cover;
-      transform: scale(1.04);
-      transition: transform 760ms var(--ease-royal);
-    }
-
-    .ledger-day.is-open .ledger-day__photo img {
-      transform: scale(1);
-    }
-
     .illus-tag {
       position: absolute;
-      inset-block-end: 0.65rem;
-      inset-inline-end: 0.65rem;
-      background: rgba(6, 42, 32, 0.78);
+      inset-block-end: 1.2rem;
+      inset-inline-end: 1.25rem;
+      z-index: 3;
+      background: rgba(6, 42, 32, 0.76);
       color: var(--on-dark-muted);
-      font-size: 0.7rem;
+      font-size: 0.68rem;
       padding: 0.2rem 0.55rem;
       letter-spacing: 0.02em;
     }
@@ -3193,13 +3407,47 @@
         scroll-snap-align: start;
       }
 
-      .ledger-day__body {
-        padding-inline-start: 0;
+      .fora-day {
         grid-template-columns: minmax(0, 1fr);
+        min-block-size: 0;
       }
 
-      .ledger-day__photo {
-        order: -1;
+      .fora-day__media {
+        aspect-ratio: 4 / 3.15;
+        min-block-size: 15.5rem;
+        opacity: calc(0.76 + var(--focus, 1) * 0.24);
+      }
+
+      .fora-day__img-track {
+        transform: translate3d(0, calc(var(--p, 0) * -20px), 0) scale(calc(1.06 - var(--focus, 1) * 0.05));
+      }
+
+      .fora-day__copy {
+        padding: 1.5rem 1.25rem 1.75rem;
+        gap: 1.15rem;
+      }
+
+      .fora-day__copy::before {
+        display: none;
+      }
+
+      .fora-day__header {
+        transform: translate3d(0, calc(var(--p, 0) * 10px), 0);
+        opacity: calc(0.68 + var(--focus, 1) * 0.32);
+      }
+
+      .fora-day__beats {
+        transform: translate3d(0, calc(var(--p, 0) * 15px), 0);
+        opacity: calc(0.65 + var(--focus, 1) * 0.35);
+      }
+
+      .fora-day__meta {
+        transform: translate3d(0, calc(var(--p, 0) * 19px), 0);
+        opacity: calc(0.62 + var(--focus, 1) * 0.38);
+      }
+
+      .fora-ribbon__active-label {
+        display: none;
       }
 
       /* Exact Brochure Route Map Mobile Behavior (route.css lines 285-339) */
@@ -3259,9 +3507,20 @@
       }
     }
 
-    @container proposal (inline-size <= 540px) {
+    @container proposal (inline-size <= 768px) {
+      .top-utility {
+        font-size: 0.7rem;
+        padding-block: 0.36rem;
+      }
+
+      .top-utility__inner {
+        gap: 0.55rem;
+      }
+
       .top-utility__tagline {
-        display: none;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
       }
 
       .band {
@@ -3270,11 +3529,20 @@
 
       .band--cover {
         padding-block-start: 0;
+        padding-block-end: 2.85rem;
+        background: linear-gradient(180deg, #093427 0%, #093427 65%, #062A20 100%);
+      }
+
+      .band--cover .mashrabiya-hero {
+        opacity: 0.14;
+        -webkit-mask-image: linear-gradient(180deg, transparent 52%, #000 100%);
+        mask-image: linear-gradient(180deg, transparent 52%, #000 100%);
       }
 
       .cover-nav {
-        padding-block: 0.85rem;
+        padding-block: 0.78rem;
         margin-block-end: 0;
+        border-block-end: 0;
       }
 
       .wordmark__sub,
@@ -3283,8 +3551,8 @@
       }
 
       .wordmark__mark {
-        inline-size: 2.15rem;
-        block-size: 2.15rem;
+        inline-size: 2.1rem;
+        block-size: 2.1rem;
       }
 
       .wordmark__title {
@@ -3297,21 +3565,41 @@
 
       .cover-media {
         order: -1;
+        justify-self: stretch;
+        inline-size: calc(100% + var(--gutter) * 2);
         max-inline-size: none;
         margin-inline: calc(var(--gutter) * -1);
       }
 
       .hero-arch-wrap {
-        aspect-ratio: 4 / 3.45;
+        aspect-ratio: 4 / 4.25;
+        inline-size: 100%;
       }
 
       .hero-arch-wrap > img {
         inset: 0;
         inline-size: 100%;
         block-size: 100%;
+        object-fit: cover;
+        object-position: 56% 42%;
         clip-path: none;
-        -webkit-mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
-        mask-image: linear-gradient(180deg, #000 50%, transparent 100%);
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .hero-arch-wrap::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        background: linear-gradient(
+          180deg,
+          rgba(9, 52, 39, 0.04) 0%,
+          rgba(9, 52, 39, 0) 42%,
+          rgba(9, 52, 39, 0.36) 64%,
+          rgba(9, 52, 39, 0.84) 84%,
+          #093427 100%
+        );
       }
 
       .hero-arch-svg,
@@ -3320,10 +3608,21 @@
       }
 
       .cover-copy {
-        margin-block-start: -3.1rem;
+        margin-block-start: -5.35rem;
         position: relative;
         z-index: 3;
-        gap: 1.2rem;
+        gap: 1.15rem;
+      }
+
+      .cover-title {
+        font-size: clamp(2.65rem, 11.2cqi, 3.65rem);
+        line-height: 1.03;
+        text-shadow: 0 4px 28px rgba(4, 24, 18, 0.48);
+      }
+
+      .proposal-viewport[lang="ar"] .cover-title {
+        font-size: clamp(2.35rem, 10.2cqi, 3.35rem);
+        line-height: 1.24;
       }
 
       .host-column {
@@ -3359,15 +3658,10 @@
       }
 
       .restore-studio-btn {
-        inset-block-start: 0.55rem;
-        inset-block-end: auto;
-        inset-inline-start: 0.55rem;
-        opacity: 0.75;
-      }
-
-      .ledger-day__head {
-        grid-template-columns: 4.1rem minmax(0, 1fr) 1.5rem;
-        gap: 0.35rem 0.75rem;
+        inset-block-start: auto;
+        inset-block-end: 0.72rem;
+        inset-inline-start: 0.65rem;
+        opacity: 0.52;
       }
 
       .care-four,
@@ -3425,6 +3719,20 @@
         transform: none;
       }
 
+      .fora-day__media,
+      .fora-day__img-track,
+      .fora-day__header,
+      .fora-day__beats,
+      .fora-day__meta,
+      .fora-day__copy::before {
+        transform: none !important;
+        opacity: 1 !important;
+      }
+
+      .fora-day__img {
+        filter: none !important;
+      }
+
       .stay-card:hover,
       .voice-fab:hover,
       .display-route-map-dot:hover {
@@ -3433,8 +3741,21 @@
     }
 
     @media print {
-      .studio-bar, .xray-banner, .restore-studio-btn, .cover-nav__actions, .voice-fab, .map-replay-btn {
+      .studio-bar, .xray-banner, .restore-studio-btn, .cover-nav__actions, .voice-fab, .map-replay-btn, .fora-ribbon {
         display: none !important;
+      }
+      .fora-day {
+        break-inside: avoid;
+        page-break-inside: avoid;
+        min-block-size: 0;
+      }
+      .fora-day__media,
+      .fora-day__img-track,
+      .fora-day__header,
+      .fora-day__beats,
+      .fora-day__meta {
+        transform: none !important;
+        opacity: 1 !important;
       }
       .js-motion [data-reveal] {
         opacity: 1 !important;
@@ -3535,7 +3856,7 @@
         brand: {
           name: "Vietnam Safar",
           sub: "Private Vietnam journeys",
-          utilityTag: "Premium private Vietnam · for Gulf families",
+          utilityTag: "Premium private Vietnam",
           logoUrl: "./vietnam-safar-mockup-assets/logo-dark.webp"
         },
         assets: {
@@ -3544,7 +3865,7 @@
             alt: "Calm white sand beach and palms in Phu Quoc"
           }
         },
-        traveler: { customerName: "the Al Mansouri family", adults: 3, children: 3 },
+        traveler: { customerName: "The Al Mansouri Family", adults: 3, children: 3 },
         trip: {
           title: "You came to rest, | not to manage a holiday.",
           lede: "Private, unhurried, and clear about every meal and every prayer — shaped around how your family travels.",
@@ -3650,7 +3971,7 @@
             { place: "Every City", title: "Halal & Prayer, Ready Ahead", txt: "Friday prayer at Hanoi’s Al-Noor Mosque, prayer mats and qibla set in every suite, and alcohol-free verified kitchens.", img: "./assets/ha-noi/hanoi1.jpg", alt: "Golden sunrise light over Hoan Kiem Lake in Hanoi" }
           ],
           ledgerTitle: "Day-by-day | itinerary",
-          ledgerLead: "Open any day to see the rhythm, overnight stay, and dining plan. Timing bends around flights, prayer, and rest.",
+          ledgerLead: "Scroll gently through each day’s rhythm, private stay, and verified halal table — every timing still bends around your family.",
           days: [
             {
               day: "Day 1", date: "25 Mar", title: "Arrive in Hanoi and settle into connecting suites", overnight: "Overnight · Pullman Hanoi",
@@ -3800,7 +4121,7 @@
         ],
         ui: {
           nav: { map: "Route", days: "Itinerary", stays: "Stays", halal: "Halal", price: "Quotation", pdf: "PDF" },
-          dedication: "Prepared privately for ",
+          dedication: "Prepared for",
           dates: "Dates", length: "Length", travelling: "Travelling",
           linkRead: "Read your journey ↓",
           linkPrice: "Go to your quotation",
@@ -3916,7 +4237,7 @@
             { place: "في كل وجهة", title: "الحلال والصلاة مرتّبان مسبقاً", txt: "صلاة الجمعة في مسجد النور بهانوي، وسجاد الصلاة والقبلة في كل جناح، ومطابخ حلال دون كحول.", img: "./assets/ha-noi/hanoi1.jpg", alt: "شروق هادئ فوق بحيرة هوان كيم في هانوي" }
           ],
           ledgerTitle: "تفاصيل الرحلة | يوماً بيوم",
-          ledgerLead: "افتحوا أي يوم للاطلاع على الإيقاع والإقامة وترتيبات الطعام. المواعيد مرنة حول الطيران والصلاة.",
+          ledgerLead: "تصفّحوا إيقاع كل يوم وإقامتكم الخاصة وترتيبات الطعام الحلال — كل توقيت يبقى مرناً حول رحلتكم وصلاتكم.",
           days: [
             { day: "اليوم 1", date: "25 مارس", title: "الوصول إلى هانوي والاستقرار في الأجنحة المتصلة", overnight: "المبيت · بولمان هانوي", firstPart: "يستقبلكم مضيفنا عند بوابة الوصول باسم العائلة بينما تُحمل الأمتعة إلى سيارتكم الخاصة ومقاعد الأطفال مثبّتة مسبقاً.", laterPart: "تسجيل دخول مباشر إلى جناحين تنفيذيين متصلين، مع راحة هادئة وعشاء حلال في الجناح أو في غرفة عائلية خاصة.", halal: "عشاء هندي معتمد حلال · غرفة عائلية خاصة أو في الجناح", img: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false },
             { day: "اليوم 2", date: "26 مارس", title: "الحي القديم بالسيكلو ومسجد النور ودمى الماء", overnight: "المبيت · بولمان هانوي", firstPart: "جولة صباحية لطيفة في شوارع الحي القديم المظللة بسيكلو خاص في وقت مبكر يريح الجدة.", laterPart: "صلاة الجمعة في مسجد النور يليها غداء حلال معتمد، ثم ساعة راحة لصلاة العصر وعرض دمى الماء للأطفال قبل العشاء.", halal: "غداء حلال معتمد وعشاء عائلي مطلّ على البحيرة · دون كحول", img: "./vietnam-safar-mockup-assets/stop-hanoi.webp", illus: false },
@@ -4006,7 +4327,7 @@
         ],
         ui: {
           nav: { map: "المسار", days: "البرنامج", stays: "الإقامات", halal: "الحلال", price: "السعر", pdf: "PDF" },
-          dedication: "أُعدّت خصيصاً لـ",
+          dedication: "أُعدّت لـ",
           dates: "التاريخ", length: "المدة", travelling: "المسافرون",
           linkRead: "تصفحوا رحلتكم ↓",
           linkPrice: "الانتقال إلى عرض السعر",
@@ -4753,23 +5074,23 @@
 
             <div class="cover-grid">
               <div class="cover-copy">
-                <p class="eyebrow hero-anim" style="--hd: 40ms;" data-field="/traveler/customerName">${esc(doc.ui.dedication)}${esc(doc.traveler.customerName)}</p>
-                <h1 class="cover-title hero-anim" style="--hd: 140ms;" data-field="/trip/title">${splitHeadline(doc.trip.title)}</h1>
-                <p class="cover-lede hero-anim" style="--hd: 250ms;" data-field="/trip/lede">${esc(doc.trip.lede)}</p>
-                <p class="cover-route-chain hero-anim" style="--hd: 330ms;">${esc(doc.trip.routeChain)}</p>
+                <h1 class="cover-title hero-anim" style="--hd: 100ms;" data-field="/trip/title">${splitHeadline(doc.trip.title)}</h1>
+                <p class="cover-lede hero-anim" style="--hd: 210ms;" data-field="/trip/lede">${esc(doc.trip.lede)}</p>
+                <p class="cover-route-chain hero-anim" style="--hd: 290ms;">${esc(doc.trip.routeChain)}</p>
 
-                <dl class="cover-facts hero-anim" style="--hd: 410ms;">
+                <dl class="cover-facts hero-anim" style="--hd: 370ms;">
+                  <div data-field="/traveler/customerName"><dt>${esc(doc.ui.dedication)}</dt><dd>${esc(doc.traveler.customerName)}</dd></div>
                   <div data-field="/trip/travelDates"><dt>${esc(doc.ui.dates)}</dt><dd>${esc(doc.trip.travelDates)}</dd></div>
                   <div data-field="/trip/durationText"><dt>${esc(doc.ui.length)}</dt><dd>${esc(doc.trip.durationText)}</dd></div>
                   <div data-field="/trip/partyLabel"><dt>${esc(doc.ui.travelling)}</dt><dd>${esc(doc.trip.partyLabel)}</dd></div>
                 </dl>
 
-                <div class="cover-links hero-anim" style="--hd: 500ms;">
+                <div class="cover-links hero-anim" style="--hd: 460ms;">
                   <a href="#letter" class="text-link">${esc(doc.ui.linkRead)}</a>
                   <a href="#pricing" class="text-link">${esc(doc.ui.linkPrice)}</a>
                 </div>
 
-                <p class="cover-trust hero-anim" style="--hd: 580ms;">${SHIELD_SVG}<span>${esc(doc.ui.trustPrefix)}<bdi dir="ltr">${esc(doc.narrative.licenceCode)}</bdi></span></p>
+                <p class="cover-trust hero-anim" style="--hd: 540ms;">${SHIELD_SVG}<span>${esc(doc.ui.trustPrefix)}<bdi dir="ltr">${esc(doc.narrative.licenceCode)}</bdi></span></p>
               </div>
 
               <div class="cover-media" data-field="/assets/hero">
@@ -4965,63 +5286,87 @@
           </div>
         </section>
 
-        <!-- BAND 5: Day-by-Day Editorial Itinerary Ledger (Smooth Grid-Row Accordion!) -->
+        <!-- BAND 5: Fora-Inspired Luxury Day-by-Day Editorial Split & Scroll Choreography -->
         <section id="day-by-day" class="band band--paper">
           <div class="wrap">
-            <div class="ledger-top">
+            <div class="fora-top">
               <div class="section-head" data-reveal="up">
                 ${SHAMSA_DIVIDER_HTML}
                 <h2 class="section-title">${splitHeadline(doc.itinerary.ledgerTitle)}</h2>
                 <p class="section-lede">${esc(doc.itinerary.ledgerLead)}</p>
               </div>
-              <div class="ledger-controls" data-reveal="end">
-                <button type="button" class="ledger-ctrl-btn" id="btn-expand-all">${esc(doc.ui.expandAll)}</button>
-                <button type="button" class="ledger-ctrl-btn" id="btn-collapse-all">${esc(doc.ui.collapseAll)}</button>
-              </div>
+              <p class="fora-count-meta" data-reveal="end">${esc(doc.trip.durationText)}</p>
             </div>
 
-            <div class="itinerary-ledger" data-field="/itinerary/days">
-              ${doc.itinerary.days.map((d, idx) => {
-                const isOpen = state.openDays.includes(idx);
-                return `
-                  <article class="ledger-day ${isOpen ? "is-open" : ""}" data-day-row="${idx}" data-field="/itinerary/days/${idx}">
+            <!-- Sticky Minimalist Day-Jump Ribbon + Continuous Golden Scroll Progress -->
+            <nav class="fora-ribbon" id="fora-ribbon" aria-label="Jump to itinerary day">
+              <div class="fora-ribbon__inner">
+                <div class="fora-ribbon__days" id="fora-ribbon-days">
+                  ${doc.itinerary.days.map((d, idx) => `
                     <button
                       type="button"
-                      class="ledger-day__head"
-                      data-day-toggle="${idx}"
-                      aria-expanded="${isOpen}"
-                    >
-                      <span class="ledger-day__num">${esc(d.day)}</span>
-                      <span class="ledger-day__titles">
-                        <span class="ledger-day__title">${esc(d.title)}</span>
-                        <span class="ledger-day__overnight">${esc(d.overnight)} · <bdi dir="ltr">${esc(d.date)}</bdi></span>
-                      </span>
-                      <span class="ledger-day__toggle" aria-hidden="true">${isOpen ? "−" : "+"}</span>
-                    </button>
+                      class="fora-jump-btn ${idx === 0 ? "is-active" : ""}"
+                      data-fora-jump="${idx}"
+                      aria-current="${idx === 0 ? "step" : "false"}"
+                    >${String(idx + 1).padStart(2, "0")}</button>
+                  `).join("")}
+                </div>
+                <span class="fora-ribbon__active-label" id="fora-active-label">
+                  ${esc(doc.itinerary.days[0].day)} · <bdi dir="ltr">${esc(doc.itinerary.days[0].date)}</bdi>
+                </span>
+              </div>
+              <div class="fora-ribbon__progress" id="fora-progress-bar" aria-hidden="true"></div>
+            </nav>
 
-                    <div class="ledger-day__collapse">
-                      <div class="ledger-day__collapse-inner">
-                        <div class="ledger-day__body">
-                          <div class="ledger-day__prose">
-                            <div>
-                              <p class="ledger-part__label">${esc(doc.ui.firstPartLabel)}</p>
-                              <p class="ledger-part__text">${esc(d.firstPart)}</p>
-                            </div>
-                            <div>
-                              <p class="ledger-part__label">${esc(doc.ui.laterPartLabel)}</p>
-                              <p class="ledger-part__text">${esc(d.laterPart)}</p>
-                            </div>
-                            <p class="ledger-part__halal">
-                              <span class="status-dot" aria-hidden="true"></span>
-                              <span>${esc(d.halal)}</span>
-                            </p>
-                          </div>
-                          <div class="ledger-day__photo">
-                            <img src="${esc(d.img)}" alt="${esc(d.title)}" loading="lazy" />
-                            ${d.illus ? `<span class="illus-tag">${esc(doc.ui.illusBadge)}</span>` : ""}
-                          </div>
+            <!-- Full-Height Photo + Minimalist Copy Editorial Chapters -->
+            <div class="fora-days" id="fora-days" data-field="/itinerary/days">
+              ${doc.itinerary.days.map((d, idx) => {
+                const num = String(idx + 1).padStart(2, "0");
+                return `
+                  <article class="fora-day ${idx === 0 ? "is-active" : ""}" id="fora-day-${idx}" data-fora-day="${idx}" data-field="/itinerary/days/${idx}">
+                    <div class="fora-day__media">
+                      <div class="fora-day__img-track">
+                        <img class="fora-day__img" src="${esc(d.img)}" alt="${esc(d.title)}" loading="lazy" />
+                      </div>
+                      <span class="fora-day__stamp">
+                        <span>${num}</span>
+                        <span class="fora-day__stamp-rule" aria-hidden="true"></span>
+                        <bdi dir="ltr">${esc(d.date)}</bdi>
+                      </span>
+                      ${d.illus ? `<span class="illus-tag">${esc(doc.ui.illusBadge)}</span>` : ""}
+                    </div>
+
+                    <div class="fora-day__copy">
+                      <header class="fora-day__header">
+                        <div class="fora-day__index">
+                          <span class="fora-day__num">${num}</span>
+                          <span class="fora-day__index-rule" aria-hidden="true"></span>
+                          <span class="fora-day__date">${esc(d.day)} · <bdi dir="ltr">${esc(d.date)}</bdi></span>
+                        </div>
+                        <h3 class="fora-day__title">${esc(d.title)}</h3>
+                      </header>
+
+                      <div class="fora-day__beats">
+                        <div>
+                          <p class="fora-beat__label">${esc(doc.ui.firstPartLabel)}</p>
+                          <p class="fora-beat__text">${esc(d.firstPart)}</p>
+                        </div>
+                        <div>
+                          <p class="fora-beat__label">${esc(doc.ui.laterPartLabel)}</p>
+                          <p class="fora-beat__text">${esc(d.laterPart)}</p>
                         </div>
                       </div>
+
+                      <footer class="fora-day__meta">
+                        <p class="fora-meta-row fora-meta-row--stay">
+                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg>
+                          <span>${esc(d.overnight)}</span>
+                        </p>
+                        <p class="fora-meta-row fora-meta-row--halal">
+                          <span class="status-dot" aria-hidden="true"></span>
+                          <span>${esc(d.halal)}</span>
+                        </p>
+                      </footer>
                     </div>
                   </article>
                 `;
@@ -5304,8 +5649,102 @@
       wireHandlers(doc);
       setupRevealObserver();
       setupSealObserver();
+      initForaItineraryScroll(doc);
       initVoiceLetter(doc);
       mountBrochureMap(doc);
+    }
+
+    /* Fora-Style Continuous Scroll-Driven Itinerary Choreography (GPU-Only rAF Scrub) */
+    let foraScrollCleanup = null;
+    function initForaItineraryScroll(doc) {
+      if (foraScrollCleanup) { foraScrollCleanup(); foraScrollCleanup = null; }
+      const container = document.getElementById("fora-days");
+      if (!container) return;
+      const cards = Array.from(container.querySelectorAll("[data-fora-day]"));
+      const jumpBtns = Array.from(document.querySelectorAll("[data-fora-jump]"));
+      const progressBar = document.getElementById("fora-progress-bar");
+      const activeLabel = document.getElementById("fora-active-label");
+      const ribbonStrip = document.getElementById("fora-ribbon-days");
+      if (!cards.length) return;
+
+      let rafId = 0;
+      let lastActiveIdx = -1;
+
+      const update = () => {
+        rafId = 0;
+        const vh = window.innerHeight || 900;
+        const reduced = prefersReducedMotion();
+
+        // Batch DOM reads first (zero layout thrash)
+        const cRect = container.getBoundingClientRect();
+        const rects = cards.map((el) => el.getBoundingClientRect());
+
+        // Compute section progress [0..1]
+        const totalScrollable = Math.max(1, cRect.height - vh * 0.55);
+        const secProgress = Math.max(0, Math.min(1, (-cRect.top + vh * 0.22) / totalScrollable));
+
+        // Find day closest to optical center (46% of viewport height)
+        const focusY = vh * 0.48;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        const metrics = rects.map((r, i) => {
+          const center = r.top + r.height * 0.5;
+          const dist = Math.abs(center - focusY);
+          if (dist < bestDist) { bestDist = dist; bestIdx = i; }
+          const rawP = Math.max(-1, Math.min(1, (center - focusY) / Math.max(260, vh * 0.68)));
+          const linearFocus = Math.max(0, Math.min(1, 1 - Math.abs(rawP) * 0.88));
+          const smoothFocus = linearFocus * linearFocus * (3 - 2 * linearFocus);
+          return { rawP, smoothFocus };
+        });
+
+        // Batch DOM writes
+        if (progressBar) {
+          progressBar.style.setProperty("--fora-progress", secProgress.toFixed(4));
+        }
+
+        cards.forEach((el, i) => {
+          if (reduced) {
+            el.style.setProperty("--p", "0");
+            el.style.setProperty("--focus", "1");
+          } else {
+            el.style.setProperty("--p", metrics[i].rawP.toFixed(4));
+            el.style.setProperty("--focus", metrics[i].smoothFocus.toFixed(4));
+          }
+          el.classList.toggle("is-active", i === bestIdx);
+        });
+
+        if (bestIdx !== lastActiveIdx) {
+          lastActiveIdx = bestIdx;
+          jumpBtns.forEach((btn, i) => {
+            const on = i === bestIdx;
+            btn.classList.toggle("is-active", on);
+            btn.setAttribute("aria-current", on ? "step" : "false");
+            if (on && ribbonStrip && ribbonStrip.scrollWidth > ribbonStrip.clientWidth) {
+              const targetLeft = btn.offsetLeft - (ribbonStrip.clientWidth - btn.clientWidth) / 2;
+              ribbonStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: reduced ? "auto" : "smooth" });
+            }
+          });
+          if (activeLabel && doc.itinerary.days[bestIdx]) {
+            const d = doc.itinerary.days[bestIdx];
+            activeLabel.innerHTML = `${esc(d.day)} · <bdi dir="ltr">${esc(d.date)}</bdi>`;
+          }
+        }
+      };
+
+      const schedule = () => {
+        if (!rafId) rafId = requestAnimationFrame(update);
+      };
+
+      window.addEventListener("scroll", schedule, { passive: true });
+      window.addEventListener("resize", schedule, { passive: true });
+      // Synchronous initial paint so there is ZERO scroll-flash on first render
+      update();
+
+      foraScrollCleanup = () => {
+        window.removeEventListener("scroll", schedule);
+        window.removeEventListener("resize", schedule);
+        if (rafId) cancelAnimationFrame(rafId);
+      };
     }
 
     /* Animated Official Seal Stamp Observer (Exact Brochure LetterSealStamp.tsx!) */
@@ -5487,46 +5926,17 @@
         });
       });
 
-      // Toggle individual ledger days in-place so the silky CSS grid-template-rows accordion animates smoothly!
-      root.querySelectorAll("[data-day-toggle]").forEach((btn) => {
+      // Smooth jump from sticky Fora day-ribbon buttons directly to each Day Chapter
+      root.querySelectorAll("[data-fora-jump]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-day-toggle"));
-          const pos = state.openDays.indexOf(idx);
-          const openNow = pos < 0;
-          if (openNow) state.openDays.push(idx);
-          else state.openDays.splice(pos, 1);
-
-          const row = root.querySelector(`[data-day-row="${idx}"]`);
-          if (row) {
-            row.classList.toggle("is-open", openNow);
-            btn.setAttribute("aria-expanded", String(openNow));
-            const icon = btn.querySelector(".ledger-day__toggle");
-            if (icon) icon.textContent = openNow ? "−" : "+";
+          const idx = Number(btn.getAttribute("data-fora-jump"));
+          const target = document.getElementById(`fora-day-${idx}`);
+          if (target) {
+            target.scrollIntoView({
+              behavior: prefersReducedMotion() ? "auto" : "smooth",
+              block: "center"
+            });
           }
-        });
-      });
-
-      const expandAll = document.getElementById("btn-expand-all");
-      if (expandAll) expandAll.addEventListener("click", () => {
-        state.openDays = doc.itinerary.days.map((_, i) => i);
-        root.querySelectorAll("[data-day-row]").forEach((row) => {
-          row.classList.add("is-open");
-          const btn = row.querySelector("[data-day-toggle]");
-          btn?.setAttribute("aria-expanded", "true");
-          const icon = btn?.querySelector(".ledger-day__toggle");
-          if (icon) icon.textContent = "−";
-        });
-      });
-
-      const collapseAll = document.getElementById("btn-collapse-all");
-      if (collapseAll) collapseAll.addEventListener("click", () => {
-        state.openDays = [];
-        root.querySelectorAll("[data-day-row]").forEach((row) => {
-          row.classList.remove("is-open");
-          const btn = row.querySelector("[data-day-toggle]");
-          btn?.setAttribute("aria-expanded", "false");
-          const icon = btn?.querySelector(".ledger-day__toggle");
-          if (icon) icon.textContent = "+";
         });
       });
 
