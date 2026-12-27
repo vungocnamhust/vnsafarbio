@@ -1,0 +1,1535 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIETNAM SAFAR - Professional Travel & MICE</title>
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Noto+Sans+Arabic:wght@400;600;700&display=swap"
+        rel="stylesheet">
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        :root {
+            --primary-green: #1B4332;
+            --light-green: #65836c;
+            --accent-gold: #7DD3C0;
+            --accent-gold-light: #A8E6CF;
+            --bg-dark: #0F261C;
+            --bg-darker: #0A1A14;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Noto Sans Arabic', 'Inter', sans-serif;
+            background-color: var(--bg-dark);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* ===== FLOATING PARTICLES BACKGROUND ===== */
+        .particles-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            background: radial-gradient(circle, var(--accent-gold) 0%, transparent 70%);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatParticle var(--duration, 15s) ease-in-out infinite;
+            animation-delay: var(--delay, 0s);
+        }
+
+        @keyframes floatParticle {
+
+            0%,
+            100% {
+                opacity: 0;
+                transform: translateY(100vh) scale(0);
+            }
+
+            10% {
+                opacity: var(--opacity, 0.3);
+                transform: translateY(80vh) scale(1);
+            }
+
+            90% {
+                opacity: var(--opacity, 0.3);
+                transform: translateY(-10vh) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-20vh) scale(0);
+            }
+        }
+
+        /* ===== GEOMETRIC PATTERN OVERLAY (DISABLED) ===== */
+        .geometric-pattern {
+            display: none;
+        }
+
+        /* ===== ANIMATED GRADIENT WAVES ===== */
+        .gradient-waves {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 200%;
+            height: 400px;
+            pointer-events: none;
+            z-index: 0;
+            opacity: 0.15;
+        }
+
+        .wave {
+            position: absolute;
+            width: 200%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent 0%,
+                    var(--accent-gold) 25%,
+                    var(--primary-green) 50%,
+                    var(--accent-gold) 75%,
+                    transparent 100%);
+            opacity: 0.3;
+            animation: waveFlow var(--wave-duration, 20s) ease-in-out infinite;
+        }
+
+        .wave:nth-child(1) {
+            clip-path: path('M0,100 Q250,50 500,100 T1000,100 T1500,100 T2000,100 L2000,400 L0,400 Z');
+            --wave-duration: 25s;
+        }
+
+        .wave:nth-child(2) {
+            clip-path: path('M0,150 Q250,100 500,150 T1000,150 T1500,150 T2000,150 L2000,400 L0,400 Z');
+            --wave-duration: 20s;
+            animation-delay: -5s;
+            opacity: 0.2;
+        }
+
+        .wave:nth-child(3) {
+            clip-path: path('M0,200 Q250,150 500,200 T1000,200 T1500,200 T2000,200 L2000,400 L0,400 Z');
+            --wave-duration: 30s;
+            animation-delay: -10s;
+            opacity: 0.15;
+        }
+
+        @keyframes waveFlow {
+
+            0%,
+            100% {
+                transform: translateX(0);
+            }
+
+            50% {
+                transform: translateX(-25%);
+            }
+        }
+
+        /* ===== VIDEO OVERLAY WITH ENHANCED GRADIENT ===== */
+        .video-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(180deg,
+                    rgba(27, 67, 50, 0.92) 0%,
+                    rgba(15, 38, 28, 0.95) 50%,
+                    rgba(10, 26, 20, 0.98) 100%);
+            z-index: -1;
+        }
+
+        /* ===== ENHANCED CONTENT CARD WITH GLOW ===== */
+        .content-card {
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .content-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg,
+                    rgba(197, 160, 89, 0.05) 0%,
+                    transparent 50%,
+                    rgba(27, 67, 50, 0.05) 100%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .content-card:hover::before {
+            opacity: 1;
+        }
+
+        .content-card:hover {
+            border-color: rgba(197, 160, 89, 0.2);
+            box-shadow:
+                0 0 40px rgba(197, 160, 89, 0.08),
+                0 20px 40px rgba(0, 0, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* ===== DECORATIVE CORNER ACCENTS ===== */
+        .corner-accent {
+            position: absolute;
+            width: 60px;
+            height: 60px;
+            pointer-events: none;
+            opacity: 0.3;
+            transition: opacity 0.3s ease;
+        }
+
+        .corner-accent svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .corner-accent.top-right {
+            top: -1px;
+            right: -1px;
+        }
+
+        .corner-accent.bottom-left {
+            bottom: -1px;
+            left: -1px;
+            transform: rotate(180deg);
+        }
+
+        .content-card:hover .corner-accent {
+            opacity: 0.6;
+        }
+
+        /* ===== ENTRANCE ANIMATIONS ===== */
+        .animate-in {
+            opacity: 0;
+            transform: translateY(30px);
+            animation: slideUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        .animate-in-delay-1 {
+            animation-delay: 0.1s;
+        }
+
+        .animate-in-delay-2 {
+            animation-delay: 0.2s;
+        }
+
+        .animate-in-delay-3 {
+            animation-delay: 0.3s;
+        }
+
+        .animate-in-delay-4 {
+            animation-delay: 0.4s;
+        }
+
+        .animate-in-delay-5 {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes slideUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== STAGGERED FADE IN ===== */
+        @keyframes fadeInStagger {
+            0% {
+                opacity: 0;
+                transform: translateY(20px) scale(0.95);
+            }
+
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* ===== GLOW PULSE FOR ACCENT ELEMENTS ===== */
+        .glow-pulse {
+            animation: glowPulse 3s ease-in-out infinite;
+        }
+
+        @keyframes glowPulse {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 8px rgba(197, 160, 89, 0.4));
+            }
+
+            50% {
+                filter: drop-shadow(0 0 20px rgba(197, 160, 89, 0.6));
+            }
+        }
+
+        /* ===== SHIMMER EFFECT ===== */
+        .shimmer {
+            position: relative;
+            overflow: hidden;
+        }
+
+        .shimmer::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(90deg,
+                    transparent 0%,
+                    rgba(255, 255, 255, 0.08) 50%,
+                    transparent 100%);
+            transform: translateX(-100%);
+            animation: shimmer 3s ease-in-out infinite;
+            animation-delay: 2s;
+        }
+
+        @keyframes shimmer {
+            0% {
+                transform: translateX(-100%);
+            }
+
+            100% {
+                transform: translateX(100%);
+            }
+        }
+
+        /* ===== ENHANCED BUTTON LINKS ===== */
+        .btn-link {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-link::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                    transparent 0%,
+                    rgba(197, 160, 89, 0.1) 50%,
+                    transparent 100%);
+            transition: left 0.5s ease;
+        }
+
+        .btn-link:hover::before {
+            left: 100%;
+        }
+
+        .btn-link:active {
+            transform: scale(0.98);
+        }
+
+        .btn-link:hover {
+            box-shadow:
+                0 0 30px rgba(197, 160, 89, 0.15),
+                0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== ICON HOVER ANIMATION ===== */
+        .icon-wrapper {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-link:hover .icon-wrapper {
+            transform: scale(1.1) rotate(-5deg);
+            background: rgba(101, 131, 108, 0.3) !important;
+        }
+
+        /* ===== ALTERNATING SOCIAL LINK STYLES ===== */
+        .social-link-odd {
+            background: var(--light-green) !important;
+            border-color: var(--light-green) !important;
+        }
+
+        .social-link-odd .icon-wrapper {
+            background: rgba(255, 255, 255, 0.2) !important;
+            color: white !important;
+        }
+
+        .social-link-odd span {
+            color: white !important;
+        }
+
+        .social-link-odd:hover {
+            background: var(--primary-green) !important;
+        }
+
+        .social-link-even {
+            background: white !important;
+            border-color: white !important;
+        }
+
+        .social-link-even .icon-wrapper {
+            background: var(--light-green) !important;
+            color: white !important;
+        }
+
+        .social-link-even span {
+            color: var(--primary-green) !important;
+        }
+
+        .social-link-even i[data-lucide="chevron-left"] {
+            color: var(--primary-green) !important;
+        }
+
+        .social-link-even:hover {
+            background: #f0f0f0 !important;
+        }
+
+        /* ===== OFFER CARD ANIMATIONS ===== */
+        .offer-card {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .offer-card::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: radial-gradient(circle, rgba(197, 160, 89, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: all 0.5s ease;
+        }
+
+        .offer-card:hover::after {
+            width: 300%;
+            height: 300%;
+        }
+
+        .offer-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(197, 160, 89, 0.4) !important;
+            box-shadow:
+                0 0 30px rgba(197, 160, 89, 0.1),
+                0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .offer-card:hover .offer-icon {
+            transform: scale(1.15);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.3);
+        }
+
+        .offer-icon {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== ALTERNATING OFFER ICON STYLES ===== */
+        .offer-icon-odd {
+            background: var(--light-green) !important;
+            color: white !important;
+        }
+
+        .offer-icon-even {
+            background: white !important;
+            color: var(--light-green) !important;
+        }
+
+        /* ===== FLOATING DECORATIVE SHAPES ===== */
+        .floating-shape {
+            position: fixed;
+            pointer-events: none;
+            opacity: 0.05;
+            animation: floatShape 20s ease-in-out infinite;
+        }
+
+        .floating-shape:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-shape:nth-child(2) {
+            top: 60%;
+            right: 5%;
+            animation-delay: -7s;
+        }
+
+        .floating-shape:nth-child(3) {
+            bottom: 30%;
+            left: 5%;
+            animation-delay: -14s;
+        }
+
+        @keyframes floatShape {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            25% {
+                transform: translateY(-20px) rotate(5deg);
+            }
+
+            50% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            75% {
+                transform: translateY(20px) rotate(-5deg);
+            }
+        }
+
+        /* ===== TITLE GRADIENT ANIMATION ===== */
+        .animated-title {
+            background: linear-gradient(90deg,
+                    #ffffff 0%,
+                    #FFD633 25%,
+                    #ffffff 50%,
+                    #FFD633 75%,
+                    #ffffff 100%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: titleShine 4s linear infinite;
+        }
+
+        @keyframes titleShine {
+            0% {
+                background-position: 200% center;
+            }
+
+            100% {
+                background-position: -200% center;
+            }
+        }
+
+        /* ===== SECTION DIVIDER ===== */
+        .section-divider {
+            position: relative;
+            height: 2px;
+            background: linear-gradient(90deg,
+                    transparent 0%,
+                    rgba(197, 160, 89, 0.3) 20%,
+                    #C5A059 50%,
+                    rgba(197, 160, 89, 0.3) 80%,
+                    transparent 100%);
+            margin: 2rem 0;
+        }
+
+        .section-divider::before {
+            content: '◆';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: var(--bg-dark);
+            color: #C5A059;
+            padding: 0 12px;
+            font-size: 10px;
+        }
+
+        /* ===== TOAST ENHANCEMENT ===== */
+        #toast {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            backdrop-filter: blur(10px);
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-darker);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--accent-gold) 0%, var(--primary-green) 100%);
+            border-radius: 10px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: var(--accent-gold);
+        }
+
+        /* ===== VIDEO GLOW EFFECT ===== */
+        .video-container {
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.5), 0 0 20px rgba(27, 67, 50, 0.3);
+        }
+
+        /* ===== HEADER STYLES ===== */
+        .header-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            width: 100%;
+            padding: 16px 20px;
+            position: relative;
+        }
+
+        .header-logo {
+            width: 48px;
+            height: 48px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            background: rgba(255, 255, 255, 0.05);
+            padding: 4px;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: logoPulse 4s ease-in-out infinite;
+        }
+
+        .header-logo:hover {
+            transform: scale(1.05) rotate(5deg);
+            border-color: var(--accent-gold);
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
+        }
+
+        @keyframes logoPulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(197, 160, 89, 0);
+            }
+
+            50% {
+                box-shadow: 0 0 20px rgba(197, 160, 89, 0.2);
+            }
+        }
+
+        .header-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            white-space: nowrap;
+        }
+
+        /* ===== LANGUAGE TOGGLE ENHANCEMENT ===== */
+        #langToggle {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        #langToggle::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(45deg, transparent 30%, rgba(197, 160, 89, 0.1) 50%, transparent 70%);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        #langToggle:hover::before {
+            transform: translateX(100%);
+        }
+
+        #langToggle:hover {
+            border-color: rgba(197, 160, 89, 0.3);
+            box-shadow: 0 0 20px rgba(197, 160, 89, 0.15);
+        }
+
+        @media (min-width: 768px) {
+            .header-logo {
+                width: 56px;
+                height: 56px;
+            }
+
+            .header-title {
+                font-size: 1.5rem;
+            }
+        }
+
+        /* ===== HERO VIDEO SECTION ===== */
+        .hero-video-section {
+            position: relative;
+            width: 100%;
+            height: 56.25vw;
+            max-height: 70vh;
+            min-height: 300px;
+            overflow: hidden;
+            background: #000;
+        }
+
+        .hero-video-wrapper {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100%;
+            height: 100%;
+            transform: translate(-50%, -50%);
+            pointer-events: none;
+        }
+
+        .hero-video-wrapper iframe {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 100vw;
+            height: 56.25vw;
+            min-height: 100%;
+            min-width: 177.78vh;
+            transform: translate(-50%, -50%);
+            border: none;
+        }
+
+        .hero-video-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(15, 38, 28, 0.4) 0%,
+                    rgba(15, 38, 28, 0.1) 50%,
+                    rgba(15, 38, 28, 0.7) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        /* ===== VIDEO FRAME DECORATION (DISABLED) ===== */
+        .hero-video-section::before,
+        .hero-video-section::after {
+            display: none;
+        }
+
+        /* Desktop: Increase video height */
+        @media (min-width: 768px) {
+            .hero-video-section {
+                max-height: 85vh;
+            }
+        }
+
+        /* ===== VIDEO LOADING PLACEHOLDER ===== */
+        .video-placeholder {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: url('ninhbinh.jpeg') center center / cover no-repeat;
+            z-index: 0;
+            transition: opacity 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .video-placeholder::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(180deg,
+                    rgba(15, 38, 28, 0.3) 0%,
+                    rgba(15, 38, 28, 0.2) 50%,
+                    rgba(15, 38, 28, 0.5) 100%);
+            z-index: 1;
+        }
+
+        .video-placeholder .loading-spinner {
+            position: relative;
+            z-index: 2;
+        }
+
+        .video-placeholder.loaded {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        /* Keep showing thumbnail when video fails */
+        .video-placeholder.video-fallback {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .video-placeholder.video-fallback .loading-spinner {
+            display: none;
+        }
+
+        .loading-spinner {
+            width: 48px;
+            height: 48px;
+            border: 3px solid rgba(255, 255, 255, 0.1);
+            border-top-color: var(--accent-gold);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            box-shadow: 0 0 30px rgba(197, 160, 89, 0.3);
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* ===== SOUND TOGGLE BUTTON ===== */
+        .sound-toggle {
+            position: absolute;
+            bottom: 20px;
+            right: 20px;
+            z-index: 10;
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        .sound-toggle:hover {
+            background: rgba(197, 160, 89, 0.8);
+            transform: scale(1.1);
+            border-color: var(--accent-gold);
+        }
+
+        .sound-toggle svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .sound-toggle.unmuted {
+            background: rgba(197, 160, 89, 0.8);
+            border-color: var(--accent-gold);
+        }
+
+        /* ===== PLAY BUTTON OVERLAY FOR IN-APP BROWSERS ===== */
+        .play-overlay {
+            position: absolute;
+            inset: 0;
+            z-index: 5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(0, 0, 0, 0.4);
+            cursor: pointer;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.4s ease;
+        }
+
+        .play-overlay.visible {
+            opacity: 1;
+            pointer-events: auto;
+        }
+
+        .play-overlay.hidden {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .play-button {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 2px solid rgba(255, 255, 255, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            box-shadow:
+                0 8px 32px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            animation: playPulse 3s ease-in-out infinite;
+        }
+
+        .play-button svg {
+            width: 28px;
+            height: 28px;
+            color: white;
+            margin-left: 4px;
+            filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .play-button:hover {
+            transform: scale(1.08);
+            background: rgba(255, 255, 255, 0.25);
+            border-color: rgba(255, 255, 255, 0.6);
+            box-shadow:
+                0 12px 40px rgba(0, 0, 0, 0.4),
+                0 0 30px rgba(255, 255, 255, 0.15),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+        }
+
+        .play-button:hover svg {
+            transform: scale(1.1);
+        }
+
+        .play-button:active {
+            transform: scale(0.96);
+        }
+
+        @keyframes playPulse {
+
+            0%,
+            100% {
+                box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+
+            50% {
+                box-shadow:
+                    0 8px 32px rgba(0, 0, 0, 0.3),
+                    0 0 20px rgba(255, 255, 255, 0.1),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+            }
+        }
+
+        .play-overlay-text {
+            position: absolute;
+            bottom: 28%;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.85);
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            text-align: center;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6);
+        }
+
+        /* ===== CLOSING STATEMENT SPECIAL STYLING ===== */
+        .closing-card {
+            position: relative;
+        }
+
+        .closing-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            right: 20px;
+            font-size: 80px;
+            font-family: Georgia, serif;
+            color: #C5A059;
+            opacity: 0.1;
+            line-height: 1;
+        }
+
+        .closing-card::after {
+            content: '"';
+            position: absolute;
+            bottom: 10px;
+            left: 20px;
+            font-size: 80px;
+            font-family: Georgia, serif;
+            color: #C5A059;
+            opacity: 0.1;
+            line-height: 1;
+            transform: rotate(180deg);
+        }
+
+        /* ===== SHARE BUTTON ENHANCEMENT ===== */
+        #shareBtn {
+            position: relative;
+            transition: all 0.3s ease;
+        }
+
+        #shareBtn:hover {
+            color: var(--accent-gold) !important;
+            transform: scale(1.05);
+        }
+
+        #shareBtn:hover svg {
+            animation: shareWiggle 0.5s ease;
+        }
+
+        @keyframes shareWiggle {
+
+            0%,
+            100% {
+                transform: rotate(0deg);
+            }
+
+            25% {
+                transform: rotate(-10deg);
+            }
+
+            75% {
+                transform: rotate(10deg);
+            }
+        }
+
+        /* ===== RESPONSIVE ADJUSTMENTS ===== */
+        @media (max-width: 640px) {
+            .geometric-pattern {
+                opacity: 0.02;
+            }
+
+            .floating-shape {
+                opacity: 0.03;
+            }
+
+            .corner-accent {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col items-center select-none">
+
+    <!-- ===== DECORATIVE BACKGROUND ELEMENTS ===== -->
+
+    <!-- Floating Particles -->
+    <div class="particles-container" aria-hidden="true">
+        <div class="particle" style="left: 5%; width: 6px; height: 6px; --duration: 18s; --delay: 0s; --opacity: 0.4;">
+        </div>
+        <div class="particle" style="left: 15%; width: 4px; height: 4px; --duration: 22s; --delay: 2s; --opacity: 0.3;">
+        </div>
+        <div class="particle"
+            style="left: 25%; width: 8px; height: 8px; --duration: 16s; --delay: 4s; --opacity: 0.25;"></div>
+        <div class="particle"
+            style="left: 35%; width: 5px; height: 5px; --duration: 20s; --delay: 1s; --opacity: 0.35;"></div>
+        <div class="particle" style="left: 45%; width: 7px; height: 7px; --duration: 24s; --delay: 3s; --opacity: 0.3;">
+        </div>
+        <div class="particle" style="left: 55%; width: 4px; height: 4px; --duration: 19s; --delay: 5s; --opacity: 0.4;">
+        </div>
+        <div class="particle"
+            style="left: 65%; width: 6px; height: 6px; --duration: 21s; --delay: 2.5s; --opacity: 0.35;"></div>
+        <div class="particle"
+            style="left: 75%; width: 5px; height: 5px; --duration: 17s; --delay: 4.5s; --opacity: 0.3;"></div>
+        <div class="particle"
+            style="left: 85%; width: 8px; height: 8px; --duration: 23s; --delay: 1.5s; --opacity: 0.25;"></div>
+        <div class="particle"
+            style="left: 95%; width: 4px; height: 4px; --duration: 20s; --delay: 3.5s; --opacity: 0.4;"></div>
+    </div>
+
+    <!-- Geometric Pattern Overlay -->
+    <div class="geometric-pattern" aria-hidden="true"></div>
+
+    <!-- Gradient Waves at Bottom -->
+    <div class="gradient-waves" aria-hidden="true">
+        <div class="wave"></div>
+        <div class="wave"></div>
+        <div class="wave"></div>
+    </div>
+
+    <!-- Floating Decorative Shapes (Islamic/Arabic inspired) -->
+    <svg class="floating-shape" width="120" height="120" viewBox="0 0 120 120" aria-hidden="true" style="z-index: 1;">
+        <polygon points="60,10 110,35 110,85 60,110 10,85 10,35" fill="none" stroke="#7DD3C0" stroke-width="1" />
+        <polygon points="60,25 95,42 95,78 60,95 25,78 25,42" fill="none" stroke="#7DD3C0" stroke-width="0.5" />
+    </svg>
+    <svg class="floating-shape" width="80" height="80" viewBox="0 0 80 80" aria-hidden="true" style="z-index: 1;">
+        <circle cx="40" cy="40" r="35" fill="none" stroke="#7DD3C0" stroke-width="1" />
+        <circle cx="40" cy="40" r="25" fill="none" stroke="#7DD3C0" stroke-width="0.5" />
+        <circle cx="40" cy="40" r="15" fill="none" stroke="#7DD3C0" stroke-width="0.3" />
+    </svg>
+    <svg class="floating-shape" width="100" height="100" viewBox="0 0 100 100" aria-hidden="true" style="z-index: 1;">
+        <path d="M50,5 L61,38 L95,38 L68,59 L79,92 L50,71 L21,92 L32,59 L5,38 L39,38 Z" fill="none" stroke="#7DD3C0"
+            stroke-width="1" />
+    </svg>
+
+    <!-- ===== END DECORATIVE ELEMENTS ===== -->
+
+    <div class="video-overlay"></div>
+
+    <!-- Header Row: Logo + Title + Language Switcher -->
+    <header class="header-row z-10 animate-in">
+        <img src="vnsafar-logo-white.jpg" alt="VIETNAM SAFAR Logo" class="header-logo shadow-lg glow-pulse"
+            loading="eager" decoding="async">
+        <h1 id="compName" class="header-title animated-title">VIETNAM SAFAR</h1>
+        <button id="langToggle"
+            class="flex items-center justify-center gap-2 px-8 py-3 rounded-full border border-white/10 bg-white/10 hover:bg-white/20 transition-all text-sm font-medium backdrop-blur-md">
+            <i data-lucide="globe" class="w-4 h-4 flex-shrink-0 hidden md:block"></i>
+            <span id="langLabel">English</span>
+        </button>
+    </header>
+
+    <!-- Hero Background Video (Full Width - YouTube Embed) -->
+    <section class="hero-video-section z-10 animate-in animate-in-delay-1">
+        <!-- Loading Placeholder -->
+        <div class="video-placeholder" id="videoPlaceholder">
+            <div class="loading-spinner"></div>
+        </div>
+        <div class="hero-video-wrapper">
+            <!-- YouTube Player will be inserted here via API -->
+            <div id="heroVideo"></div>
+        </div>
+        <div class="hero-video-overlay"></div>
+        <!-- Play Overlay for In-App Browsers (WhatsApp, etc.) -->
+        <div id="playOverlay" class="play-overlay">
+            <div class="play-button">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <polygon points="5 3 19 12 5 21 5 3"></polygon>
+                </svg>
+            </div>
+            <p id="playOverlayText" class="play-overlay-text">اضغط للتشغيل</p>
+        </div>
+        <!-- Sound Toggle Button -->
+        <button id="soundToggle" class="sound-toggle" title="Toggle Sound">
+            <svg id="soundOffIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <line x1="23" y1="9" x2="17" y2="15"></line>
+                <line x1="17" y1="9" x2="23" y2="15"></line>
+            </svg>
+            <svg id="soundOnIcon" style="display: none;" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            </svg>
+        </button>
+    </section>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-2xl z-10 flex flex-col items-center px-4 mt-8">
+
+        <!-- Narrative Section -->
+        <div
+            class="content-card rounded-3xl p-6 md:p-8 mb-8 text-center md:text-right w-full shimmer animate-in animate-in-delay-2">
+            <!-- Decorative Corner Accents -->
+            <div class="corner-accent top-right">
+                <svg viewBox="0 0 60 60" fill="none">
+                    <path d="M60 0 L60 60 L0 60 Q30 60 45 45 Q60 30 60 0" fill="rgba(197, 160, 89, 0.1)" />
+                    <path d="M60 0 L60 60 L0 60" stroke="rgba(197, 160, 89, 0.3)" stroke-width="1" fill="none" />
+                </svg>
+            </div>
+            <div class="corner-accent bottom-left">
+                <svg viewBox="0 0 60 60" fill="none">
+                    <path d="M60 0 L60 60 L0 60 Q30 60 45 45 Q60 30 60 0" fill="rgba(197, 160, 89, 0.1)" />
+                    <path d="M60 0 L60 60 L0 60" stroke="rgba(197, 160, 89, 0.3)" stroke-width="1" fill="none" />
+                </svg>
+            </div>
+            <p id="narrative1" class="text-white/90 leading-relaxed mb-6 text-sm md:text-base relative z-10">
+                <!-- Text injected by JS -->
+            </p>
+            <p id="narrative2" class="text-white/90 leading-relaxed text-sm md:text-base relative z-10">
+                <!-- Text injected by JS -->
+            </p>
+        </div>
+
+        <!-- Decorative Section Divider -->
+        <div class="section-divider w-full animate-in animate-in-delay-3"></div>
+
+        <!-- Social Links Section -->
+        <div id="linksContainer" class="w-full space-y-4 mb-12 animate-in animate-in-delay-3">
+            <!-- Social buttons injected by JS -->
+        </div>
+
+        <!-- What We Offer Section -->
+        <div class="w-full mb-10 animate-in animate-in-delay-4">
+            <h2 id="offerTitle" class="text-xl font-bold mb-6 flex items-center gap-3">
+                <i data-lucide="sparkles" class="text-[#C5A059] glow-pulse"></i>
+                <span class="animated-title">ماذا نقدم</span>
+            </h2>
+            <div id="offerGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <!-- Offers injected by JS -->
+            </div>
+            <p id="offerFooter" class="mt-6 text-center text-sm text-white/60 italic">
+                <!-- Text injected by JS -->
+            </p>
+        </div>
+
+
+        <!-- Decorative Section Divider -->
+        <div class="section-divider w-full animate-in animate-in-delay-5"></div>
+
+        <!-- Closing Statement -->
+        <div
+            class="content-card closing-card rounded-3xl p-8 mb-12 text-center border-t-2 border-[#C5A059]/30 w-full shimmer animate-in animate-in-delay-5">
+            <p id="closingStatement"
+                class="text-lg md:text-xl font-medium leading-relaxed italic text-[#C5A059] relative z-10">
+                <!-- Text injected by JS -->
+            </p>
+        </div>
+
+        <!-- Footer -->
+        <div class="pb-12 flex flex-col items-center gap-4 text-center animate-in animate-in-delay-5">
+            <button id="shareBtn"
+                class="flex items-center gap-2 text-white/40 hover:text-white transition-colors text-sm">
+                <i data-lucide="share-2" class="w-4 h-4"></i>
+                <span id="shareLabel">مشاركة الملف الشخصي</span>
+            </button>
+            <div class="h-px w-32 bg-gradient-to-r from-transparent via-[#7DD3C0]/40 to-transparent"></div>
+            <p class="text-[10px] text-white/30 uppercase tracking-[0.2em]">
+                &copy; Copyright Vietnam Safar – A Proud Member of Discovery Asia Travel Group – All Rights Reserved
+            </p>
+        </div>
+    </div>
+
+    <!-- Custom Toast -->
+    <div id="toast"
+        class="fixed bottom-10 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-white text-black text-sm font-bold opacity-0 shadow-2xl z-50">
+        تم نسخ الرابط!
+    </div>
+
+    <script>
+        const content = {
+            en: {
+                name: "VIETNAM SAFAR",
+                narrative1: "VIETNAM SAFAR is dedicated to providing seamless and exceptional travel experiences across Vietnam. With our International Tour Operator License (48-243/2023 TCDL-GP LHQT) issued by the Vietnam National Administration of Tourism, we offer a range of premium, customized tours and travel services.",
+                narrative2: "",
+                offerTitle: "What We Offer",
+                offers: [
+                    { icon: 'file-text', text: 'Visa Services' },
+                    { icon: 'map', text: 'Customized Muslim Tours to Vietnam' },
+                    { icon: 'briefcase', text: 'Organizing MICE & Corporate Events' },
+                    { icon: 'building', text: 'Hotel Bookings' },
+                    { icon: 'navigation', text: 'Travel Arrangement' }
+                ],
+                offerFooter: "We will customize your tours and travel packages based on your requests and preferences.",
+                closing: "Speak with our experts with deep expertise in Arab culture for reliable, culturally aligned travel and business services in Vietnam.",
+                share: "Share Profile",
+                copied: "Link Copied!"
+            },
+            ar: {
+                name: "فيتنام سفر",
+                narrative1: "فيتنام سفار هي شركة سياحية دولية مرخصة في فيتنام، تقدم خدماتها لشركاء من دول مجلس التعاون الخليجي والعالم، وتشمل خدماتها: رحلات خاصة مصممة حسب الطلب ورحلات عائلية (للشركات والأفراد). ترتيبات سفر مناسبة للمسلمين ومتوافقة مع الشريعة الإسلامية. تسهيل إجراءات الحصول على التأشيرات ودعم الفنادق والمنتجعات والرحلات البحرية. خدمات تنظيم المؤتمرات والمعارض، وسفر الشركات، والوفود التجارية. 🎗️ شركة سياحية دولية مرخصة: 48-243/2023 TCDL-GP LHQT",
+                narrative2: "",
+                offerTitle: "ماذا نقدم",
+                offers: [
+                    { icon: 'file-text', text: 'خدمات التأشيرة' },
+                    { icon: 'map', text: 'جولات مخصصة إلى فيتنام' },
+                    { icon: 'briefcase', text: 'تنظيم فعاليات MICE والشركات' },
+                    { icon: 'building', text: 'حجوزات الفنادق' },
+                    { icon: 'navigation', text: 'ترتيبات السفر' }
+                ],
+                offerFooter: "سنقوم بتخصيص جولاتكم وباقات سفركم بناءً على طلباتكم وتفضيلاتكم.",
+                closing: "تحدث مع خبرائنا ذوي الخبرة العميقة في الثقافة العربية للحصول على خدمات سفر وأعمال موثوقة ومتوافقة ثقافياً في فيتنام.",
+                share: "مشاركة الملف الشخصي",
+                copied: "تم نسخ الرابط!"
+            }
+        };
+
+        // Custom SVG icons for brands not available in Lucide
+        const customIcons = {
+            whatsapp: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>`,
+            tiktok: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/></svg>`,
+            threads: `<svg viewBox="0 0 24 24" fill="currentColor" class="w-5 h-5"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.96-.065-1.182.408-2.256 1.332-3.023.812-.674 1.928-1.077 3.229-1.165.93-.063 1.848.025 2.741.258.214-.705.311-1.5.287-2.373l2.036-.061c.046 1.399-.168 2.636-.635 3.71.538.327 1.017.716 1.429 1.165.992 1.083 1.555 2.478 1.622 4.028.079 1.834-.478 3.665-1.57 5.163C19.049 22.418 16.142 24 12.186 24zm1.351-8.849c-.715.049-1.303.244-1.7.564-.396.32-.576.722-.55 1.194.024.435.238.808.62 1.076.504.355 1.22.51 2.013.432.972-.095 1.714-.453 2.207-1.065.37-.46.62-1.063.756-1.808-.999-.282-2.114-.444-3.346-.393z"/></svg>`
+        };
+
+        const socialLinks = [
+            { id: 'website', icon: 'globe', url: 'https://vietnamsafar.vn', title: { en: 'Visit Our Website', ar: 'زيارة موقعنا' } },
+            { id: 'youtube', icon: 'youtube', url: 'https://youtube.com/@vietnamsafar', title: { en: 'Watch on YouTube', ar: 'شاهدنا على يوتيوب' } },
+            { id: 'whatsapp', icon: 'whatsapp', customIcon: true, url: 'https://wa.me/911538738', title: { en: 'Contact Ms. Safa via WhatsApp', ar: 'تواصل بخبيرتنا: صفاء' } },
+            { id: 'instagram', icon: 'instagram', url: 'https://www.instagram.com/vietnam_safar/', title: { en: 'Follow on Instagram', ar: 'تابعنا على إنستغرام' } },
+            { id: 'tiktok', icon: 'tiktok', customIcon: true, url: 'https://www.tiktok.com/@vietnam.safarfeedback', title: { en: 'Follow on TikTok', ar: 'تابعنا على تيك توك' } },
+            { id: 'threads', icon: 'threads', customIcon: true, url: 'https://www.threads.com/@vietnam_safar?igshid=NTc4MTIwNjQ2YQ==', title: { en: 'Follow on Threads', ar: 'تابعنا على ثريدز' } }
+        ];
+
+        let currentLang = 'ar';
+
+        function updateUI() {
+            const isRtl = currentLang === 'ar';
+            const data = content[currentLang];
+            document.documentElement.dir = isRtl ? 'rtl' : 'ltr';
+
+            document.getElementById('langLabel').textContent = currentLang === 'ar' ? 'English' : 'العربية';
+            // Keep title as "VIETNAM SAFAR" regardless of language
+            document.getElementById('compName').textContent = 'VIETNAM SAFAR';
+
+            document.getElementById('narrative1').textContent = data.narrative1;
+            document.getElementById('narrative2').textContent = data.narrative2;
+            document.getElementById('offerTitle').querySelector('span').textContent = data.offerTitle;
+            document.getElementById('offerFooter').textContent = data.offerFooter;
+            document.getElementById('closingStatement').textContent = data.closing;
+            document.getElementById('shareLabel').textContent = data.share;
+            document.getElementById('toast').textContent = data.copied;
+
+            // Update Offer Grid
+            const grid = document.getElementById('offerGrid');
+            grid.innerHTML = '';
+            data.offers.forEach((off, index) => {
+                const div = document.createElement('div');
+                div.className = "offer-card content-card p-4 rounded-2xl flex items-center gap-4 border border-white/5 shadow-sm";
+                div.style.animationDelay = `${0.4 + (index * 0.1)}s`;
+                div.style.opacity = '0';
+                div.style.animation = `fadeInStagger 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards`;
+                // Alternating icon styles: odd (0,2,4) = green bg, even (1,3,5) = white bg
+                const isOdd = index % 2 === 0;
+                const iconClass = isOdd ? 'offer-icon-odd' : 'offer-icon-even';
+                div.innerHTML = `
+                    <div class="offer-icon w-10 h-10 rounded-xl flex items-center justify-center ${iconClass}">
+                        <i data-lucide="${off.icon}" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-medium text-sm relative z-10">${off.text}</span>
+                `;
+                grid.appendChild(div);
+            });
+
+            // Update Social Links
+            const linksContainer = document.getElementById('linksContainer');
+            linksContainer.innerHTML = '';
+            socialLinks.forEach((link, index) => {
+                const a = document.createElement('a');
+                a.href = link.url;
+                a.target = "_blank";
+                a.rel = "noopener noreferrer";
+                // Alternating styles: odd (0,2,4) = green bg, even (1,3,5) = white bg
+                const isOdd = index % 2 === 0;
+                const alternatingClass = isOdd ? 'social-link-odd' : 'social-link-even';
+                a.className = `btn-link group flex items-center justify-between w-full p-4 rounded-2xl transition-all duration-300 hover:scale-[1.02] ${alternatingClass}`;
+                a.style.animationDelay = `${0.3 + (index * 0.08)}s`;
+                a.style.opacity = '0';
+                a.style.animation = `fadeInStagger 0.6s cubic-bezier(0.4, 0, 0.2, 1) forwards`;
+
+                // Use custom SVG icon or Lucide icon
+                const iconHtml = link.customIcon && customIcons[link.icon]
+                    ? customIcons[link.icon]
+                    : `<i data-lucide="${link.icon}" class="w-5 h-5"></i>`;
+
+                a.innerHTML = `
+                    <div class="flex items-center gap-4">
+                        <div class="icon-wrapper w-10 h-10 flex items-center justify-center rounded-xl">
+                            ${iconHtml}
+                        </div>
+                        <span class="font-semibold text-lg">${link.title[currentLang]}</span>
+                    </div>
+                    <i data-lucide="chevron-left" class="w-4 h-4 transition-colors ${isRtl ? '' : 'rotate-180'}"></i>
+                `;
+                linksContainer.appendChild(a);
+            });
+
+            lucide.createIcons();
+        }
+
+        document.getElementById('langToggle').addEventListener('click', () => {
+            currentLang = currentLang === 'ar' ? 'en' : 'ar';
+            updateUI();
+        });
+
+        document.getElementById('shareBtn').addEventListener('click', () => {
+            if (navigator.share) {
+                navigator.share({ title: 'VIETNAM SAFAR', url: window.location.href });
+            } else {
+                const el = document.createElement('input'); el.value = window.location.href;
+                document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el);
+                const toast = document.getElementById('toast'); toast.style.opacity = '1';
+                setTimeout(() => toast.style.opacity = '0', 2000);
+            }
+        });
+
+        // Initialize UI immediately when DOM is ready (don't wait for images/video)
+        document.addEventListener('DOMContentLoaded', () => {
+            updateUI();
+        });
+
+        // YouTube IFrame Player API for better mobile autoplay support
+        let player;
+
+        // Load YouTube API
+        const tag = document.createElement('script');
+        tag.src = 'https://www.youtube.com/iframe_api';
+        const firstScriptTag = document.getElementsByTagName('script')[0];
+        firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+        // Detect if opened from in-app browser (WhatsApp, Facebook, etc.)
+        function isInAppBrowser() {
+            const ua = navigator.userAgent || navigator.vendor || window.opera;
+            // Check for common in-app browser signatures
+            const inAppPatterns = [
+                'FBAN', 'FBAV',           // Facebook
+                'Instagram',               // Instagram
+                'WhatsApp',                // WhatsApp (rare but possible)
+                'Line',                    // LINE
+                'Snapchat',                // Snapchat
+                'Twitter',                 // Twitter
+                'LinkedInApp',             // LinkedIn
+                'KAKAOTALK',               // KakaoTalk
+                'Zalo'                     // Zalo
+            ];
+            for (const pattern of inAppPatterns) {
+                if (ua.indexOf(pattern) > -1) return true;
+            }
+            // Also check for iOS Safari ViewController (common for WhatsApp links)
+            // These often have limited autoplay capabilities
+            const isIOS = /iPad|iPhone|iPod/.test(ua);
+            const isStandalone = window.navigator.standalone;
+            const isSafari = /Safari/.test(ua) && !/CriOS|FxiOS|OPiOS|EdgiOS/.test(ua);
+            // If on iOS and not in standalone mode, might be in-app
+            return isIOS && !isStandalone && isSafari && document.referrer === '';
+        }
+
+        // Called by YouTube API when ready
+        function onYouTubeIframeAPIReady() {
+            const placeholder = document.getElementById('videoPlaceholder');
+            const playOverlay = document.getElementById('playOverlay');
+            const playOverlayText = document.getElementById('playOverlayText');
+            let autoplayFailed = false;
+            let hasUserInteracted = false;
+
+            player = new YT.Player('heroVideo', {
+                videoId: '1VgUM_iPndM',
+                playerVars: {
+                    autoplay: 1,
+                    mute: 1,
+                    loop: 1,
+                    playlist: '1VgUM_iPndM',
+                    controls: 0,
+                    showinfo: 0,
+                    rel: 0,
+                    modestbranding: 1,
+                    playsinline: 1,
+                    enablejsapi: 1,
+                    vq: 'hd1080'  // Force highest quality
+                },
+                events: {
+                    onReady: (event) => {
+                        // Set highest quality
+                        event.target.setPlaybackQuality('hd1080');
+
+                        // Ensure video plays on mobile
+                        event.target.mute();
+                        event.target.playVideo();
+
+                        // Hide placeholder
+                        if (placeholder) {
+                            placeholder.classList.add('loaded');
+                        }
+
+                        // Check if autoplay worked after a short delay
+                        setTimeout(() => {
+                            const state = player.getPlayerState();
+                            // -1 = unstarted, 2 = paused, 5 = video cued
+                            if (state === -1 || state === 2 || state === 5) {
+                                autoplayFailed = true;
+                                showPlayOverlay();
+                            }
+                        }, 1500);
+                    },
+                    onStateChange: (event) => {
+                        // If video starts playing, hide the overlay
+                        if (event.data === YT.PlayerState.PLAYING) {
+                            hidePlayOverlay();
+                            autoplayFailed = false;
+                        }
+
+                        // If video ends, restart it (for loop)
+                        if (event.data === YT.PlayerState.ENDED) {
+                            event.target.playVideo();
+                        }
+
+                        // If video is paused and user hasn't interacted, show overlay
+                        if (event.data === YT.PlayerState.PAUSED && !hasUserInteracted) {
+                            // Don't immediately restart - wait and check
+                            setTimeout(() => {
+                                const currentState = player.getPlayerState();
+                                if (currentState === YT.PlayerState.PAUSED) {
+                                    showPlayOverlay();
+                                }
+                            }, 500);
+                        }
+                    },
+                    onError: (event) => {
+                        console.log('YouTube player error:', event.data);
+                        showPlayOverlay();
+                    }
+                }
+            });
+
+            function showPlayOverlay() {
+                if (playOverlay) {
+                    playOverlay.classList.add('visible');
+                    playOverlay.classList.remove('hidden');
+                }
+                // Show thumbnail background when video can't play
+                if (placeholder) {
+                    placeholder.classList.add('video-fallback');
+                    placeholder.classList.remove('loaded');
+                }
+            }
+
+            function hidePlayOverlay() {
+                if (playOverlay) {
+                    playOverlay.classList.remove('visible');
+                    playOverlay.classList.add('hidden');
+                }
+                // Hide thumbnail when video starts playing
+                if (placeholder) {
+                    placeholder.classList.remove('video-fallback');
+                    placeholder.classList.add('loaded');
+                }
+            }
+
+            // Handle play overlay click
+            if (playOverlay) {
+                playOverlay.addEventListener('click', () => {
+                    hasUserInteracted = true;
+                    if (player && typeof player.playVideo === 'function') {
+                        player.playVideo();
+                        hidePlayOverlay();
+                    }
+                });
+            }
+
+            // Update overlay text based on language
+            function updatePlayOverlayText() {
+                if (playOverlayText) {
+                    playOverlayText.textContent = currentLang === 'ar' ? 'اضغط للتشغيل' : 'Tap to play';
+                }
+            }
+
+            // Initial text update
+            updatePlayOverlayText();
+
+            // Update text when language changes - listen directly on the toggle button
+            const langToggleBtn = document.getElementById('langToggle');
+            if (langToggleBtn) {
+                langToggleBtn.addEventListener('click', () => {
+                    // Small delay to let currentLang update first
+                    setTimeout(updatePlayOverlayText, 10);
+                });
+            }
+
+            // Fallback: hide placeholder after 3 seconds
+            setTimeout(() => {
+                if (placeholder) {
+                    placeholder.classList.add('loaded');
+                }
+            }, 3000);
+        }
+
+        // Sound Toggle Functionality
+        let isMuted = true;
+        const soundToggle = document.getElementById('soundToggle');
+        const soundOffIcon = document.getElementById('soundOffIcon');
+        const soundOnIcon = document.getElementById('soundOnIcon');
+
+        soundToggle.addEventListener('click', () => {
+            if (player && typeof player.unMute === 'function') {
+                if (isMuted) {
+                    player.unMute();
+                    player.setVolume(100);
+                    isMuted = false;
+                    soundToggle.classList.add('unmuted');
+                    soundOffIcon.style.display = 'none';
+                    soundOnIcon.style.display = 'block';
+                } else {
+                    player.mute();
+                    isMuted = true;
+                    soundToggle.classList.remove('unmuted');
+                    soundOffIcon.style.display = 'block';
+                    soundOnIcon.style.display = 'none';
+                }
+            }
+        });
+    </script>
+</body>
+
+</html>
