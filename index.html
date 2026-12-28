@@ -2924,90 +2924,119 @@
     }
 
     /* ==========================================================================
-       BAND 8: Touch-Sized & Touch-Slideable Quotation + Animated Number Roll + Licence
+       BAND 7: Clean Single-Option Quotation + Exact Brochure Side Touch Folio (Plan 135g)
        ========================================================================== */
     .quote-top {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 1.5rem 2.5rem;
+      gap: 1.25rem 2.5rem;
       margin-block-end: 2rem;
     }
 
-    /* Touch-Sized Segmented Control (min 56px thumb height + sliding emerald indicator) */
-    .level-tabs {
-      --active-idx: 1;
-      position: relative;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      inline-size: min(100%, 24.5rem);
-      padding: 4px;
+    /* Inline Atelier Side-Touch Trigger (Zero 2-Tab Clutter — Opens Edge-Anchored Folio!) */
+    .bro-st-inline-trigger {
+      appearance: none;
       background: var(--card);
-      border: 1px solid rgba(198, 161, 91, 0.75);
-      isolation: isolate;
-      touch-action: manipulation;
+      border: 1px solid var(--forest);
+      outline: 1px solid rgba(198, 161, 91, 0.48);
+      outline-offset: -4px;
+      color: var(--forest);
+      min-block-size: 3.35rem;
+      padding: 0.7rem 1.25rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.15rem;
+      cursor: pointer;
+      text-align: start;
+      transition: background-color 300ms var(--ease-royal), color 300ms var(--ease-royal), outline-color 240ms ease;
     }
 
-    .level-tabs__glider {
-      position: absolute;
-      inset-block: 4px;
-      inset-inline-start: 4px;
-      inline-size: calc(50% - 4px);
-      background: linear-gradient(135deg, var(--forest-glow) 0%, var(--forest) 65%, #072C21 100%);
-      border: 1px solid rgba(227, 203, 148, 0.55);
-      box-shadow: 0 8px 22px rgba(6, 42, 32, 0.18);
-      transform: translate3d(calc(var(--active-idx, 1) * 100% * var(--dir-sign, 1)), 0, 0);
-      transition: transform 380ms var(--ease-royal);
-      z-index: 0;
-      pointer-events: none;
+    .bro-st-inline-trigger:hover {
+      background: var(--forest);
+      color: var(--on-dark);
+      outline-color: rgba(227, 203, 148, 0.72);
     }
 
-    .level-tab {
-      position: relative;
-      z-index: 1;
+    .bro-st-inline-trigger__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .bro-st-inline-trigger__kicker {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      transition: color 240ms ease;
+    }
+
+    .bro-st-inline-trigger:hover .bro-st-inline-trigger__kicker {
+      color: var(--gold-light);
+    }
+
+    .bro-st-inline-trigger__label {
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+
+    .bro-st-inline-trigger__arrow {
+      flex-shrink: 0;
+      color: var(--ochre);
+      transition: transform 320ms var(--ease-royal), color 240ms ease;
+    }
+
+    .bro-st-inline-trigger:hover .bro-st-inline-trigger__arrow {
+      color: var(--gold-bright);
+      transform: translate3d(4px, 0, 0);
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-inline-trigger__arrow {
+      transform: rotate(180deg);
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-inline-trigger:hover .bro-st-inline-trigger__arrow {
+      transform: rotate(180deg) translate3d(4px, 0, 0);
+    }
+
+    /* In-Place Swapped Banner (Exact Brochure bro-st-swapped-banner when viewing Option 2 VVIP) */
+    .bro-st-swapped-banner {
+      display: none;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem 1.25rem;
+      padding: 0.78rem 1.1rem;
+      margin-block-end: 1.4rem;
+      background: rgba(198, 161, 91, 0.12);
+      border-inline-start: 3px solid var(--gold);
+      border-block-end: 1px solid var(--line);
+      font-size: 0.88rem;
+      color: var(--forest);
+    }
+
+    .bro-st-swapped-banner.is-visible {
+      display: flex;
+    }
+
+    .bro-st-swapped-banner__return {
       appearance: none;
       background: transparent;
       border: 0;
-      min-block-size: 3.45rem;
-      padding: 0.55rem 0.85rem;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 0.12rem;
+      border-block-end: 1px solid var(--gold);
+      padding: 0.25rem 0;
       color: var(--forest);
-      transition: color 260ms ease, transform 160ms ease;
-      -webkit-tap-highlight-color: transparent;
+      font-weight: 600;
+      font-size: 0.86rem;
+      cursor: pointer;
     }
 
-    .level-tab:active {
-      transform: scale(0.98);
-    }
-
-    .level-tab__name {
-      font-size: 0.96rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      line-height: 1.1;
-    }
-
-    .level-tab__price {
-      font-size: 0.76rem;
-      font-weight: 500;
+    .bro-st-swapped-banner__return:hover {
       color: var(--ochre);
-      font-variant-numeric: tabular-nums;
-      transition: color 260ms ease;
-    }
-
-    .level-tab[aria-pressed="true"] {
-      color: var(--gold-bright);
-    }
-
-    .level-tab[aria-pressed="true"] .level-tab__price {
-      color: var(--on-dark-muted);
     }
 
     .quote-summary-grid {
@@ -3015,20 +3044,6 @@
       grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
       gap: 1.85rem;
       align-items: stretch;
-    }
-
-    /* Touch-Slide Carousel Container (Single Active Card on Desktop | Native Snap Carousel on Mobile!) */
-    .quote-carousel-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      min-inline-size: 0;
-    }
-
-    .quote-carousel {
-      display: block;
-      position: relative;
-      block-size: 100%;
     }
 
     .quote-figure-card {
@@ -3041,69 +3056,569 @@
       flex-direction: column;
       justify-content: space-between;
       gap: 1.65rem;
-      border: 1px solid rgba(227, 203, 148, 0.38);
+      border: 1px solid rgba(227, 203, 148, 0.42);
       block-size: 100%;
-      touch-action: pan-y;
-      transition: border-color 300ms ease, box-shadow 300ms ease;
+      transition: border-color 320ms ease, box-shadow 320ms ease;
     }
 
-    .quote-figure-card--vvip {
+    .quote-figure-card.is-vvip {
       background: radial-gradient(ellipse 90% 85% at 82% 14%, #1A5C46 0%, #093528 58%, #041D15 100%);
-      border-color: rgba(227, 203, 148, 0.62);
+      border-color: rgba(227, 203, 148, 0.68);
     }
 
-    /* Desktop shows only the active tier card (with smooth number-roll on switch!) */
-    .quote-figure-card:not(.is-desktop-active) {
-      display: none;
+    /* ==========================================================================
+       EXACT BROCHURE SIDE TOUCH ARCHITECTURAL FOLIO (Plan 135g — side-touch-folio.css)
+       ========================================================================== */
+    .bro-st-stage {
+      transform-origin: center center;
+      transition:
+        transform 420ms var(--ease-royal),
+        opacity 340ms var(--ease-royal),
+        filter 340ms ease;
     }
 
-    .quote-carousel-dots {
-      display: none;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
+    .bro-st-stage.is-receding {
+      will-change: transform, opacity, filter;
+      transform: scale(0.974) translate3d(-12px, 0, 0);
+      opacity: 0.56;
+      filter: blur(1.8px);
     }
 
-    .quote-dots-group {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.3rem;
+    .proposal-viewport[dir="rtl"] .bro-st-stage.is-receding {
+      transform: scale(0.974) translate3d(12px, 0, 0);
     }
 
-    .quote-dot-btn {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      inline-size: 2.75rem;
-      block-size: 2.75rem;
+    @keyframes broStSwappedReveal {
+      0% {
+        box-shadow: 0 0 0 2px var(--gold-bright), 0 18px 46px rgba(198, 161, 91, 0.32);
+      }
+      100% {
+        box-shadow: 0 0 0 0 transparent;
+      }
+    }
+
+    .bro-st-just-swapped {
+      animation: broStSwappedReveal 780ms var(--ease-royal);
+    }
+
+    @keyframes broStAnchorFocus {
+      0% {
+        box-shadow: inset 3px 0 0 var(--gold);
+        background-color: rgba(198, 161, 91, 0.14);
+      }
+      100% {
+        box-shadow: inset 3px 0 0 transparent;
+      }
+    }
+
+    .bro-st-anchor-focus {
+      animation: broStAnchorFocus 1.6s ease-out;
+    }
+
+    /* Ghost Curtain Tucking Into Edge During Plan Swap */
+    .bro-st-tuck-ghost {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      inline-size: 340px;
+      background: var(--card);
+      border-inline-start: 1px solid var(--gold);
+      pointer-events: none;
+      opacity: 0;
+      z-index: 955;
+      will-change: transform, opacity;
+    }
+
+    @keyframes broStTuckFlushLtr {
+      0% { opacity: 0.52; transform: translate3d(-18%, 0, 0) scale(0.98); }
+      100% { opacity: 0; transform: translate3d(100%, 0, 0) scale(0.96); }
+    }
+
+    @keyframes broStTuckFlushRtl {
+      0% { opacity: 0.52; transform: translate3d(18%, 0, 0) scale(0.98); }
+      100% { opacity: 0; transform: translate3d(-100%, 0, 0) scale(0.96); }
+    }
+
+    .bro-st-tuck-ghost.is-tucking {
+      animation: broStTuckFlushLtr 440ms var(--ease-royal) forwards;
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-tuck-ghost.is-tucking {
+      animation: broStTuckFlushRtl 440ms var(--ease-royal) forwards;
+    }
+
+    .bro-st-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 960;
+      overflow: hidden;
+    }
+
+    .bro-st-scrim {
+      position: absolute;
+      inset: 0;
+      background: rgba(6, 42, 32, 0.34);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 380ms var(--ease-royal);
+    }
+
+    @media (max-width: 940px) {
+      .bro-st-scrim.is-open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+    }
+
+    body.is-mobile-frame .bro-st-scrim.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .bro-st-dock {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      inset-inline-end: 0;
+      inline-size: 424px;
+      max-inline-size: calc(100% - 34px);
+      pointer-events: none;
+      transform: translate3d(100%, 0, 0);
+      will-change: transform, opacity;
+      transition: transform 460ms var(--ease-royal), opacity 320ms ease;
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-dock {
+      transform: translate3d(-100%, 0, 0);
+    }
+
+    .bro-st-dock.is-open {
+      transform: translate3d(0, 0, 0);
+    }
+
+    .bro-st-dock.is-swapping-in {
+      transform: translate3d(-24%, 0, 0) scale(1.015);
+      opacity: 0;
+      transition: transform 360ms var(--ease-royal), opacity 280ms ease;
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-dock.is-swapping-in {
+      transform: translate3d(24%, 0, 0) scale(1.015);
+    }
+
+    /* Attached Edge Clasp + Contextual Diff Whisper */
+    .bro-st-clasp {
+      position: absolute;
+      inset-inline-end: 100%;
+      top: var(--st-clasp-y, 48%);
+      transform: translate3d(0, -50%, 0);
+      pointer-events: auto;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      min-block-size: 78px;
+      padding-block: 0;
+      padding-inline-start: 10px;
+      padding-inline-end: 8px;
+      background: rgba(6, 42, 32, 0.9);
+      color: var(--gold-bright);
+      border: 1px solid rgba(198, 161, 91, 0.55);
+      border-inline-end: none;
+      border-start-start-radius: 14px;
+      border-end-start-radius: 14px;
+      border-start-end-radius: 0;
+      border-end-end-radius: 0;
+      box-shadow: -6px 12px 28px rgba(4, 24, 18, 0.28);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
       cursor: pointer;
-      padding: 0;
+      user-select: none;
+      touch-action: manipulation;
+      transition:
+        padding 340ms var(--ease-royal),
+        min-height 340ms var(--ease-royal),
+        background-color 240ms ease,
+        border-color 240ms ease;
     }
 
-    .quote-dot-btn::before {
-      content: "";
-      inline-size: 0.5rem;
-      block-size: 0.5rem;
-      border-radius: 999px;
-      background: rgba(11, 61, 46, 0.28);
-      transition: inline-size 280ms var(--ease-royal), background-color 280ms ease;
+    .proposal-viewport[dir="rtl"] .bro-st-clasp {
+      box-shadow: 6px 12px 28px rgba(4, 24, 18, 0.28);
     }
 
-    .quote-dot-btn[aria-pressed="true"]::before {
-      inline-size: 1.65rem;
-      background: var(--forest);
-    }
-
-    .quote-swipe-hint {
-      font-size: 0.78rem;
+    .bro-st-dock.is-open .bro-st-clasp {
+      min-block-size: 64px;
+      padding-block: 0;
+      padding-inline-start: 8px;
+      padding-inline-end: 6px;
+      background: var(--card);
       color: var(--ochre);
+      border-color: var(--gold);
+      box-shadow: -8px 6px 20px rgba(4, 24, 18, 0.14);
+    }
+
+    .bro-st-clasp.is-labeled {
+      min-block-size: 56px;
+      padding-block: 8px;
+      padding-inline-start: 12px;
+      padding-inline-end: 14px;
+    }
+
+    .bro-st-chevron {
+      flex-shrink: 0;
+      transition: transform 380ms var(--ease-royal);
+    }
+
+    .bro-st-dock.is-open .bro-st-chevron {
+      transform: rotate(180deg);
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-chevron {
+      transform: rotate(180deg);
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-dock.is-open .bro-st-chevron {
+      transform: rotate(0deg);
+    }
+
+    .bro-st-clasp__label-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      justify-content: center;
+      gap: 2px;
+      overflow: hidden;
+      max-inline-size: 0;
+      opacity: 0;
+      margin-inline-start: 0;
+      white-space: nowrap;
+      text-align: start;
+      transition:
+        max-width 380ms var(--ease-royal),
+        opacity 260ms ease,
+        margin-inline-start 320ms var(--ease-royal);
+    }
+
+    .bro-st-clasp.is-labeled .bro-st-clasp__label-wrap {
+      max-inline-size: 230px;
+      opacity: 1;
+      margin-inline-start: 9px;
+    }
+
+    .bro-st-clasp__kicker {
+      font-size: 0.64rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .bro-st-dock.is-open .bro-st-clasp__kicker {
+      color: var(--ochre);
+    }
+
+    .bro-st-clasp__title {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--on-dark);
+    }
+
+    .bro-st-dock.is-open .bro-st-clasp__title {
+      color: var(--forest);
+    }
+
+    /* Flush Full-Height Architectural Folio Panel (Zero Popup Feel) */
+    .bro-st-panel {
+      position: relative;
+      inline-size: 100%;
+      block-size: 100%;
+      pointer-events: auto;
+      background: var(--card);
+      color: var(--ink);
+      border-inline-start: 1px solid var(--gold);
+      border-radius: 0;
+      box-shadow: none;
+      transition: box-shadow 360ms var(--ease-royal);
+      overflow: hidden;
+    }
+
+    .bro-st-dock.is-open .bro-st-panel {
+      box-shadow: -24px 0 64px rgba(4, 24, 18, 0.24);
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-dock.is-open .bro-st-panel {
+      box-shadow: 24px 0 64px rgba(4, 24, 18, 0.24);
+    }
+
+    .bro-st-panel::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      inset-inline-start: 0;
+      inline-size: 2px;
+      background: linear-gradient(180deg, var(--gold) 0%, rgba(198, 161, 91, 0.45) 45%, transparent 100%);
+      pointer-events: none;
+      z-index: 5;
+    }
+
+    .bro-st-scroll {
+      block-size: 100%;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      scrollbar-width: thin;
+    }
+
+    .bro-st-header {
+      padding: 26px 26px 18px;
+      border-block-end: 1px solid var(--line);
+    }
+
+    .bro-st-header__row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .bro-st-kicker {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-block-end: 6px;
+    }
+
+    .proposal-viewport[lang="ar"] .bro-st-kicker {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.78rem;
+    }
+
+    .bro-st-heading {
+      font-family: var(--font-h3);
+      font-size: 1.72rem;
       font-weight: 500;
+      line-height: 1.16;
+      color: var(--forest);
+      margin: 0;
+    }
+
+    .bro-st-summary {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      margin-block-start: 8px;
+    }
+
+    .bro-st-close {
+      inline-size: 36px;
+      block-size: 36px;
+      flex-shrink: 0;
       display: inline-flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: center;
+      border: 1px solid transparent;
+      color: var(--muted);
+      background: transparent;
+      cursor: pointer;
+      transition: border-color 220ms ease, color 220ms ease, background-color 220ms ease;
+    }
+
+    .bro-st-close:hover {
+      border-color: var(--gold);
+      color: var(--forest);
+      background: rgba(198, 161, 91, 0.08);
+    }
+
+    .bro-st-context-note {
+      padding: 14px 26px;
+      border-block-end: 1px solid var(--line);
+      background: rgba(240, 232, 214, 0.55);
+      color: var(--muted);
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+
+    .bro-st-diff-item {
+      display: block;
+      inline-size: 100%;
+      text-align: start;
+      padding: 18px 26px;
+      border: 0;
+      border-block-end: 1px solid var(--line);
+      background: transparent;
+      color: inherit;
+      cursor: pointer;
+      transition: background-color 220ms ease;
+    }
+
+    .bro-st-diff-item:hover {
+      background: rgba(198, 161, 91, 0.09);
+    }
+
+    .bro-st-diff-item__head {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+      margin-block-end: 8px;
+    }
+
+    .bro-st-diff-item__num {
+      font-family: var(--serif-en);
+      font-size: 0.96rem;
+      font-weight: 600;
+      color: var(--ochre);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bro-st-diff-item__loc {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .proposal-viewport[lang="ar"] .bro-st-diff-item__loc {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.8rem;
+    }
+
+    .bro-st-diff-from {
+      font-size: 0.83rem;
+      color: var(--muted);
+      margin-block-end: 9px;
+    }
+
+    .bro-st-diff-rail {
+      border-inline-start: 2px solid var(--gold);
+      padding-inline-start: 14px;
+    }
+
+    .bro-st-diff-to-label {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-block-end: 3px;
+    }
+
+    .proposal-viewport[lang="ar"] .bro-st-diff-to-label {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.78rem;
+    }
+
+    .bro-st-diff-to-title {
+      font-family: var(--font-h3);
+      font-size: 1.24rem;
+      font-weight: 500;
+      color: var(--forest);
+      line-height: 1.25;
+    }
+
+    .bro-st-unchanged {
+      padding: 18px 26px;
+      border-block-end: 1px solid var(--line);
+      background: rgba(240, 232, 214, 0.42);
+    }
+
+    .bro-st-unchanged__kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-block-end: 5px;
+    }
+
+    .bro-st-unchanged__body {
+      font-size: 0.84rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .bro-st-footer {
+      padding: 22px 26px 34px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .bro-st-pricing__row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-block-start: 4px;
+    }
+
+    .bro-st-pricing__val {
+      font-family: var(--serif-en);
+      font-size: 1.75rem;
+      font-weight: 500;
+      color: var(--forest);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bro-st-pricing__sub {
+      font-size: 0.82rem;
+      color: var(--muted);
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Amanoi x True.travel Atelier Double-Hairline Swap CTA + 28px SVG Arrow */
+    .bro-st-atelier-cta {
+      position: relative;
+      inline-size: 100%;
+      padding: 15px 22px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      background: transparent;
+      color: var(--forest);
+      border: 1px solid var(--forest);
+      outline: 1px solid rgba(198, 161, 91, 0.5);
+      outline-offset: -4px;
+      font-size: 0.92rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: color 340ms var(--ease-royal), background-color 340ms var(--ease-royal), outline-color 240ms ease;
+    }
+
+    .bro-st-atelier-cta:hover {
+      background: var(--forest);
+      color: var(--on-dark);
+      outline-color: rgba(227, 203, 148, 0.72);
+    }
+
+    .bro-st-atelier-cta__arrow {
+      flex-shrink: 0;
+      color: var(--ochre);
+      transition: transform 320ms var(--ease-royal), color 260ms ease;
+    }
+
+    .bro-st-atelier-cta:hover .bro-st-atelier-cta__arrow {
+      color: var(--gold-bright);
+      transform: translate3d(5px, 0, 0);
+    }
+
+    .bro-st-atelier-cta--reverse:hover .bro-st-atelier-cta__arrow {
+      transform: translate3d(-5px, 0, 0);
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-atelier-cta__arrow {
+      transform: rotate(180deg);
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-st-atelier-cta:hover .bro-st-atelier-cta__arrow {
+      transform: rotate(180deg) translate3d(5px, 0, 0);
     }
 
     .quote-figure-card__mash {
@@ -3855,38 +4370,17 @@
         scroll-snap-align: start;
       }
 
-      /* Mobile Touch-Slide Native Snap Carousel for VIP <-> VVIP Quote Cards! */
-      .level-tabs {
+      .bro-st-inline-trigger {
         inline-size: 100%;
       }
 
-      .quote-carousel {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
-        gap: 0.85rem;
-        margin-inline: calc(var(--gutter) * -1);
-        padding-inline: var(--gutter);
-        scroll-padding-inline: var(--gutter);
-        scrollbar-width: none;
+      .bro-st-dock {
+        inline-size: calc(100% - 32px);
+        max-inline-size: calc(100% - 32px);
       }
 
-      .quote-carousel::-webkit-scrollbar {
-        display: none;
-      }
-
-      .quote-figure-card,
-      .quote-figure-card:not(.is-desktop-active) {
-        display: flex;
-        flex: 0 0 90%;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-        touch-action: pan-x pan-y;
-      }
-
-      .quote-carousel-dots {
-        display: flex;
+      .bro-st-clasp.is-labeled .bro-st-clasp__label-wrap {
+        max-inline-size: 185px;
       }
 
       .terms-strip details,
@@ -4286,18 +4780,20 @@
 
       .stay-card:hover,
       .voice-fab:hover,
-      .display-route-map-dot:hover,
-      .level-tab:active {
+      .display-route-map-dot:hover {
         transform: none;
       }
 
-      .level-tabs__glider {
-        transition: none;
+      .bro-st-stage,
+      .bro-st-dock,
+      .bro-st-tuck-ghost {
+        transition: opacity 160ms ease !important;
+        animation: none !important;
       }
     }
 
     @media print {
-      .studio-bar, .xray-banner, .restore-studio-btn, .cover-nav__actions, .voice-fab, .map-replay-btn, .fora-ribbon, .fora-stage {
+      .studio-bar, .xray-banner, .restore-studio-btn, .cover-nav__actions, .voice-fab, .map-replay-btn, .fora-ribbon, .fora-stage, .bro-st-layer, .bro-st-tuck-ghost, .bro-st-inline-trigger {
         display: none !important;
       }
       .fora-theater {
@@ -4706,7 +5202,35 @@
           depositPrefix: "To hold dates (30%)",
           breakdownLink: "Per-traveller breakdown & optional enhancements",
           termsLink: "Cancellation & change terms",
-          swipeHint: "Swipe card or tap to compare",
+          st: {
+            claspKickerAlt: "Option 2 · VVIP",
+            claspTitleAlt: "Compare +USD 7,800",
+            claspKickerPrimary: "Viewing VVIP",
+            claspTitlePrimary: "Return to VIP",
+            inlineKicker: "Alternative edition · Side Touch",
+            inlineCompare: "Compare with VVIP (+USD 7,800)",
+            inlineReturn: "Viewing VVIP · Compare with VIP",
+            swappedText: "Currently viewing the VVIP Edition (+USD 7,800).",
+            swappedReturn: "Return to VIP edition",
+            headerKickerAlt: "Alternative edition · Option 2",
+            headerTitleAlt: "VVIP Private Yacht & Villas",
+            headerSummaryAlt: "Private full-charter Ha Long yacht, two family vehicles, beachfront villas, and airport fast-track.",
+            headerKickerPrimary: "Currently viewing VVIP",
+            headerTitlePrimary: "Compare back to VIP",
+            headerSummaryPrimary: "Your original five-star private family edition with connecting suites and curated dining.",
+            contextNote: "Your 10-day route stays identical — only these 6 details upgrade.",
+            fromVip: "Included in VIP:",
+            toVvip: "Upgrade in VVIP",
+            viewingVvip: "Currently in VVIP:",
+            returnVip: "Original in VIP",
+            unchangedKicker: "Days 1–10 · Unchanged",
+            unchangedBody: "Same private route, flight dates, prayer pacing, and dedicated hosts throughout Vietnam.",
+            priceDiffLabel: "Price difference",
+            newTotalLabel: "New family total:",
+            ctaToVvip: "View full proposal in VVIP",
+            ctaToVip: "Return to VIP proposal",
+            closeLabel: "Close option comparison"
+          },
           replyEyebrow: "No forms · Direct WhatsApp",
           replyTitle: "Reply | with a hello",
           replySub: "Choose your preferred level and anything you would like adjusted. Your message writes itself.",
@@ -4913,7 +5437,35 @@
           depositPrefix: "لتثبيت المواعيد (30%)",
           breakdownLink: "تفصيل المسافرين والخيارات الإضافية",
           termsLink: "سياسة التعديل والإلغاء",
-          swipeHint: "اسحب البطاقة أو اضغط للمقارنة",
+          st: {
+            claspKickerAlt: "الخيار الثاني · VVIP",
+            claspTitleAlt: "مقارنة +USD 7,800",
+            claspKickerPrimary: "تعرض الآن VVIP",
+            claspTitlePrimary: "العودة إلى VIP",
+            inlineKicker: "خيار بديل · مقارنة جانبية",
+            inlineCompare: "قارن مع باقة VVIP (+USD 7,800)",
+            inlineReturn: "تعرض الآن VVIP · مقارنة مع VIP",
+            swappedText: "تعرض الآن باقة VVIP الخاصة (+USD 7,800).",
+            swappedReturn: "العودة إلى باقة VIP",
+            headerKickerAlt: "خيار بديل · الباقة الثانية",
+            headerTitleAlt: "باقة VVIP · يخت خاص وفلل",
+            headerSummaryAlt: "يخت كامل لعائلتكم في ها لونغ، سيارتان خاصتان، فلل شاطئية، ومسار سريع في كل مطار.",
+            headerKickerPrimary: "تعرض الآن باقة VVIP",
+            headerTitlePrimary: "المقارنة مع باقة VIP",
+            headerSummaryPrimary: "باقتكم الأساسية فئة 5 نجوم مع الأجنحة المتصلة والسيارة العائلية الخاصة.",
+            contextNote: "مسار العشرة أيام يبقى كما هو تماماً — فقط هذه التحديثات الستة تتغيّر.",
+            fromVip: "في باقة VIP:",
+            toVvip: "الترقية في VVIP",
+            viewingVvip: "الحالي في VVIP:",
+            returnVip: "الأصل في VIP",
+            unchangedKicker: "الأيام 1–10 · دون تغيير",
+            unchangedBody: "نفس المسار الخاص ومواعيد الرحلات ووتيرة الصلاة والمضيفون المخصصون طوال الرحلة.",
+            priceDiffLabel: "فارق السعر",
+            newTotalLabel: "الإجمالي الجديد للعائلة:",
+            ctaToVvip: "عرض البرنامج كاملاً بباقة VVIP",
+            ctaToVip: "العودة إلى باقة VIP",
+            closeLabel: "إغلاق المقارنة الجانبية"
+          },
           replyEyebrow: "بلا نماذج · واتساب مباشر",
           replyTitle: "ابدؤوا | برسالة ترحيب",
           replySub: "اختاروا المستوى المناسب وأي تعديل تودّونه، وستُكتب رسالتكم تلقائياً.",
@@ -4939,7 +5491,7 @@
       xray: false,
       activeStopSeq: "01",
       openDays: [0],
-      selectedOptIdx: 1,
+      selectedOptIdx: 0,
       selectedHostIdx: 0,
       pickedChips: []
     };
@@ -5200,11 +5752,11 @@
       map.fitBounds(bounds, { animate: false, padding: padPx });
       leafletMap = map;
 
-      // Exact Self-Drawing SVG Mask + Gold Runner Point Engine (from useRouteDrawAnimation.ts!)
+      // Exact Self-Drawing SVG Mask + Faster Gold Runner Point + Mobile Horizontal Timeline Auto-Sync!
       const SVG_NS = "http://www.w3.org/2000/svg";
-      const DRAW_MS = 4800;
-      const HOLD_MS = 1400;
-      const RESUME_MS = 4000;
+      const DRAW_MS = 2300;
+      const HOLD_MS = 850;
+      const RESUME_MS = 2400;
       const maskedLegs = [];
       let runner = null;
       let runnerHalo = null;
@@ -5214,9 +5766,38 @@
       let targetStart = 0;
       let targetEnd = 1;
       let targetElapsed = 0;
-      const TARGET_DUR = 920;
+      const TARGET_DUR = 440;
       let lastTime = 0;
       let visible = false;
+      let lastAutoScrolledIdx = -1;
+      let timelineUserPauseUntil = 0;
+
+      const timelineBox = root.querySelector(".display-route-map__screen-timeline");
+      const onTimelineTouch = () => { timelineUserPauseUntil = performance.now() + 3600; };
+      if (timelineBox) {
+        timelineBox.addEventListener("pointerdown", onTimelineTouch, { passive: true });
+        timelineBox.addEventListener("touchstart", onTimelineTouch, { passive: true });
+      }
+
+      function scrollTimelineToStop(idx, force = false) {
+        if (!timelineBox) return;
+        if (!force && performance.now() < timelineUserPauseUntil) return;
+        if (timelineBox.scrollWidth <= timelineBox.clientWidth + 4) return;
+        if (!force && lastAutoScrolledIdx === idx) return;
+        const item = timelineBox.querySelector(`[data-timeline-idx="${idx}"]`);
+        if (!item) return;
+        lastAutoScrolledIdx = idx;
+        const boxRect = timelineBox.getBoundingClientRect();
+        const itemRect = item.getBoundingClientRect();
+        const isRtl = getComputedStyle(timelineBox).direction === "rtl";
+        const delta = isRtl
+          ? (itemRect.right - boxRect.right)
+          : (itemRect.left - boxRect.left);
+        timelineBox.scrollBy({
+          left: delta,
+          behavior: prefersReducedMotion() ? "auto" : "smooth"
+        });
+      }
 
       function initMasks() {
         maskedLegs.forEach((m) => {
@@ -5317,11 +5898,20 @@
         });
 
         const activeLegIdx = reveals.findIndex((v) => v > 0 && v < 1);
-        const runnerStopIdx = showRunner
-          ? (activeLegIdx >= 0 ? activeLegIdx : (progress >= 0.99 ? n : 0))
-          : -1;
-        const activeStopIdx = segs.findIndex((s) => s.sequence === state.activeStopSeq);
-        syncActiveDom(activeStopIdx, runnerStopIdx);
+        let runnerStopIdx = -1;
+        if (showRunner) {
+          if (activeLegIdx >= 0) {
+            runnerStopIdx = reveals[activeLegIdx] >= 0.62 ? Math.min(n, activeLegIdx + 1) : activeLegIdx;
+          } else {
+            runnerStopIdx = progress >= 0.99 ? n : 0;
+          }
+        }
+        const clickedStopIdx = segs.findIndex((s) => s.sequence === state.activeStopSeq);
+        const syncedActiveIdx = phase === "drawing" && runnerStopIdx >= 0 ? runnerStopIdx : clickedStopIdx;
+        syncActiveDom(syncedActiveIdx, runnerStopIdx);
+        if (visible && (phase === "drawing" || phase === "target") && syncedActiveIdx >= 0) {
+          scrollTimelineToStop(syncedActiveIdx, false);
+        }
 
         if (!runner || !runnerHalo) return;
         if (!showRunner || activeLegIdx < 0) {
@@ -5425,12 +6015,13 @@
         selectStop(idx) {
           const prevIdx = Math.max(0, segs.findIndex((s) => s.sequence === state.activeStopSeq));
           state.activeStopSeq = segs[idx].sequence;
+          scrollTimelineToStop(idx, true);
           const n = Math.max(1, segs.length - 1);
           if (prefersReducedMotion()) {
             paintProgress(1, false);
             return;
           }
-          // Animate the gold runner smoothly from previous stop to clicked stop!
+          // Animate the gold runner fast & smoothly from previous stop to clicked stop!
           targetStart = prevIdx === idx ? 0 : Math.min(prevIdx, idx) / n;
           targetEnd = idx === 0 ? 0.02 : idx / n;
           targetElapsed = 0;
@@ -5438,6 +6029,9 @@
           ensureRunning();
         },
         replay() {
+          lastAutoScrolledIdx = -1;
+          timelineUserPauseUntil = 0;
+          scrollTimelineToStop(0, true);
           phase = "drawing";
           elapsed = 0;
           ensureRunning();
@@ -5459,6 +6053,10 @@
         container.removeEventListener("pointerdown", onPointerDown);
         container.removeEventListener("pointerleave", onPointerLeave);
         container.removeEventListener("pointerenter", onPointerEnter);
+        if (timelineBox) {
+          timelineBox.removeEventListener("pointerdown", onTimelineTouch);
+          timelineBox.removeEventListener("touchstart", onTimelineTouch);
+        }
       };
     }
 
@@ -5516,58 +6114,53 @@
       document.getElementById("btn-close-dialog").addEventListener("click", closeConciergeDialog);
     }
 
-    function updatePricingAndComposerInPlace(prevOptIdx, fromCarousel = false) {
+    function updatePricingAndComposerInPlace(prevOptIdx) {
       const doc = DOCS[state.lang];
-      const prevOpt = doc.pricing.options[prevOptIdx] || doc.pricing.options[1];
-      const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[1];
+      const st = doc.ui.st;
+      const prevOpt = doc.pricing.options[prevOptIdx] || doc.pricing.options[0];
+      const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[0];
       const prevDep = Math.round(prevOpt.groupTotalAmountMinor * (doc.pricing.depositPercent / 100));
       const dep = Math.round(opt.groupTotalAmountMinor * (doc.pricing.depositPercent / 100));
       const prevBal = prevOpt.groupTotalAmountMinor - prevDep;
       const bal = opt.groupTotalAmountMinor - dep;
-
-      // Update segmented glider & all tier buttons/dots
-      const tabsEl = document.getElementById("pricing-level-tabs");
-      if (tabsEl) tabsEl.style.setProperty("--active-idx", String(state.selectedOptIdx));
+      const isVvip = state.selectedOptIdx === 1;
 
       root.querySelectorAll("[data-opt-idx]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-opt-idx")) === state.selectedOptIdx));
       });
 
-      // Toggle desktop active card & animate number roll on desktop
-      const cards = Array.from(root.querySelectorAll("[data-quote-card]"));
-      cards.forEach((card, idx) => {
-        card.classList.toggle("is-desktop-active", idx === state.selectedOptIdx);
-      });
-
-      const activeCard = cards[state.selectedOptIdx];
-      const isMobileCarousel = (window.innerWidth || 1440) <= 940 || document.body.classList.contains("is-mobile-frame");
-      if (activeCard && !isMobileCarousel) {
-        animatePriceValue(activeCard.querySelector("[data-price-total]"), prevOpt.groupTotalAmountMinor, opt.groupTotalAmountMinor, opt.currency);
-        animatePriceValue(activeCard.querySelector("[data-price-dep]"), prevDep, dep, opt.currency);
-        animatePriceValue(activeCard.querySelector("[data-price-bal]"), prevBal, bal, opt.currency);
+      const quoteCard = document.getElementById("quote-figure-card");
+      if (quoteCard) {
+        quoteCard.classList.toggle("is-vvip", isVvip);
+        quoteCard.classList.remove("bro-st-just-swapped");
+        void quoteCard.offsetWidth;
+        quoteCard.classList.add("bro-st-just-swapped");
       }
 
-      // On mobile touch-slide carousel, glide smoothly to selected card (100% LTR + RTL safe)
-      const carousel = document.getElementById("quote-carousel");
-      if (carousel && activeCard && isMobileCarousel && !fromCarousel) {
-        const cRect = carousel.getBoundingClientRect();
-        const cardRect = activeCard.getBoundingClientRect();
-        const isRtl = getComputedStyle(carousel).direction === "rtl";
-        const pad = parseFloat(getComputedStyle(carousel).paddingInlineStart) || 0;
-        const delta = isRtl
-          ? (cardRect.right - (cRect.right - pad))
-          : (cardRect.left - (cRect.left + pad));
-        carousel.scrollBy({
-          left: delta,
-          behavior: prefersReducedMotion() ? "auto" : "smooth"
-        });
-      }
+      animatePriceValue(document.getElementById("price-total-val"), prevOpt.groupTotalAmountMinor, opt.groupTotalAmountMinor, opt.currency);
+      animatePriceValue(document.getElementById("price-dep-val"), prevDep, dep, opt.currency);
+      animatePriceValue(document.getElementById("price-bal-val"), prevBal, bal, opt.currency);
+
+      const adultEl = document.getElementById("price-adult-val");
+      const childEl = document.getElementById("price-child-val");
+      const lblEl = document.getElementById("price-level-label");
+      if (adultEl) adultEl.innerHTML = money(opt.perAdultMinor, opt.currency);
+      if (childEl) childEl.innerHTML = money(opt.perChildMinor, opt.currency);
+      if (lblEl) lblEl.textContent = `${opt.label} · ${doc.ui.journeyTotalLabel}`;
+
+      // Update In-Place Swapped Banner & Inline Side Touch Trigger
+      const banner = document.getElementById("bro-st-swapped-banner");
+      if (banner) banner.classList.toggle("is-visible", isVvip);
+      const inlineLabel = document.getElementById("bro-st-inline-label");
+      if (inlineLabel) inlineLabel.textContent = isVvip ? st.inlineReturn : st.inlineCompare;
 
       // Highlight active comparison column
       root.querySelectorAll("[data-comp-col]").forEach((cell) => {
         cell.classList.toggle("is-active-col", Number(cell.getAttribute("data-comp-col")) === state.selectedOptIdx);
       });
 
+      // Refresh Side Touch Folio content to reflect active plan (VIP vs VVIP)
+      syncSideTouchFolioDom(doc);
       updateComposerLive();
     }
 
@@ -6018,7 +6611,7 @@
           </div>
         </section>
 
-        <!-- BAND 7: Touch-Sized & Touch-Slideable Quotation + Diplomatic Licence (#F8F4EA Paper) -->
+        <!-- BAND 7: Clean Single-Option Quotation + Exact Brochure Side Touch Folio Trigger (#F8F4EA Paper) -->
         <section id="pricing" class="band band--paper">
           <div class="wrap">
             <div class="quote-top">
@@ -6029,79 +6622,62 @@
                 <p class="section-lede" data-field="/pricing/description">${esc(doc.pricing.description)}</p>
               </div>
 
-              <!-- Touch-Sized Segmented Control (>= 56px tall, sliding royal emerald indicator) -->
-              <div class="level-tabs" id="pricing-level-tabs" style="--active-idx: ${state.selectedOptIdx};" role="group" aria-label="Journey level" data-reveal="end">
-                <span class="level-tabs__glider" aria-hidden="true"></span>
-                ${doc.pricing.options.map((o, i) => `
-                  <button type="button" class="level-tab" data-opt-idx="${i}" aria-pressed="${i === state.selectedOptIdx}">
-                    <span class="level-tab__name">${esc(o.label)}</span>
-                    <span class="level-tab__price">${money(o.groupTotalAmountMinor, o.currency)}</span>
-                  </button>
-                `).join("")}
-              </div>
+              <!-- Side Touch Atelier Trigger (Zero 2-Tab Bar — Opens Edge-Anchored Architectural Folio!) -->
+              <button type="button" class="bro-st-inline-trigger" id="bro-st-inline-trigger" data-reveal="end">
+                <span class="bro-st-inline-trigger__meta">
+                  <span class="bro-st-inline-trigger__kicker">${esc(doc.ui.st.inlineKicker)}</span>
+                  <span class="bro-st-inline-trigger__label" id="bro-st-inline-label">${esc(state.selectedOptIdx === 1 ? doc.ui.st.inlineReturn : doc.ui.st.inlineCompare)}</span>
+                </span>
+                <svg class="bro-st-inline-trigger__arrow" width="28" height="10" viewBox="0 0 28 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+                  <path d="M0 5h26.5M22.5 1l4.2 4-4.2 4" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- In-Place Swapped Banner (Exact Brochure Reverse Trigger #3 when viewing Option 2 VVIP) -->
+            <div class="bro-st-swapped-banner ${state.selectedOptIdx === 1 ? "is-visible" : ""}" id="bro-st-swapped-banner">
+              <span>${esc(doc.ui.st.swappedText)}</span>
+              <button type="button" class="bro-st-swapped-banner__return" id="bro-st-inline-return">${esc(doc.ui.st.swappedReturn)}</button>
             </div>
 
             <div class="quote-summary-grid">
-              <div class="quote-carousel-wrap" data-reveal="start">
-                <div class="quote-carousel" id="quote-carousel">
-                  ${doc.pricing.options.map((o, i) => {
-                    const oDep = Math.round(o.groupTotalAmountMinor * (doc.pricing.depositPercent / 100));
-                    const oBal = o.groupTotalAmountMinor - oDep;
-                    return `
-                      <div class="quote-figure-card is-dark ${i === 1 ? "quote-figure-card--vvip" : ""} ${i === state.selectedOptIdx ? "is-desktop-active" : ""}" data-quote-card="${i}" data-field="/pricing/options/${i}">
-                        <div class="quote-figure-card__mash" aria-hidden="true"></div>
-                        <div>
-                          <div class="quote-figure-card__top">
-                            <span class="eyebrow">${esc(o.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
-                            <span class="eyebrow" data-field="/pricing/options/${i}/currency">${esc(doc.ui.currencyTag)}</span>
-                          </div>
-                          <p class="quote-figure-card__amount" data-price-total data-field="/pricing/options/${i}/groupTotalAmountMinor">${money(o.groupTotalAmountMinor, o.currency)}</p>
-                        </div>
-
-                        <div>
-                          <div class="quote-schedule" data-field="/bookingTermNumbers">
-                            <div>
-                              <p class="quote-schedule__label">${esc(doc.ui.depositPrefix)}</p>
-                              <p class="quote-schedule__val" data-price-dep>${money(oDep, o.currency)}</p>
-                            </div>
-                            <div>
-                              <p class="quote-schedule__label">${esc(doc.pricing.balanceLabel)}</p>
-                              <p class="quote-schedule__val" data-price-bal>${money(oBal, o.currency)}</p>
-                            </div>
-                          </div>
-
-                          <details class="quiet-details" data-field="/optionalEnhancements">
-                            <summary>
-                              <span>${esc(doc.ui.breakdownLink)}</span>
-                              <span class="touch-chev" aria-hidden="true">
-                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                              </span>
-                            </summary>
-                            <div class="quiet-details__body">
-                              <div class="quiet-details__row"><span>Adults ×3</span><span>${money(o.perAdultMinor, o.currency)}</span></div>
-                              <div class="quiet-details__row"><span>Children ×3</span><span>${money(o.perChildMinor, o.currency)}</span></div>
-                              ${doc.pricing.optionalEnhancements.map((e) => `
-                                <div class="quiet-details__row"><span>+ ${esc(e.title)}</span><span style="color: var(--gold-light);">${esc(e.price)}</span></div>
-                              `).join("")}
-                            </div>
-                          </details>
-                        </div>
-                      </div>
-                    `;
-                  }).join("")}
+              <div class="quote-figure-card is-dark ${state.selectedOptIdx === 1 ? "is-vvip" : ""}" id="quote-figure-card" data-reveal="start" data-field="/pricing/options/${state.selectedOptIdx}">
+                <div class="quote-figure-card__mash" aria-hidden="true"></div>
+                <div>
+                  <div class="quote-figure-card__top">
+                    <span class="eyebrow" id="price-level-label">${esc(opt.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
+                    <span class="eyebrow" data-field="/pricing/options/${state.selectedOptIdx}/currency">${esc(doc.ui.currencyTag)}</span>
+                  </div>
+                  <p class="quote-figure-card__amount" id="price-total-val" data-field="/pricing/options/${state.selectedOptIdx}/groupTotalAmountMinor">${money(opt.groupTotalAmountMinor, opt.currency)}</p>
                 </div>
 
-                <!-- Touch-Slide Dots & Swipe Cue (visible on mobile touch carousel) -->
-                <div class="quote-carousel-dots">
-                  <div class="quote-dots-group" role="group" aria-label="Switch pricing card">
-                    ${doc.pricing.options.map((o, i) => `
-                      <button type="button" class="quote-dot-btn" data-opt-idx="${i}" aria-pressed="${i === state.selectedOptIdx}" aria-label="${esc(o.label)}"></button>
-                    `).join("")}
+                <div>
+                  <div class="quote-schedule" data-field="/bookingTermNumbers">
+                    <div>
+                      <p class="quote-schedule__label">${esc(doc.ui.depositPrefix)}</p>
+                      <p class="quote-schedule__val" id="price-dep-val">${money(depMinor, opt.currency)}</p>
+                    </div>
+                    <div>
+                      <p class="quote-schedule__label">${esc(doc.pricing.balanceLabel)}</p>
+                      <p class="quote-schedule__val" id="price-bal-val">${money(balMinor, opt.currency)}</p>
+                    </div>
                   </div>
-                  <span class="quote-swipe-hint">
-                    <span>${esc(doc.ui.swipeHint)}</span>
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4"/></svg>
-                  </span>
+
+                  <details class="quiet-details" data-field="/optionalEnhancements">
+                    <summary>
+                      <span>${esc(doc.ui.breakdownLink)}</span>
+                      <span class="touch-chev" aria-hidden="true">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                      </span>
+                    </summary>
+                    <div class="quiet-details__body">
+                      <div class="quiet-details__row"><span>Adults ×3</span><span id="price-adult-val">${money(opt.perAdultMinor, opt.currency)}</span></div>
+                      <div class="quiet-details__row"><span>Children ×3</span><span id="price-child-val">${money(opt.perChildMinor, opt.currency)}</span></div>
+                      ${doc.pricing.optionalEnhancements.map((e) => `
+                        <div class="quiet-details__row"><span>+ ${esc(e.title)}</span><span style="color: var(--gold-light);">${esc(e.price)}</span></div>
+                      `).join("")}
+                    </div>
+                  </details>
                 </div>
               </div>
 
@@ -6110,8 +6686,8 @@
                   <thead>
                     <tr>
                       <th scope="col" style="inline-size: 24%;"></th>
-                      <th scope="col" data-comp-col="0" data-opt-idx="0" aria-pressed="${state.selectedOptIdx === 0}" class="${state.selectedOptIdx === 0 ? "is-active-col" : ""}" style="inline-size: 36%;">VIP</th>
-                      <th scope="col" data-comp-col="1" data-opt-idx="1" aria-pressed="${state.selectedOptIdx === 1}" class="${state.selectedOptIdx === 1 ? "is-active-col" : ""}" style="inline-size: 40%;">VVIP</th>
+                      <th scope="col" data-comp-col="0" class="${state.selectedOptIdx === 0 ? "is-active-col" : ""}" style="inline-size: 36%;">VIP</th>
+                      <th scope="col" data-comp-col="1" class="${state.selectedOptIdx === 1 ? "is-active-col" : ""}" style="inline-size: 40%;">VVIP</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -6257,6 +6833,29 @@
           <span class="voice-float-pill__text" id="float-voice-text">${esc(doc.narrative.voiceLabel)}</span>
           <button type="button" class="voice-float-pill__close" id="btn-float-voice-close" aria-label="Dismiss voice bar">✕</button>
         </div>
+
+        <!-- EXACT BROCHURE SIDE TOUCH ARCHITECTURAL FOLIO (Plan 135g: Edge Clasp + Flush Folio + Spatial Swap) -->
+        <div class="bro-st-tuck-ghost" id="bro-st-tuck-ghost" aria-hidden="true"></div>
+        <div class="bro-st-layer" id="bro-st-layer" data-side-touch-folio="true" data-side-touch-open="false">
+          <div class="bro-st-scrim" id="bro-st-scrim" aria-hidden="true"></div>
+          <div class="bro-st-dock" id="bro-st-dock">
+            <!-- Attached Edge Clasp + Contextual Diff Whisper -->
+            <button type="button" class="bro-st-clasp" id="bro-st-clasp" aria-expanded="false" aria-label="${esc(doc.ui.st.inlineCompare)}">
+              <svg class="bro-st-chevron" width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M9 2.5L4.5 7L9 11.5" />
+              </svg>
+              <span class="bro-st-clasp__label-wrap" aria-live="polite">
+                <span class="bro-st-clasp__kicker" id="bro-st-clasp-kicker">${esc(doc.ui.st.claspKickerAlt)}</span>
+                <span class="bro-st-clasp__title" id="bro-st-clasp-title">${esc(doc.ui.st.claspTitleAlt)}</span>
+              </span>
+            </button>
+
+            <!-- Flush Full-Height Architectural Folio Panel -->
+            <aside class="bro-st-panel" id="bro-st-panel" role="dialog" aria-label="${esc(doc.ui.st.headerTitleAlt)}">
+              <div class="bro-st-scroll" id="bro-st-scroll"></div>
+            </aside>
+          </div>
+        </div>
       `;
 
       renderDialog(doc, waMsg);
@@ -6264,52 +6863,249 @@
       setupRevealObserver();
       setupSealObserver();
       initForaItineraryScroll(doc);
-      initPricingTouchSlide();
+      initSideTouchFolio(doc);
       initVoiceLetter(doc);
       mountBrochureMap(doc);
     }
 
-    /* Touch-Slide Horizontal Snap Sync for VIP <-> VVIP Pricing Carousel */
-    function initPricingTouchSlide() {
-      const carousel = document.getElementById("quote-carousel");
-      if (!carousel) return;
-      const cards = Array.from(carousel.querySelectorAll("[data-quote-card]"));
-      if (cards.length < 2) return;
+    /* Exact Brochure Side Touch Architectural Folio Controller (Plan 135g) */
+    let sideTouchCleanup = null;
+    let sideTouchOpen = false;
+    let sideTouchLastTrigger = null;
 
-      // Align initial mobile scroll position to currently selected tier (100% LTR + RTL safe)
-      const isMobileCarousel = (window.innerWidth || 1440) <= 940 || document.body.classList.contains("is-mobile-frame");
-      if (isMobileCarousel && cards[state.selectedOptIdx]) {
-        const activeCard = cards[state.selectedOptIdx];
-        const cRect = carousel.getBoundingClientRect();
-        const cardRect = activeCard.getBoundingClientRect();
-        const isRtl = getComputedStyle(carousel).direction === "rtl";
-        const pad = parseFloat(getComputedStyle(carousel).paddingInlineStart) || 0;
-        const delta = isRtl
-          ? (cardRect.right - (cRect.right - pad))
-          : (cardRect.left - (cRect.left + pad));
-        carousel.scrollBy({ left: delta, behavior: "instant" });
+    function syncSideTouchFolioDom(doc) {
+      const scrollEl = document.getElementById("bro-st-scroll");
+      const claspKicker = document.getElementById("bro-st-clasp-kicker");
+      const claspTitle = document.getElementById("bro-st-clasp-title");
+      if (!scrollEl) return;
+
+      const st = doc.ui.st;
+      const isViewingVvip = state.selectedOptIdx === 1;
+      const vipOpt = doc.pricing.options[0];
+      const vvipOpt = doc.pricing.options[1];
+      const diffMinor = vvipOpt.groupTotalAmountMinor - vipOpt.groupTotalAmountMinor;
+      const deltaText = isViewingVvip
+        ? `−${money(diffMinor, vipOpt.currency).replace(/<[^>]+>/g, "")}`
+        : `+${money(diffMinor, vvipOpt.currency).replace(/<[^>]+>/g, "")}`;
+      const targetTotal = isViewingVvip
+        ? money(vipOpt.groupTotalAmountMinor, vipOpt.currency)
+        : money(vvipOpt.groupTotalAmountMinor, vvipOpt.currency);
+
+      if (claspKicker) claspKicker.textContent = isViewingVvip ? st.claspKickerPrimary : st.claspKickerAlt;
+      if (claspTitle) claspTitle.textContent = isViewingVvip ? st.claspTitlePrimary : st.claspTitleAlt;
+
+      const jumpTargets = ["#stays", "#stays", "#day-by-day", "#pricing", "#pricing", "#pricing"];
+
+      scrollEl.innerHTML = `
+        <header class="bro-st-header">
+          <div class="bro-st-header__row">
+            <div>
+              <div class="bro-st-kicker">${esc(isViewingVvip ? st.headerKickerPrimary : st.headerKickerAlt)}</div>
+              <h2 class="bro-st-heading">${esc(isViewingVvip ? st.headerTitlePrimary : st.headerTitleAlt)}</h2>
+            </div>
+            <button type="button" class="bro-st-close" id="bro-st-close-btn" aria-label="${esc(st.closeLabel)}">
+              <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.25" aria-hidden="true">
+                <path d="M2.5 2.5L13.5 13.5M13.5 2.5L2.5 13.5" />
+              </svg>
+            </button>
+          </div>
+          <p class="bro-st-summary">${esc(isViewingVvip ? st.headerSummaryPrimary : st.headerSummaryAlt)}</p>
+        </header>
+
+        <div class="bro-st-context-note">${esc(st.contextNote)}</div>
+
+        <div>
+          ${doc.pricing.compRows.map((row, i) => {
+            const fromLbl = isViewingVvip ? st.viewingVvip : st.fromVip;
+            const fromVal = isViewingVvip ? row[2] : row[1];
+            const toLbl = isViewingVvip ? st.returnVip : st.toVvip;
+            const toVal = isViewingVvip ? row[1] : row[2];
+            const anchor = jumpTargets[i] || "#pricing";
+            return `
+              <button type="button" class="bro-st-diff-item" data-st-jump="${anchor}">
+                <div class="bro-st-diff-item__head">
+                  <span class="bro-st-diff-item__num">${String(i + 1).padStart(2, "0")}</span>
+                  <span class="bro-st-diff-item__loc">${esc(row[0])}</span>
+                </div>
+                <div class="bro-st-diff-from"><span>${esc(fromLbl)} </span><span>${esc(fromVal)}</span></div>
+                <div class="bro-st-diff-rail">
+                  <div class="bro-st-diff-to-label">${esc(toLbl)}</div>
+                  <div class="bro-st-diff-to-title">${esc(toVal)}</div>
+                </div>
+              </button>
+            `;
+          }).join("")}
+        </div>
+
+        <div class="bro-st-unchanged">
+          <div class="bro-st-unchanged__kicker">${esc(st.unchangedKicker)}</div>
+          <p class="bro-st-unchanged__body">${esc(st.unchangedBody)}</p>
+        </div>
+
+        <footer class="bro-st-footer">
+          <div class="bro-st-pricing">
+            <div class="bro-st-kicker">${esc(st.priceDiffLabel)}</div>
+            <div class="bro-st-pricing__row">
+              <span class="bro-st-pricing__val"><bdi dir="ltr">${esc(deltaText)}</bdi></span>
+              <span class="bro-st-pricing__sub">${esc(st.newTotalLabel)} ${targetTotal}</span>
+            </div>
+          </div>
+
+          <button type="button" class="bro-st-atelier-cta ${isViewingVvip ? "bro-st-atelier-cta--reverse" : ""}" id="bro-st-swap-cta">
+            <span>${esc(isViewingVvip ? st.ctaToVip : st.ctaToVvip)}</span>
+            <svg class="bro-st-atelier-cta__arrow" width="28" height="10" viewBox="0 0 28 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+              ${isViewingVvip
+                ? `<path d="M28 5H1.5M5.5 1L1.3 5l4.2 4" />`
+                : `<path d="M0 5h26.5M22.5 1l4.2 4-4.2 4" />`}
+            </svg>
+          </button>
+        </footer>
+      `;
+
+      document.getElementById("bro-st-close-btn")?.addEventListener("click", () => setSideTouchOpen(false));
+      document.getElementById("bro-st-swap-cta")?.addEventListener("click", () => triggerSideTouchSwap(isViewingVvip ? 0 : 1));
+      scrollEl.querySelectorAll("[data-st-jump]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sel = btn.getAttribute("data-st-jump");
+          const target = sel ? document.querySelector(sel) : null;
+          if (window.innerWidth <= 940 || document.body.classList.contains("is-mobile-frame")) {
+            setSideTouchOpen(false);
+          }
+          if (target) {
+            target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "start" });
+            target.classList.remove("bro-st-anchor-focus");
+            void target.offsetWidth;
+            target.classList.add("bro-st-anchor-focus");
+          }
+        });
+      });
+    }
+
+    function setSideTouchOpen(open, triggerEl = null) {
+      const layer = document.getElementById("bro-st-layer");
+      const dock = document.getElementById("bro-st-dock");
+      const scrim = document.getElementById("bro-st-scrim");
+      const clasp = document.getElementById("bro-st-clasp");
+      if (!layer || !dock || !clasp) return;
+
+      sideTouchOpen = open;
+      if (open && triggerEl) sideTouchLastTrigger = triggerEl;
+      layer.setAttribute("data-side-touch-open", String(open));
+      dock.classList.toggle("is-open", open);
+      scrim?.classList.toggle("is-open", open);
+      clasp.setAttribute("aria-expanded", String(open));
+      if (open) clasp.classList.remove("is-labeled");
+
+      const isMobile = (window.innerWidth || 1440) <= 940 || document.body.classList.contains("is-mobile-frame");
+      if (isMobile) {
+        document.body.style.overflow = open ? "hidden" : "";
+      } else {
+        document.body.style.overflow = "";
       }
 
-      let syncTimer = 0;
-      carousel.addEventListener("scroll", () => {
-        if (syncTimer) clearTimeout(syncTimer);
-        syncTimer = setTimeout(() => {
-          const cRect = carousel.getBoundingClientRect();
-          const cCenter = cRect.left + cRect.width * 0.5;
-          let bestIdx = state.selectedOptIdx;
-          let bestDist = Infinity;
-          cards.forEach((card, idx) => {
-            const r = card.getBoundingClientRect();
-            const dist = Math.abs((r.left + r.width * 0.5) - cCenter);
-            if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
-          });
-          if (bestIdx !== state.selectedOptIdx) {
-            const prev = state.selectedOptIdx;
-            state.selectedOptIdx = bestIdx;
-            updatePricingAndComposerInPlace(prev, true);
-          }
-        }, 70);
-      }, { passive: true });
+      if (!open && sideTouchLastTrigger && typeof sideTouchLastTrigger.focus === "function") {
+        sideTouchLastTrigger.focus({ preventScroll: true });
+        sideTouchLastTrigger = null;
+      }
+    }
+
+    function triggerSideTouchSwap(targetOptIdx) {
+      const prev = state.selectedOptIdx;
+      if (prev === targetOptIdx) {
+        setSideTouchOpen(false);
+        return;
+      }
+      const dock = document.getElementById("bro-st-dock");
+      const ghost = document.getElementById("bro-st-tuck-ghost");
+      const pricingSec = document.getElementById("pricing");
+
+      if (prefersReducedMotion()) {
+        state.selectedOptIdx = targetOptIdx;
+        updatePricingAndComposerInPlace(prev);
+        setSideTouchOpen(false);
+        return;
+      }
+
+      // 3-Phase Spatial Stage Swap (mirroring SideTouchFolioIsland.tsx!)
+      if (pricingSec) {
+        pricingSec.classList.add("bro-st-stage", "is-receding");
+      }
+      if (dock) dock.classList.add("is-swapping-in");
+      if (ghost) {
+        ghost.classList.remove("is-tucking");
+        void ghost.offsetWidth;
+        ghost.classList.add("is-tucking");
+      }
+
+      setTimeout(() => {
+        state.selectedOptIdx = targetOptIdx;
+        setSideTouchOpen(false);
+        if (dock) dock.classList.remove("is-swapping-in");
+        updatePricingAndComposerInPlace(prev);
+        if (pricingSec) {
+          pricingSec.classList.remove("is-receding");
+        }
+      }, 280);
+    }
+
+    function initSideTouchFolio(doc) {
+      if (sideTouchCleanup) { sideTouchCleanup(); sideTouchCleanup = null; }
+      sideTouchOpen = false;
+      syncSideTouchFolioDom(doc);
+
+      const clasp = document.getElementById("bro-st-clasp");
+      const scrim = document.getElementById("bro-st-scrim");
+      const inlineTrigger = document.getElementById("bro-st-inline-trigger");
+      const inlineReturn = document.getElementById("bro-st-inline-return");
+      let whisperTimer = 0;
+
+      const flashWhisper = (ms = 3400) => {
+        if (!clasp || sideTouchOpen) return;
+        clasp.classList.add("is-labeled");
+        if (whisperTimer) clearTimeout(whisperTimer);
+        whisperTimer = setTimeout(() => clasp.classList.remove("is-labeled"), ms);
+      };
+
+      const onClaspClick = () => setSideTouchOpen(!sideTouchOpen, clasp);
+      const onClaspEnter = () => { if (!sideTouchOpen) clasp?.classList.add("is-labeled"); };
+      const onClaspLeave = () => { if (!sideTouchOpen) clasp?.classList.remove("is-labeled"); };
+      const onScrimClick = () => setSideTouchOpen(false);
+      const onInlineClick = () => setSideTouchOpen(true, inlineTrigger);
+      const onInlineReturn = () => triggerSideTouchSwap(0);
+      const onKeyDown = (e) => { if (e.key === "Escape" && sideTouchOpen) setSideTouchOpen(false); };
+
+      clasp?.addEventListener("click", onClaspClick);
+      clasp?.addEventListener("mouseenter", onClaspEnter);
+      clasp?.addEventListener("mouseleave", onClaspLeave);
+      scrim?.addEventListener("click", onScrimClick);
+      inlineTrigger?.addEventListener("click", onInlineClick);
+      inlineReturn?.addEventListener("click", onInlineReturn);
+      window.addEventListener("keydown", onKeyDown);
+
+      // Contextual Whisper: reveal clasp whisper gently when user scrolls into Stays or Pricing!
+      let obs = null;
+      if (typeof IntersectionObserver !== "undefined") {
+        obs = new IntersectionObserver((entries) => {
+          if (entries.some((e) => e.isIntersecting)) flashWhisper(3600);
+        }, { threshold: 0.25 });
+        const pr = document.getElementById("pricing");
+        const st = document.getElementById("stays");
+        if (pr) obs.observe(pr);
+        if (st) obs.observe(st);
+      }
+
+      sideTouchCleanup = () => {
+        if (whisperTimer) clearTimeout(whisperTimer);
+        if (obs) obs.disconnect();
+        document.body.style.overflow = "";
+        clasp?.removeEventListener("click", onClaspClick);
+        clasp?.removeEventListener("mouseenter", onClaspEnter);
+        clasp?.removeEventListener("mouseleave", onClaspLeave);
+        scrim?.removeEventListener("click", onScrimClick);
+        inlineTrigger?.removeEventListener("click", onInlineClick);
+        inlineReturn?.removeEventListener("click", onInlineReturn);
+        window.removeEventListener("keydown", onKeyDown);
+      };
     }
 
     /* Royal Gulf x Fora Cinematic Scroll Theater Engine (24k Gold Curtain Wipe + Dial Roll + Depth Parallax) */
