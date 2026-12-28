@@ -1606,30 +1606,13 @@
       display: none !important;
     }
 
-    /* Replay / Interactive Route Pill in Map Corner */
-    .map-replay-btn {
+    /* Hidden off-screen probe inside map container so label measurements match drawn CSS 1:1 (routeMapMarkup.ts) */
+    .display-route-map-marker-measure {
       position: absolute;
-      inset-block-end: 0.85rem;
-      inset-inline-start: 0.85rem;
-      z-index: 650;
-      background: rgba(253, 251, 245, 0.92);
-      border: 1px solid var(--line);
-      color: var(--forest);
-      padding: 0.36rem 0.72rem;
-      font-size: 0.74rem;
-      font-weight: 600;
-      letter-spacing: 0.04em;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.38rem;
-      backdrop-filter: blur(4px);
-      transition: border-color 180ms ease, background-color 180ms ease;
-    }
-
-    .map-replay-btn:hover {
-      border-color: var(--gold);
-      background: var(--card);
+      inset-block-start: -9999px;
+      inset-inline-start: -9999px;
+      visibility: hidden;
+      pointer-events: none;
     }
 
     /* Exact Brochure 3-Layer Route SVG Styles (globals.css lines 1773-1852) */
@@ -1723,6 +1706,24 @@
       overflow: visible !important;
     }
 
+    /* Exact Brochure alignment (WebRouteMapMarkerLayer.ts): label always hugs the edge facing its anchor dot */
+    .display-route-map-label-icon {
+      display: flex !important;
+      align-items: center;
+    }
+
+    .display-route-map-label-icon.is-x-end {
+      justify-content: flex-end;
+    }
+
+    .display-route-map-label-icon.is-x-start {
+      justify-content: flex-start;
+    }
+
+    .display-route-map-label-icon.is-x-center {
+      justify-content: center;
+    }
+
     .display-route-map-dot {
       display: inline-flex;
       inline-size: 24px;
@@ -1748,18 +1749,22 @@
     }
 
     .display-route-map-dot.is-active {
+      border-color: var(--color-surface);
+      background: var(--art-forest);
+      color: var(--color-paper);
       box-shadow:
         0 0 0 2px var(--color-surface),
         0 0 0 4px rgba(11, 61, 46, 0.36);
     }
 
     .display-route-map-dot.is-arrived {
-      background: var(--gold);
-      color: var(--dark);
-      transform: scale(1.18);
+      border-color: var(--color-surface);
+      background: var(--art-forest);
+      color: var(--color-paper);
+      transform: scale(1.1);
       box-shadow:
         0 0 0 2px var(--color-surface),
-        0 0 0 6px rgba(198, 161, 91, 0.45);
+        0 0 0 5px rgba(198, 161, 91, 0.42);
     }
 
     @media (prefers-reduced-motion: no-preference) {
@@ -1779,68 +1784,95 @@
     }
 
     @keyframes route-dot-pulse {
-      from { opacity: 0.75; transform: scale(1); }
-      to { opacity: 0; transform: scale(1.95); }
+      from { opacity: 0.7; transform: scale(1); }
+      to { opacity: 0; transform: scale(1.9); }
     }
 
-    /* Exact Brochure Borderless Place Labels (route.css lines 167-250):
-       Forest pill day chip + forest serif place name with soft paper halo! */
+    /* Exact Brochure Borderless Place Labels (route.css lines 178-259 & globals.css lines 1620-1725):
+       Place name ONLY beside the dot (4-5px gap via 8-direction greedy solver) + hover visits popover! */
     .display-route-map-label {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      background: transparent;
-      border: 0;
-      padding: 2px 3px;
-      cursor: pointer;
-      white-space: nowrap;
       position: relative;
-      top: -13px;
-    }
-
-    .display-route-map-label--left {
-      transform: translateX(calc(-100% - 17px));
-    }
-
-    .display-route-map-label--right {
-      transform: translateX(17px);
-    }
-
-    .display-route-map-label__days {
       display: inline-flex;
+      flex-direction: row;
       align-items: center;
-      justify-content: center;
-      min-inline-size: 20px;
-      block-size: 20px;
-      padding: 0 7px;
-      border-radius: 999px;
-      background: var(--art-forest);
-      color: var(--color-paper);
-      font-family: var(--sans-en);
-      font-size: 10.5px;
-      font-weight: 600;
-      box-shadow:
-        0 1px 4px rgba(11, 61, 46, 0.28),
-        0 0 0 1.5px var(--color-surface);
-      transition: background-color 220ms ease, box-shadow 220ms ease;
-    }
-
-    .display-route-map-label.is-active .display-route-map-label__days {
-      background: var(--art-forest);
-      box-shadow:
-        0 0 0 2px var(--color-surface),
-        0 0 0 4px rgba(11, 61, 46, 0.35);
+      gap: 6px;
+      padding: 1px 3px;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+      text-align: start;
+      white-space: nowrap;
+      cursor: pointer;
     }
 
     .display-route-map-label__name {
       font-family: var(--font-h3);
       color: var(--art-forest);
-      font-size: 17px;
+      font-size: 16px;
       font-weight: 600;
+      line-height: 1.2;
       text-shadow:
         0 0 3px var(--color-surface),
         0 0 6px var(--color-surface),
         0 1px 2px var(--color-surface);
+    }
+
+    .display-route-map-label__visits {
+      position: absolute;
+      inset-block-start: calc(100% + 6px);
+      inset-inline-start: 0;
+      z-index: 20;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      min-inline-size: max-content;
+      padding: 7px 10px;
+      border: 1px solid rgba(11, 61, 46, 0.22);
+      border-radius: 10px;
+      background: var(--color-surface);
+      box-shadow: 0 8px 20px rgba(11, 61, 46, 0.16);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(-4px);
+      transition: opacity 0.18s ease, transform 0.18s ease, visibility 0s linear 0.18s;
+      pointer-events: none;
+    }
+
+    .display-route-map-label:hover .display-route-map-label__visits,
+    .display-route-map-label:focus-visible .display-route-map-label__visits,
+    .display-route-map-label.is-hovered .display-route-map-label__visits {
+      opacity: 1;
+      visibility: visible;
+      transform: none;
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .display-route-map-label-icon:has(.display-route-map-label:hover),
+    .display-route-map-label-icon:has(.display-route-map-label.is-hovered) {
+      z-index: 2000 !important;
+    }
+
+    .display-route-map-label__visit {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: var(--sans-en);
+      font-size: 11px;
+    }
+
+    .display-route-map-label__visit-days {
+      color: var(--art-forest);
+      font-weight: 600;
+    }
+
+    .display-route-map-label__visit-dates {
+      color: var(--muted);
+    }
+
+    .display-route-map.is-mobile-frozen .display-route-map-label__visits {
+      display: none;
     }
 
     /* Exact Brochure Vertical Forest Timeline beside Map */
@@ -4737,7 +4769,14 @@
         flex: none;
         width: 100%;
         max-width: none;
-        height: 410px;
+        height: auto;
+        aspect-ratio: 350 / 560;
+        max-height: 76svh;
+        min-height: 440px;
+      }
+
+      .display-route-map-label__name {
+        font-size: 14.5px;
       }
 
       .bro-route .display-route-map__screen-timeline {
@@ -5951,28 +5990,18 @@
         }
       });
 
-      // Faint Reference Cities (exact WebRouteMapMarkerLayer.ts)
-      (doc.route.referenceCities || []).forEach((ref) => {
-        L.marker(ref.coords, {
-          icon: L.divIcon({
-            className: "display-route-map-ref-icon",
-            html: `<span class="display-route-map-ref"><span class="display-route-map-ref__dot"></span><span class="display-route-map-ref__name">${esc(ref.name)}</span></span>`,
-            iconSize: [0, 0],
-            iconAnchor: [0, 0]
-          }),
-          interactive: false,
-          keyboard: false,
-          zIndexOffset: -500
-        }).addTo(map);
-      });
+      const mapWrap = el.closest(".display-route-map");
+      mapWrap?.classList.toggle("is-mobile-frozen", isMobile);
 
       // Exact 3-Layer Brochure Route Rendering (Base dashed track + Paper Halo + Self-drawing Solid Route)
       const drawnLegs = [];
+      const legArcs = [];
       for (let i = 0; i < segs.length - 1; i++) {
         const a = segs[i];
         const b = segs[i + 1];
         const kind = a.arrivalMode === "road" ? "road" : "flight";
         const arc = curvedArc(a.coords, b.coords, kind === "road" ? 0.08 : 0.16);
+        legArcs.push(arc);
 
         // Layer 1: Faint always-visible dashed/dotted track
         L.polyline(arc, {
@@ -6000,42 +6029,257 @@
         });
       }
 
-      // Draw exact Brochure Dots + Borderless Labels with Forest Pill Day Badges
-      const dotButtons = [];
-      const labelButtons = [];
-      segs.forEach((seg, idx) => {
-        const active = seg.sequence === state.activeStopSeq;
-        const dotIcon = L.divIcon({
-          className: "display-route-map-dot-icon",
-          html: `<button type="button" class="display-route-map-dot ${active ? "is-active" : ""}" data-dot-idx="${idx}" aria-label="${esc(seg.displayName)}">${idx + 1}</button>`,
-          iconSize: [24, 24],
-          iconAnchor: [12, 12]
-        });
-        const dotMarker = L.marker(seg.coords, { icon: dotIcon, zIndexOffset: active ? 650 : 400 }).addTo(map);
-        dotMarker.on("click", () => routeController?.selectStop(idx));
-
-        const placeLeft = idx === 0 || (isMobile && idx === 2);
-        const sideCls = placeLeft ? "display-route-map-label--left" : "display-route-map-label--right";
-        const labelHtml = placeLeft
-          ? `<button type="button" class="display-route-map-label ${sideCls} ${active ? "is-active" : ""}" data-lbl-idx="${idx}"><span class="display-route-map-label__days">${esc(seg.daysLabel)}</span><span class="display-route-map-label__name">${esc(seg.displayName)}</span></button>`
-          : `<button type="button" class="display-route-map-label ${sideCls} ${active ? "is-active" : ""}" data-lbl-idx="${idx}"><span class="display-route-map-label__name">${esc(seg.displayName)}</span><span class="display-route-map-label__days">${esc(seg.daysLabel)}</span></button>`;
-        const labelIcon = L.divIcon({
-          className: "display-route-map-label-icon",
-          html: labelHtml,
-          iconSize: [0, 0],
-          iconAnchor: [0, 0]
-        });
-        const lblMarker = L.marker(seg.coords, { icon: labelIcon, zIndexOffset: active ? 600 : 350 }).addTo(map);
-        lblMarker.on("click", () => routeController?.selectStop(idx));
-
-        dotButtons.push(dotMarker);
-        labelButtons.push(lblMarker);
-      });
-
-      const bounds = L.latLngBounds(segs.map((s) => s.coords)).pad(isMobile ? 0.28 : 0.19);
-      const padPx = isMobile ? [28, 28] : [26, 34];
+      const bounds = L.latLngBounds(segs.map((s) => s.coords)).pad(isMobile ? 0.16 : 0.18);
+      const padPx = isMobile ? [26, 28] : [28, 36];
       map.fitBounds(bounds, { animate: false, padding: padPx });
       leafletMap = map;
+
+      // Exact Brochure Marker Layer (routeMapMarkup.ts + placeLabels.ts + referenceCities.ts):
+      // 1) Measure each place name inside the map container
+      // 2) Greedy 8-direction x 3-gap solver (gap 4px mobile / 5px desktop) keeping labels tight to dots & inside frame
+      // 3) Collision-checked reference cities placed ONLY where clear of trip dots, labels & route lines
+      const DOT_RADIUS = 12;
+      const DIRS = [
+        { name: "right", x: 1, y: 0, penalty: 0 },
+        { name: "left", x: -1, y: 0, penalty: 1 },
+        { name: "top-right", x: 0.707, y: -0.707, penalty: 3 },
+        { name: "bottom-right", x: 0.707, y: 0.707, penalty: 3 },
+        { name: "top-left", x: -0.707, y: -0.707, penalty: 4 },
+        { name: "bottom-left", x: -0.707, y: 0.707, penalty: 4 },
+        { name: "top", x: 0, y: -1, penalty: 5 },
+        { name: "bottom", x: 0, y: 1, penalty: 5 }
+      ];
+      const GAPS = isMobile
+        ? [{ gap: 4, penalty: 0 }, { gap: 10, penalty: 8 }, { gap: 18, penalty: 20 }]
+        : [{ gap: 5, penalty: 0 }, { gap: 16, penalty: 6 }, { gap: 32, penalty: 16 }];
+      const OUTWARD_W = isMobile ? 1.5 : 6;
+      const HARD = 100000;
+
+      function measureHtml(html) {
+        const host = document.createElement("div");
+        host.className = "display-route-map-marker-measure";
+        host.innerHTML = html;
+        el.appendChild(host);
+        const child = host.firstElementChild || host;
+        const size = { width: Math.ceil(child.offsetWidth), height: Math.ceil(child.offsetHeight) };
+        host.remove();
+        return size;
+      }
+
+      function rectOverlapArea(a, b, pad = 0) {
+        const ox = Math.min(a.x + a.width + pad, b.x + b.width + pad) - Math.max(a.x - pad, b.x - pad);
+        const oy = Math.min(a.y + a.height + pad, b.y + b.height + pad) - Math.max(a.y - pad, b.y - pad);
+        return ox > 0 && oy > 0 ? ox * oy : 0;
+      }
+
+      function circleHitsRect(pt, r, rect, pad = 0) {
+        const cx = Math.max(rect.x - pad, Math.min(pt.x, rect.x + rect.width + pad));
+        const cy = Math.max(rect.y - pad, Math.min(pt.y, rect.y + rect.height + pad));
+        return Math.hypot(pt.x - cx, pt.y - cy) < r;
+      }
+
+      function polylineHitsRect(pts, rect, pad = 0) {
+        let hits = 0;
+        for (let i = 0; i < pts.length; i++) {
+          const p = pts[i];
+          if (p.x >= rect.x - pad && p.x <= rect.x + rect.width + pad && p.y >= rect.y - pad && p.y <= rect.y + rect.height + pad) {
+            hits++;
+          }
+        }
+        return hits;
+      }
+
+      function labelRectFor(dot, dir, gap) {
+        const ax = dot.point.x + dir.x * (dot.radius + gap);
+        const ay = dot.point.y + dir.y * (dot.radius + gap);
+        const { width, height } = dot.size;
+        const x = dir.x > 0.1 ? ax : dir.x < -0.1 ? ax - width : ax - width / 2;
+        const y = dir.y > 0.1 ? ay : dir.y < -0.1 ? ay - height : ay - height / 2;
+        return { x, y, width, height };
+      }
+
+      let dynamicMarkerLayers = [];
+
+      function renderBrochureMarkers() {
+        dynamicMarkerLayers.forEach((lyr) => { try { map.removeLayer(lyr); } catch {} });
+        dynamicMarkerLayers = [];
+
+        const size = map.getSize();
+        const frame = { width: size.x || el.clientWidth || 350, height: size.y || el.clientHeight || 480 };
+        const margin = 10;
+        const projPolylines = legArcs.map((arc) => arc.map((ll) => map.latLngToContainerPoint(ll)));
+
+        const dots = segs.map((seg, idx) => {
+          const pt = map.latLngToContainerPoint(seg.coords);
+          const nameHtml = `<span class="display-route-map-label"><span class="display-route-map-label__name">${esc(seg.displayName)}</span></span>`;
+          return {
+            idx,
+            seg,
+            point: { x: pt.x, y: pt.y },
+            radius: DOT_RADIUS,
+            size: measureHtml(nameHtml)
+          };
+        });
+
+        const placed = new Map();
+        const bestMap = new Map();
+
+        function rectCost(ownerIdx, rect) {
+          let cost = 0;
+          if (rect.x < margin || rect.y < margin || rect.x + rect.width > frame.width - margin || rect.y + rect.height > frame.height - margin) {
+            cost += HARD * 10;
+          }
+          placed.forEach((otherRect, otherIdx) => {
+            if (otherIdx === ownerIdx) return;
+            const area = rectOverlapArea(rect, otherRect, 3);
+            if (area > 0) cost += HARD + area;
+          });
+          for (const d of dots) {
+            if (circleHitsRect(d.point, d.radius, rect, 3)) cost += HARD;
+          }
+          for (const pl of projPolylines) {
+            cost += polylineHitsRect(pl, rect, 2) * 800;
+          }
+          return cost;
+        }
+
+        function outwardVec(dot) {
+          const near = dots.filter((o) => o.idx !== dot.idx && Math.hypot(o.point.x - dot.point.x, o.point.y - dot.point.y) < 180);
+          if (!near.length) return null;
+          const cx = near.reduce((s, o) => s + o.point.x, 0) / near.length;
+          const cy = near.reduce((s, o) => s + o.point.y, 0) / near.length;
+          const len = Math.hypot(dot.point.x - cx, dot.point.y - cy) || 1;
+          return { x: (dot.point.x - cx) / len, y: (dot.point.y - cy) / len };
+        }
+
+        const crowd = (d) => dots.filter((o) => o.idx !== d.idx && Math.hypot(o.point.x - d.point.x, o.point.y - d.point.y) < 120).length;
+        const order = [...dots].sort((a, b) => crowd(b) - crowd(a) || a.idx - b.idx);
+
+        for (let pass = 0; pass < 2; pass++) {
+          for (const d of order) {
+            const out = outwardVec(d);
+            let best = null;
+            for (const dir of DIRS) {
+              for (const g of GAPS) {
+                const rect = labelRectFor(d, dir, g.gap);
+                let cost = rectCost(d.idx, rect) + dir.penalty + g.penalty;
+                if (out) cost -= OUTWARD_W * (dir.x * out.x + dir.y * out.y);
+                if (!best || cost < best.cost) best = { rect, dir, gap: g.gap, cost };
+              }
+            }
+            placed.set(d.idx, best.rect);
+            bestMap.set(d.idx, best);
+          }
+        }
+
+        // Faint Reference Cities (exact referenceCities.ts: never collide with trip dots, labels, or route lines!)
+        const takenRects = [...placed.values()];
+        const refCandidates = [
+          { name: "Ho Chi Minh City", coords: [10.7769, 106.7009] },
+          { name: "Phnom Penh", coords: [11.5564, 104.9282] },
+          { name: "Vientiane", coords: [17.9757, 102.6331] },
+          { name: "Nha Trang", coords: [12.2388, 109.1967] },
+          ...(doc.route.referenceCities || [])
+        ];
+        const seenRefs = new Set();
+        for (const ref of refCandidates) {
+          const key = ref.name.toLowerCase();
+          if (seenRefs.has(key)) continue;
+          seenRefs.add(key);
+          const pt = map.latLngToContainerPoint(ref.coords);
+          const nearest = Math.min(...dots.map((d) => Math.hypot(d.point.x - pt.x, d.point.y - pt.y)));
+          if (nearest < 56) continue;
+          const sz = measureHtml(`<span class="display-route-map-ref"><span class="display-route-map-ref__dot"></span><span class="display-route-map-ref__name">${esc(ref.name)}</span></span>`);
+          const box = { x: pt.x - 3, y: pt.y - sz.height / 2, width: sz.width + 6, height: sz.height };
+          if (box.x < margin || box.y < margin || box.x + box.width > frame.width - margin || box.y + box.height > frame.height - margin) continue;
+          if (takenRects.some((r) => rectOverlapArea(box, r, 6) > 0)) continue;
+          if (dots.some((d) => circleHitsRect(d.point, d.radius, box, 6))) continue;
+          if (projPolylines.some((pl) => polylineHitsRect(pl, box, 6) > 0)) continue;
+          takenRects.push(box);
+          const refMarker = L.marker(ref.coords, {
+            icon: L.divIcon({
+              className: "display-route-map-ref-icon",
+              html: `<span class="display-route-map-ref"><span class="display-route-map-ref__dot"></span><span class="display-route-map-ref__name">${esc(ref.name)}</span></span>`,
+              iconSize: [0, 0],
+              iconAnchor: [0, 0]
+            }),
+            interactive: false,
+            keyboard: false,
+            zIndexOffset: -500
+          }).addTo(map);
+          dynamicMarkerLayers.push(refMarker);
+        }
+
+        // Draw exact Brochure Labels (place name ONLY + hidden visits popover) + optional hairline leader + Dots
+        const lblMarkerByIdx = new Map();
+        dots.forEach((d) => {
+          const { idx, seg, point } = d;
+          const active = seg.sequence === state.activeStopSeq;
+          const b = bestMap.get(idx);
+          const rect = b.rect;
+
+          if (b.gap >= 16) {
+            const cx = Math.max(rect.x, Math.min(point.x, rect.x + rect.width));
+            const cy = Math.max(rect.y, Math.min(point.y, rect.y + rect.height));
+            const leader = L.polyline([seg.coords, map.containerPointToLatLng(L.point(cx, cy))], {
+              color: "#0b3d2e",
+              weight: 1,
+              opacity: 0.45,
+              interactive: false
+            }).addTo(map);
+            dynamicMarkerLayers.push(leader);
+          }
+
+          const labelHtml =
+            `<button type="button" class="display-route-map-label ${active ? "is-active" : ""}" data-lbl-idx="${idx}" aria-label="${esc(seg.displayName)}">` +
+              `<span class="display-route-map-label__name">${esc(seg.displayName)}</span>` +
+              `<span class="display-route-map-label__visits">` +
+                `<span class="display-route-map-label__visit">` +
+                  `<span class="display-route-map-label__visit-days">${esc(seg.daysLabel)}</span>` +
+                  `<span class="display-route-map-label__visit-dates"><bdi dir="ltr">${esc(seg.datesLabel)}</bdi></span>` +
+                `</span>` +
+              `</span>` +
+            `</button>`;
+
+          const xEdge = b.dir.x < -0.1 ? "end" : b.dir.x > 0.1 ? "start" : "center";
+          const lblMarker = L.marker(seg.coords, {
+            icon: L.divIcon({
+              className: `display-route-map-label-icon is-x-${xEdge}`,
+              html: labelHtml,
+              iconSize: [rect.width, rect.height],
+              iconAnchor: [Math.round(point.x - rect.x), Math.round(point.y - rect.y)]
+            }),
+            zIndexOffset: active ? 600 : 350
+          }).addTo(map);
+          lblMarker.on("click", () => routeController?.selectStop(idx));
+          lblMarkerByIdx.set(idx, lblMarker);
+          dynamicMarkerLayers.push(lblMarker);
+
+          const dotMarker = L.marker(seg.coords, {
+            icon: L.divIcon({
+              className: "display-route-map-dot-icon",
+              html: `<button type="button" class="display-route-map-dot ${active ? "is-active" : ""}" data-dot-idx="${idx}" aria-label="${esc(seg.displayName)}">${idx + 1}</button>`,
+              iconSize: [DOT_RADIUS * 2, DOT_RADIUS * 2],
+              iconAnchor: [DOT_RADIUS, DOT_RADIUS]
+            }),
+            zIndexOffset: 1000 + (active ? 100 : 0)
+          }).addTo(map);
+          dotMarker.on("click", () => routeController?.selectStop(idx));
+          dotMarker.on("mouseover", () => {
+            lblMarkerByIdx.get(idx)?.getElement()?.querySelector(".display-route-map-label")?.classList.add("is-hovered");
+          });
+          dotMarker.on("mouseout", () => {
+            lblMarkerByIdx.get(idx)?.getElement()?.querySelector(".display-route-map-label")?.classList.remove("is-hovered");
+          });
+          dynamicMarkerLayers.push(dotMarker);
+        });
+      }
+
+      renderBrochureMarkers();
+      map.on("zoomend", renderBrochureMarkers);
+      document.fonts?.ready?.then(() => {
+        if (leafletMap === map) renderBrochureMarkers();
+      });
 
       // Exact Self-Drawing SVG Mask + 75% Pace Gold Runner + Guaranteed Auto-Replay + Mobile Timeline Sync!
       const SVG_NS = "http://www.w3.org/2000/svg";
@@ -6338,6 +6582,7 @@
         if (!leafletMap) return;
         leafletMap.invalidateSize();
         leafletMap.fitBounds(bounds, { animate: false, padding: padPx });
+        renderBrochureMarkers();
         initMasks();
         visible = true;
         ensureRunning();
@@ -6664,10 +6909,6 @@
                 <div class="display-route-map__screen-map">
                   <div class="display-route-map__canvas" dir="ltr">
                     <div id="brochure-leaflet-map" class="display-route-map__leaflet" aria-label="Journey route map across Vietnam"></div>
-                    <button type="button" class="map-replay-btn" id="btn-replay-map" title="${esc(doc.route.replayLabel)}">
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg>
-                      <span>${esc(doc.route.replayLabel)}</span>
-                    </button>
                   </div>
                 </div>
                 <div class="display-route-map__screen-timeline">
