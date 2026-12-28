@@ -559,6 +559,12 @@
     .js-motion [data-reveal].is-revealed {
       opacity: 1;
       transform: none;
+      transition:
+        opacity 760ms var(--ease-royal) var(--d, 0ms),
+        transform 840ms var(--ease-royal) var(--d, 0ms);
+    }
+
+    .js-motion [data-reveal="curtain"].is-revealed {
       clip-path: inset(0 0 0 0);
       transition:
         opacity 760ms var(--ease-royal) var(--d, 0ms),
@@ -849,9 +855,55 @@
       color: var(--gold-light);
     }
 
+    /* ==========================================================================
+       HEADER & BAND 1: EXACT Brochure Full-Bleed Hero (hero.css + HeroSection.tsx)
+       Desktop: full-bleed photo under directional emerald veil + 620px left column
+       Mobile: full-bleed top photo dissolving into emerald beneath H1
+       ========================================================================== */
     .band--cover {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-block-size: clamp(44rem, 86svh, 51rem);
       padding-block-start: 0;
-      padding-block-end: clamp(3.5rem, 6.5cqi, 5.75rem);
+      padding-block-end: clamp(3.75rem, 7cqi, 5.75rem);
+      background: var(--dark);
+      overflow: hidden;
+    }
+
+    .bro-hero__bg {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    .bro-hero__veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        90deg,
+        rgba(6, 42, 32, 0.92) 0%,
+        rgba(6, 42, 32, 0.78) 42%,
+        rgba(6, 42, 32, 0.34) 68%,
+        rgba(6, 42, 32, 0.12) 100%
+      );
+    }
+
+    .proposal-viewport[dir="rtl"] .bro-hero__veil {
+      background: linear-gradient(
+        270deg,
+        rgba(6, 42, 32, 0.92) 0%,
+        rgba(6, 42, 32, 0.78) 42%,
+        rgba(6, 42, 32, 0.34) 68%,
+        rgba(6, 42, 32, 0.12) 100%
+      );
     }
 
     .cover-nav {
@@ -860,8 +912,8 @@
       justify-content: space-between;
       gap: 1rem;
       padding-block: 1.05rem;
-      border-block-end: 1px solid rgba(227, 203, 148, 0.16);
-      margin-block-end: clamp(2rem, 4.5cqi, 3.75rem);
+      border-block-end: 1px solid rgba(227, 203, 148, 0.18);
+      margin-block-end: clamp(3rem, 6cqi, 5rem);
       min-inline-size: 0;
     }
 
@@ -988,98 +1040,144 @@
       border-color: var(--gold-light);
     }
 
-    .cover-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: clamp(1.75rem, 4.5cqi, 4.25rem);
-      align-items: center;
-    }
-
-    .cover-copy {
+    .bro-hero__content {
+      max-inline-size: 39rem;
       display: flex;
       flex-direction: column;
       align-items: flex-start;
-      gap: 1.35rem;
+      gap: 1.15rem;
       min-inline-size: 0;
     }
 
     .cover-title {
-      font-size: clamp(2.75rem, 6.2cqi, 5.45rem);
+      font-size: clamp(2.8rem, 5.4cqi, 4.75rem);
       color: var(--on-dark);
+      line-height: 1.04;
+      text-shadow: 0 4px 24px rgba(4, 24, 18, 0.35);
     }
 
-    .cover-lede {
-      color: var(--on-dark-muted);
-      font-size: 1.05rem;
-      max-inline-size: 38ch;
-    }
-
-    .cover-route-chain {
-      font-weight: 600;
-      font-size: 0.94rem;
-      color: var(--gold-light);
-    }
-
-    .cover-facts {
-      margin: 0;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.95rem 2rem;
-      padding-block: 1rem;
-      border-block-start: 1px solid var(--line-dark);
-      border-block-end: 1px solid var(--line-dark);
-      inline-size: 100%;
-    }
-
-    .cover-facts dt {
-      font-size: 0.7rem;
+    .bro-hero__dedication {
+      font-size: 0.78rem;
       font-weight: 600;
       letter-spacing: 0.15em;
       text-transform: uppercase;
       color: var(--gold-light);
     }
 
-    .proposal-viewport[lang="ar"] .cover-facts dt {
+    .proposal-viewport[lang="ar"] .bro-hero__dedication {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.92rem;
+    }
+
+    .cover-lede {
+      color: rgba(248, 244, 234, 0.92);
+      font-size: 1.04rem;
+      max-inline-size: 44ch;
+      line-height: 1.66;
+    }
+
+    .bro-hero__facts-block {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-block-start: 0.45rem;
+      padding-block-start: 1.35rem;
+      border-block-start: 1px solid rgba(248, 244, 234, 0.24);
+      inline-size: 100%;
+    }
+
+    .cover-route-chain {
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--gold-light);
+    }
+
+    /* Plan 74 H2: 3 horizontal fact cells split by thin gold vertical rules */
+    .bro-hero-facts {
+      margin: 0;
+      display: grid;
+      grid-auto-flow: column;
+      grid-auto-columns: max-content;
+      justify-content: start;
+    }
+
+    .bro-hero-facts__cell {
+      padding-inline: 1.75rem;
+      border-inline-start: 1px solid rgba(227, 203, 148, 0.32);
+    }
+
+    .bro-hero-facts__cell:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    .bro-hero-facts__cell dt {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .proposal-viewport[lang="ar"] .bro-hero-facts__cell dt {
       font-size: 0.8rem;
       letter-spacing: 0;
       text-transform: none;
     }
 
-    .cover-facts dd {
-      margin: 0.2rem 0 0;
+    .bro-hero-facts__cell dd {
+      margin: 0.28rem 0 0;
       color: var(--on-dark);
       font-weight: 500;
-      font-size: 0.96rem;
+      font-size: 0.94rem;
+      white-space: nowrap;
     }
 
     .cover-links {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 1rem 2rem;
+      gap: 1rem 1.85rem;
+      margin-block-start: 0.55rem;
+    }
+
+    .bro-hero__cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.75rem;
+      min-block-size: 3rem;
+      padding: 0 1.6rem;
+      border: 1px solid rgba(227, 203, 148, 0.78);
+      color: var(--on-dark);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      transition: background-color 240ms ease, color 240ms ease, border-color 240ms ease, transform 240ms var(--ease-royal);
+    }
+
+    .bro-hero__cta:hover {
+      background: var(--gold-light);
+      border-color: var(--gold-light);
+      color: var(--dark);
+      transform: translateY(-1px);
+    }
+
+    .proposal-viewport[lang="ar"] .bro-hero__cta {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.94rem;
     }
 
     .cover-trust {
       display: inline-flex;
       align-items: center;
       gap: 0.5rem;
-      font-size: 0.82rem;
-      color: var(--on-dark-soft);
-    }
-
-    /* Royal Gulf Ogee Arch Frame with Carved Islimi Spandrels & Animated Gold Draw */
-    .cover-media {
-      inline-size: 100%;
-      max-inline-size: 27.5rem;
-      justify-self: end;
-      min-inline-size: 0;
-    }
-
-    .hero-arch-wrap {
-      position: relative;
-      inline-size: 100%;
-      aspect-ratio: 4 / 4.7;
-      overflow: hidden;
+      font-size: 0.8rem;
+      color: rgba(248, 244, 234, 0.72);
+      margin-block-start: 0.25rem;
     }
 
     .hero-arch-wrap > img {
@@ -1129,10 +1227,10 @@
     }
 
     /* ==========================================================================
-       BAND 2: Ms. Safa Host Introduction Strip (Compact, Zero Audio Player)
+       BAND 2: Ms. Safa Host Introduction Strip (Compact, Zero Cluttered Dividers)
        ========================================================================== */
     .band--host {
-      padding-block: clamp(1.85rem, 3.6cqi, 2.75rem);
+      padding-block: clamp(2.1rem, 4cqi, 3rem) clamp(1.35rem, 2.4cqi, 1.85rem);
     }
 
     .letter-grid {
@@ -1140,7 +1238,9 @@
       align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 1.5rem 3rem;
+      gap: 1.25rem 3rem;
+      padding-block-end: clamp(1.5rem, 2.8cqi, 2.15rem);
+      border-block-end: 1px solid var(--line);
     }
 
     .host-column {
@@ -1179,27 +1279,29 @@
     .host-direct-link {
       display: inline-flex;
       align-items: center;
-      gap: 0.55rem;
+      gap: 0.5rem;
       color: var(--forest);
       text-decoration: none;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       letter-spacing: 0.06em;
       text-transform: uppercase;
-      padding-block-end: 0.35rem;
-      border-block-end: 1px solid var(--gold);
-      transition: color 180ms ease, border-color 180ms ease;
+      transition: color 180ms ease, gap 180ms ease;
     }
 
     .host-direct-link:hover {
       color: var(--ochre);
-      border-block-end-color: var(--forest);
+      gap: 0.72rem;
     }
 
     .proposal-viewport[lang="ar"] .host-direct-link {
       letter-spacing: 0;
       text-transform: none;
       font-size: 0.92rem;
+    }
+
+    #route-map.bro-route {
+      padding-block-start: clamp(1.65rem, 3.2cqi, 2.65rem);
     }
 
     /* Embedded Royal Pre-Recorded Voice Letter Bar */
@@ -4275,53 +4377,59 @@
     .concierge-card__header {
       position: relative;
       background: var(--dark);
-      padding: 1.2rem 1.45rem;
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 0.75rem;
+      padding: 1.15rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
       border-block-end: 1px solid var(--line-dark);
     }
 
-    .host-tab {
-      position: relative;
-      z-index: 2;
-      appearance: none;
-      background: transparent;
-      border: 0;
-      border-block-end: 2px solid transparent;
-      padding: 0.25rem 0 0.65rem;
-      text-align: start;
-      cursor: pointer;
+    .host-single {
       display: flex;
       align-items: center;
-      gap: 0.72rem;
-      color: var(--on-dark);
-      opacity: 0.62;
-      transition: opacity 220ms ease, border-color 220ms ease;
-    }
-
-    .host-tab[aria-pressed="true"] {
-      opacity: 1;
-      border-block-end-color: var(--gold);
+      gap: 0.85rem;
+      min-inline-size: 0;
     }
 
     .host-tab__name {
       font-family: var(--font-h3);
-      font-size: 1.25rem;
+      font-size: 1.32rem;
       color: var(--on-dark);
       line-height: 1.15;
     }
 
     .host-tab__lang {
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       color: var(--gold-light);
     }
 
     .concierge-card__body {
-      padding: 1.65rem 1.55rem 1.55rem;
+      padding: 1.45rem 1.5rem 1.5rem;
       display: flex;
       flex-direction: column;
-      gap: 0.95rem;
+      gap: 0.9rem;
+    }
+
+    .wa-speech-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.42rem;
+    }
+
+    .wa-speech-hint {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .proposal-viewport[lang="ar"] .wa-speech-hint {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.8rem;
     }
 
     @keyframes bubble-pop {
@@ -4329,18 +4437,29 @@
       to { opacity: 1; transform: none; }
     }
 
-    .wa-speech {
+    .wa-speech-input {
+      inline-size: 100%;
       background: var(--wa-bubble);
       color: var(--ink);
-      padding: 1.15rem 1.3rem;
+      border: 1.5px solid transparent;
+      padding: 1.05rem 1.2rem;
       border-radius: 0.75rem;
       border-start-start-radius: 0;
-      font-size: 0.96rem;
+      font-family: inherit;
+      font-size: 0.95rem;
       line-height: 1.6;
-      min-block-size: 6rem;
+      min-block-size: 7.25rem;
+      resize: vertical;
+      transition: border-color 180ms ease, box-shadow 180ms ease;
     }
 
-    .wa-speech.is-pulse {
+    .wa-speech-input:focus {
+      outline: none;
+      border-color: var(--gold);
+      box-shadow: 0 0 0 3px rgba(198, 161, 91, 0.28);
+    }
+
+    .wa-speech-input.is-pulse {
       animation: bubble-pop 340ms var(--ease-royal);
     }
 
@@ -4888,14 +5007,43 @@
       }
 
       .band--cover {
+        min-block-size: 0;
         padding-block-start: 0;
-        padding-block-end: 2.85rem;
-        background: linear-gradient(180deg, #093427 0%, #093427 65%, #062A20 100%);
+        padding-block-end: 2.75rem;
+        background: #093427;
+      }
+
+      .bro-hero__bg {
+        block-size: 24.5rem;
+        object-position: 54% 40%;
+      }
+
+      .bro-hero__veil {
+        block-size: 25rem;
+        background: linear-gradient(
+          180deg,
+          rgba(6, 42, 32, 0.56) 0%,
+          rgba(6, 42, 32, 0.08) 26%,
+          rgba(9, 52, 39, 0.45) 68%,
+          rgba(9, 52, 39, 0.92) 88%,
+          #093427 100%
+        );
+      }
+
+      .proposal-viewport[dir="rtl"] .bro-hero__veil {
+        background: linear-gradient(
+          180deg,
+          rgba(6, 42, 32, 0.56) 0%,
+          rgba(6, 42, 32, 0.08) 26%,
+          rgba(9, 52, 39, 0.45) 68%,
+          rgba(9, 52, 39, 0.92) 88%,
+          #093427 100%
+        );
       }
 
       .cover-nav {
         padding-block: 0.78rem;
-        margin-block-end: 0;
+        margin-block-end: 13.5rem;
         border-block-end: 0;
       }
 
@@ -4913,65 +5061,44 @@
         font-size: 1.24rem;
       }
 
-      .cover-grid {
-        gap: 0;
-      }
-
-      .cover-media {
-        order: -1;
-        justify-self: stretch;
-        inline-size: calc(100% + var(--gutter) * 2);
+      .bro-hero__content {
         max-inline-size: none;
-        margin-inline: calc(var(--gutter) * -1);
-      }
-
-      .hero-arch-wrap {
-        aspect-ratio: 4 / 4.25;
-        inline-size: 100%;
-      }
-
-      .hero-arch-wrap > img {
-        inset: 0;
-        inline-size: 100%;
-        block-size: 100%;
-        object-fit: cover;
-        object-position: 56% 42%;
-        clip-path: none;
-        -webkit-mask-image: none;
-        mask-image: none;
-      }
-
-      .hero-arch-wrap::after {
-        content: "";
-        position: absolute;
-        inset: 0;
-        pointer-events: none;
-        background: linear-gradient(
-          180deg,
-          rgba(9, 52, 39, 0.04) 0%,
-          rgba(9, 52, 39, 0) 42%,
-          rgba(9, 52, 39, 0.36) 64%,
-          rgba(9, 52, 39, 0.84) 84%,
-          #093427 100%
-        );
-      }
-
-      .hero-arch-svg,
-      .hero-arch-sheen {
-        display: none;
-      }
-
-      .cover-copy {
-        margin-block-start: -5.35rem;
-        position: relative;
-        z-index: 3;
-        gap: 1.15rem;
+        gap: 1rem;
       }
 
       .cover-title {
-        font-size: clamp(2.65rem, 11.2cqi, 3.65rem);
-        line-height: 1.03;
-        text-shadow: 0 4px 28px rgba(4, 24, 18, 0.48);
+        font-size: clamp(2.5rem, 10.6cqi, 3.45rem);
+        line-height: 1.04;
+      }
+
+      .bro-hero-facts {
+        grid-auto-flow: row;
+        grid-auto-columns: auto;
+      }
+
+      .bro-hero-facts__cell {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.65rem 0;
+        border-inline-start: 0;
+        border-block-end: 1px solid rgba(227, 203, 148, 0.2);
+      }
+
+      .bro-hero-facts__cell:last-child {
+        border-block-end: 0;
+      }
+
+      .bro-hero-facts__cell dd {
+        margin: 0;
+        text-align: end;
+        white-space: normal;
+      }
+
+      .bro-hero__cta {
+        inline-size: 100%;
+        justify-content: center;
       }
 
       .proposal-viewport[lang="ar"] .cover-title {
@@ -5627,7 +5754,8 @@
           sendConfirmTo: (name) => `Confirm with ${name} on WhatsApp`,
           sendReviseTo: (name) => `Send revision to ${name} on WhatsApp`,
           voiceBtn: (name) => `Voice note to ${name} on WhatsApp`,
-          waReadyNote: "Prefer to speak? Tap Voice note to open your advisor’s direct WhatsApp chat and record.",
+          waEditHint: "Tap to edit message before sending",
+          waReadyNote: "Prefer to speak? Tap Voice note to open Ms. Safa’s direct WhatsApp chat and record.",
           dialogTitle: "Speak or message your travel advisor",
           dialogVoice: "Voice note",
           dialogWrite: "Quick text",
@@ -5983,7 +6111,8 @@
           sendConfirmTo: (name) => `تأكيد الرحلة مع ${name} عبر واتساب`,
           sendReviseTo: (name) => `إرسال التعديل إلى ${name} عبر واتساب`,
           voiceBtn: (name) => `رسالة صوتية إلى ${name} عبر واتساب`,
-          waReadyNote: "تفضّلون التحدث؟ اضغطوا على رسالة صوتية لفتح محادثة المستشار مباشرة وتسجيل صوتكم.",
+          waEditHint: "اضغطوا لتعديل الرسالة قبل الإرسال",
+          waReadyNote: "تفضّلون التحدث؟ اضغطوا على رسالة صوتية لفتح محادثة الأستاذة صفا مباشرة وتسجيل صوتكم.",
           dialogTitle: "تواصلوا مع مستشار السفر مباشرة",
           dialogVoice: "رسالة صوتية",
           dialogWrite: "رسالة سريعة",
@@ -6812,30 +6941,27 @@
       const container = document.getElementById("concierge-dialog-content");
       container.setAttribute("dir", doc.lang === "ar" ? "rtl" : "ltr");
       container.setAttribute("lang", doc.lang);
+      const safa = doc.hosts[0];
+      const num = safa.phone.replace(/[^\d]/g, "");
+      const hrefText = `https://wa.me/${num}?text=${encodeURIComponent(waMsg)}`;
+      const hrefVoice = `https://wa.me/${num}`;
       container.innerHTML = `
         <button type="button" class="concierge-dialog__close" id="btn-close-dialog" aria-label="Close">✕</button>
         <h3 id="dialog-title" class="concierge-dialog__title">${esc(doc.ui.dialogTitle)}</h3>
-        ${doc.hosts.map((h) => {
-          const num = h.phone.replace(/[^\d]/g, "");
-          const hrefText = `https://wa.me/${num}?text=${encodeURIComponent(waMsg)}`;
-          const hrefVoice = `https://wa.me/${num}`;
-          return `
-            <div class="dialog-host">
-              <div class="dialog-host__top">
-                ${hostAvatarHtml(h, true)}
-                <div>
-                  <p class="dialog-host__name">${esc(h.name)}</p>
-                  <p class="dialog-host__lang">${esc(h.langs)}</p>
-                </div>
-              </div>
-              <div class="dialog-host__actions">
-                <a href="${esc(hrefVoice)}" target="_blank" rel="noopener" class="dialog-host__btn dialog-host__btn--voice">${MIC_SVG}<span>${esc(doc.ui.dialogVoice)}</span></a>
-                <a href="${esc(hrefText)}" target="_blank" rel="noopener" class="dialog-host__btn">${WA_SVG}<span>${esc(doc.ui.dialogWrite)}</span></a>
-                <a href="tel:${esc(h.phone)}" class="dialog-host__btn">${CALL_SVG}<span>${esc(doc.ui.dialogCall)}</span></a>
-              </div>
+        <div class="dialog-host">
+          <div class="dialog-host__top">
+            ${hostAvatarHtml(safa, true)}
+            <div>
+              <p class="dialog-host__name">${esc(safa.name)}</p>
+              <p class="dialog-host__lang">${esc(safa.role)}</p>
             </div>
-          `;
-        }).join("")}
+          </div>
+          <div class="dialog-host__actions">
+            <a href="${esc(hrefVoice)}" target="_blank" rel="noopener" class="dialog-host__btn dialog-host__btn--voice">${MIC_SVG}<span>${esc(doc.ui.dialogVoice)}</span></a>
+            <a href="${esc(hrefText)}" target="_blank" rel="noopener" class="dialog-host__btn">${WA_SVG}<span>${esc(doc.ui.dialogWrite)}</span></a>
+            <a href="tel:${esc(safa.phone)}" class="dialog-host__btn">${CALL_SVG}<span>${esc(doc.ui.dialogCall)}</span></a>
+          </div>
+        </div>
       `;
       document.getElementById("btn-close-dialog").addEventListener("click", closeConciergeDialog);
     }
@@ -6895,22 +7021,21 @@
       updateComposerLive();
     }
 
-    function updateComposerLive() {
+    function updateComposerLive(customMsg = null) {
       const doc = DOCS[state.lang];
       const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[0];
-      const activeHost = doc.hosts[state.selectedHostIdx] || doc.hosts[0];
+      const activeHost = doc.hosts[0];
       const picked = doc.ui.chips.filter((_, i) => state.pickedChips.includes(i));
       const isRevise = state.replyIntent === "revise";
-      const waMsg = isRevise
-        ? doc.ui.msgEdit(activeHost.name, opt.label, picked.length ? picked : [doc.ui.chips[0]])
-        : doc.ui.msgYes(activeHost.name, opt.label);
+      const waMsg = customMsg !== null
+        ? customMsg
+        : (isRevise
+            ? doc.ui.msgEdit(activeHost.name, opt.label, picked.length ? picked : [doc.ui.chips[0]])
+            : doc.ui.msgYes(activeHost.name, opt.label));
       const phoneNum = activeHost.phone.replace(/[^\d]/g, "");
       const waHref = `https://wa.me/${phoneNum}?text=${encodeURIComponent(waMsg)}`;
       const waVoiceHref = `https://wa.me/${phoneNum}`;
 
-      root.querySelectorAll("[data-host-idx]").forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-host-idx")) === state.selectedHostIdx));
-      });
       root.querySelectorAll("[data-reply-intent]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.getAttribute("data-reply-intent") === state.replyIntent));
       });
@@ -6922,8 +7047,8 @@
       if (reviseWrap) reviseWrap.style.opacity = isRevise ? "1" : "0.62";
 
       const bubble = document.getElementById("wa-live-bubble");
-      if (bubble) {
-        bubble.innerHTML = esc(waMsg).replace(/\n/g, "<br />");
+      if (bubble && customMsg === null) {
+        bubble.value = waMsg;
         bubble.classList.remove("is-pulse");
         void bubble.offsetWidth;
         bubble.classList.add("is-pulse");
@@ -6949,7 +7074,7 @@
       const depMinor = Math.round(opt.groupTotalAmountMinor * (doc.pricing.depositPercent / 100));
       const balMinor = opt.groupTotalAmountMinor - depMinor;
 
-      const activeHost = doc.hosts[state.selectedHostIdx] || doc.hosts[0];
+      const activeHost = doc.hosts[0];
       const picked = doc.ui.chips.filter((_, i) => state.pickedChips.includes(i));
       const isRevise = state.replyIntent === "revise";
       const waMsg = isRevise
@@ -6972,8 +7097,10 @@
           </div>
         </div>
 
-        <!-- BAND 1: Royal Arrival Cover -->
-        <header id="cover" class="band band--forest band--cover is-dark">
+        <!-- BAND 1: EXACT Brochure Full-Bleed Hero (hero.css + HeroSection.tsx) -->
+        <header id="cover" class="band band--cover is-dark">
+          <img class="bro-hero__bg" src="${esc(doc.assets.hero.url)}" alt="${esc(doc.assets.hero.alt)}" data-field="/assets/hero" />
+          <div class="bro-hero__veil" aria-hidden="true"></div>
           <div class="wrap">
             <nav class="cover-nav" aria-label="Proposal sections">
               <a href="#cover" class="wordmark" data-field="/brand/logo">
@@ -7003,58 +7130,33 @@
               </div>
             </nav>
 
-            <div class="cover-grid">
-              <div class="cover-copy">
-                <h1 class="cover-title hero-anim" style="--hd: 100ms;" data-field="/trip/title">${splitHeadline(doc.trip.title)}</h1>
-                <p class="cover-lede hero-anim" style="--hd: 210ms;" data-field="/trip/lede">${esc(doc.trip.lede)}</p>
-                <p class="cover-route-chain hero-anim" style="--hd: 290ms;">${esc(doc.trip.routeChain)}</p>
+            <div class="bro-hero__content">
+              <h1 class="cover-title hero-anim" style="--hd: 80ms;" data-field="/trip/title">${splitHeadline(doc.trip.title)}</h1>
+              <p class="bro-hero__dedication hero-anim" style="--hd: 150ms;" data-field="/traveler/customerName">${esc(doc.ui.dedication)} · ${esc(doc.traveler.customerName)}</p>
+              <p class="cover-lede hero-anim" style="--hd: 220ms;" data-field="/trip/lede">${esc(doc.trip.lede)}</p>
 
-                <dl class="cover-facts hero-anim" style="--hd: 370ms;">
-                  <div data-field="/traveler/customerName"><dt>${esc(doc.ui.dedication)}</dt><dd>${esc(doc.traveler.customerName)}</dd></div>
-                  <div data-field="/trip/travelDates"><dt>${esc(doc.ui.dates)}</dt><dd>${esc(doc.trip.travelDates)}</dd></div>
-                  <div data-field="/trip/durationText"><dt>${esc(doc.ui.length)}</dt><dd>${esc(doc.trip.durationText)}</dd></div>
-                  <div data-field="/trip/partyLabel"><dt>${esc(doc.ui.travelling)}</dt><dd>${esc(doc.trip.partyLabel)}</dd></div>
+              <div class="bro-hero__facts-block hero-anim" style="--hd: 310ms;">
+                <p class="cover-route-chain">${esc(doc.trip.routeChain)}</p>
+                <dl class="bro-hero-facts">
+                  <div class="bro-hero-facts__cell" data-field="/trip/travelDates"><dt>${esc(doc.ui.dates)}</dt><dd>${esc(doc.trip.travelDates)}</dd></div>
+                  <div class="bro-hero-facts__cell" data-field="/trip/durationText"><dt>${esc(doc.ui.length)}</dt><dd>${esc(doc.trip.durationText)}</dd></div>
+                  <div class="bro-hero-facts__cell" data-field="/trip/partyLabel"><dt>${esc(doc.ui.travelling)}</dt><dd>${esc(doc.trip.partyLabel)}</dd></div>
                 </dl>
-
-                <div class="cover-links hero-anim" style="--hd: 460ms;">
-                  <a href="#letter" class="text-link">${esc(doc.ui.linkRead)}</a>
-                  <a href="#pricing" class="text-link">${esc(doc.ui.linkPrice)}</a>
-                </div>
-
-                <p class="cover-trust hero-anim" style="--hd: 540ms;">${SHIELD_SVG}<span>${esc(doc.ui.trustPrefix)}<bdi dir="ltr">${esc(doc.narrative.licenceCode)}</bdi></span></p>
               </div>
 
-              <div class="cover-media" data-field="/assets/hero">
-                <div class="hero-arch-wrap">
-                  <img src="${esc(doc.assets.hero.url)}" alt="${esc(doc.assets.hero.alt)}" />
-                  <div class="hero-arch-sheen" aria-hidden="true"></div>
-                  <!-- Authentic Gulf Ogee Arch + Carved Islimi Corner Spandrel Filigree + Apex Shamsa Crown -->
-                  <svg class="hero-arch-svg" viewBox="0 0 400 470" fill="none" preserveAspectRatio="none" aria-hidden="true">
-                    <defs>
-                      <linearGradient id="archGold" x1="0%" y1="0%" x2="100%" y2="100%">
-                        <stop offset="0%" stop-color="#F6E6BD"/>
-                        <stop offset="50%" stop-color="#C6A15B"/>
-                        <stop offset="100%" stop-color="#E7CF97"/>
-                      </linearGradient>
-                    </defs>
-                    <!-- Outer Rectangular Architectural Framing Hairline & Fine Corner Ticks -->
-                    <rect x="4" y="4" width="392" height="462" stroke="url(#archGold)" stroke-opacity="0.24" stroke-width="1"/>
-                    <g class="spandrel-bloom" stroke="url(#archGold)" stroke-opacity="0.65" stroke-width="1">
-                      <path d="M 12,34 V 12 H 34" fill="none"/>
-                      <path d="M 388,34 V 12 H 366" fill="none"/>
-                      <polygon points="200,1 203.5,6.5 200,12 196.5,6.5" fill="#F6E6BD" fill-opacity="0.82" stroke="none"/>
-                    </g>
-                    <!-- Animated Self-Drawing Double Concentric Ogee Arch -->
-                    <path class="arch-draw" d="M 4,466 L 4,160 C 4,93 58,65 122,42 C 162,27 185,14 200,3 C 215,14 238,27 278,42 C 342,65 396,93 396,160 L 396,466 Z" stroke="url(#archGold)" stroke-opacity="0.88" stroke-width="1.35" />
-                    <path class="arch-draw" style="animation-delay: 320ms;" d="M 14,456 L 14,163 C 14,101 64,74 125,52 C 163,37 186,25 200,14 C 214,25 237,37 275,52 C 336,74 386,101 386,163 L 386,456 Z" stroke="#F6E6BD" stroke-opacity="0.78" stroke-width="0.95" />
-                  </svg>
-                </div>
+              <div class="cover-links hero-anim" style="--hd: 400ms;">
+                <a href="#route-map" class="bro-hero__cta">
+                  <span>${esc(doc.ui.linkRead)}</span>
+                </a>
+                <a href="#pricing" class="text-link">${esc(doc.ui.linkPrice)}</a>
               </div>
+
+              <p class="cover-trust hero-anim" style="--hd: 470ms;">${SHIELD_SVG}<span>${esc(doc.ui.trustPrefix)}<bdi dir="ltr">${esc(doc.narrative.licenceCode)}</bdi></span></p>
             </div>
           </div>
         </header>
 
-        <!-- BAND 2: Ms. Safa Host Introduction (Clean, Direct, Zero Audio Player) -->
+        <!-- BAND 2: Ms. Safa Host Introduction (Clean Single Hairline Transition into Route Map) -->
         <section id="letter" class="band band--paper band--host">
           <div class="wrap letter-grid">
             <aside class="host-column" data-reveal="curtain">
@@ -7073,11 +7175,10 @@
         </section>
 
         <!-- BAND 3: EXACT Brochure Route Map UI + Architectural Overnight Strip -->
-        <section id="route-map" class="band band--paper band--ruled-top bro-route">
+        <section id="route-map" class="band band--paper bro-route">
           <div class="wrap">
             <div class="route-header">
               <div class="section-head" data-reveal="up">
-                ${SHAMSA_DIVIDER_HTML}
                 <p class="eyebrow">${esc(doc.route.eyebrow)}</p>
                 <h2 class="section-title" data-field="/route/title">${splitHeadline(doc.route.title)}</h2>
               </div>
@@ -7524,20 +7625,22 @@
 
             <div class="concierge-card is-dark" data-reveal="end" style="--d: 100ms;">
               <div class="concierge-card__header">
-                ${doc.hosts.map((h, i) => `
-                  <button type="button" class="host-tab" data-host-idx="${i}" aria-pressed="${i === state.selectedHostIdx}">
-                    ${hostAvatarHtml(h, false)}
-                    <span>
-                      <span class="host-tab__name">${esc(h.name)}</span><br />
-                      <span class="host-tab__lang">${esc(h.langs)}</span>
-                    </span>
-                  </button>
-                `).join("")}
+                <div class="host-single">
+                  ${hostAvatarHtml(activeHost, false)}
+                  <div>
+                    <p class="host-tab__name">${esc(activeHost.name)}</p>
+                    <p class="host-tab__lang">${esc(activeHost.role)}</p>
+                  </div>
+                </div>
               </div>
 
               <div class="concierge-card__body">
-                <div class="wa-speech" id="wa-live-bubble" aria-live="polite" data-field="composed:/designer/name+/pricing/options/label">
-                  ${esc(waMsg).replace(/\n/g, "<br />")}
+                <div class="wa-speech-wrap">
+                  <label class="wa-speech-hint" for="wa-live-bubble">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    <span>${esc(doc.ui.waEditHint)}</span>
+                  </label>
+                  <textarea class="wa-speech-input" id="wa-live-bubble" rows="4" data-field="composed:/designer/name+/pricing/options/label">${esc(waMsg)}</textarea>
                 </div>
                 <a href="${esc(waHref)}" id="wa-send-btn" target="_blank" rel="noopener" class="btn btn--gold" data-field="/designer/phone">
                   ${WA_SVG}
@@ -8053,13 +8156,13 @@
         });
       });
 
-      // Switch host & chips in-place for smooth WhatsApp bubble animation
-      root.querySelectorAll("[data-host-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          state.selectedHostIdx = Number(btn.getAttribute("data-host-idx"));
-          updateComposerLive();
+      // Live free-text editing inside Ms. Safa WhatsApp message box
+      const waTextarea = document.getElementById("wa-live-bubble");
+      if (waTextarea) {
+        waTextarea.addEventListener("input", () => {
+          updateComposerLive(waTextarea.value);
         });
-      });
+      }
 
       // Confirm vs Revise intent toggle + Revision topic chips
       root.querySelectorAll("[data-reply-intent]").forEach((btn) => {
