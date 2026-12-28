@@ -4000,128 +4000,78 @@
       color: rgba(128, 96, 42, 0.55);
     }
 
-    /* Payment Milestones Timeline + Borderless Italic Cancellation Schedule Table */
-    .vs-policy {
-      margin-block-start: 2.75rem;
-      padding-block-start: 2.35rem;
-      border-block-start: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      gap: 1.85rem;
-    }
-
-    .vs-milestones {
+    /* Simple In-Card Payment Schedule Row (Merged Directly Into Pricing Card!) */
+    .quote-pay-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem 3rem;
-      position: relative;
+      gap: 0.9rem 1.4rem;
+      padding-block-start: 1.15rem;
+      border-block-start: 1px solid rgba(227, 203, 148, 0.24);
     }
 
-    .vs-milestone {
+    .quote-pay-item {
       display: flex;
       flex-direction: column;
-      gap: 0.35rem;
-      padding-inline-start: 1.25rem;
-      border-inline-start: 1.5px solid var(--gold);
+      gap: 0.14rem;
     }
 
-    .vs-milestone__top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .vs-milestone__pct {
-      font-family: var(--serif-en);
-      font-size: 2rem;
-      font-weight: 500;
-      line-height: 1;
-      color: var(--ochre);
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-
-    .vs-milestone__amt {
-      font-family: var(--serif-en);
-      font-size: 1.55rem;
-      font-weight: 500;
-      color: var(--forest);
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-
-    .vs-milestone__label {
-      font-size: 0.92rem;
+    .quote-pay-item__label {
+      font-size: 0.72rem;
       font-weight: 600;
-      color: var(--forest);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--gold-light);
     }
 
-    .vs-milestone__note {
-      font-size: 0.85rem;
-      color: var(--muted);
-      line-height: 1.5;
+    .proposal-viewport[lang="ar"] .quote-pay-item__label {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.82rem;
     }
 
-    .vs-cancel-disclosure {
-      border-block-start: 1px solid rgba(220, 207, 178, 0.65);
-      padding-block-start: 1.25rem;
-    }
-
-    .vs-cancel-disclosure summary {
-      list-style: none;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 0.55rem;
+    .quote-pay-item__val {
       font-family: var(--serif-en);
-      font-size: 1.18rem;
-      font-style: italic;
-      color: var(--forest);
-      padding-block: 0.25rem;
-      border-block-end: 1px solid var(--gold);
-      transition: color 200ms ease, border-color 200ms ease;
+      font-size: 1.42rem;
+      font-weight: 500;
+      color: var(--on-dark);
+      font-variant-numeric: lining-nums tabular-nums;
+      line-height: 1.15;
     }
 
-    .proposal-viewport[lang="ar"] .vs-cancel-disclosure summary {
-      font-family: var(--serif-ar);
-      font-style: normal;
-      font-size: 1.05rem;
+    .quote-pay-item__sub {
+      font-size: 0.78rem;
+      color: var(--on-dark-soft);
     }
 
-    .vs-cancel-disclosure summary:hover {
-      color: var(--ochre);
-    }
-
-    .vs-cancel-disclosure summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .vs-cancel-disclosure .touch-chev {
-      color: var(--ochre);
-      display: inline-flex;
-      transition: transform 260ms var(--ease-royal);
-    }
-
-    .vs-cancel-disclosure[open] .touch-chev {
-      transform: rotate(180deg);
+    /* BAND 8: Dedicated Open Booking & Cancellation Policy Section (Zero Expand Button!) */
+    .policy-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 2.25rem 4rem;
+      align-items: start;
+      margin-block-start: 2.15rem;
     }
 
     .vs-cancel-table {
       inline-size: 100%;
-      max-inline-size: 38rem;
       border-collapse: collapse;
-      margin-block-start: 1.15rem;
     }
 
     .vs-cancel-table th,
     .vs-cancel-table td {
-      padding: 0.65rem 0;
-      font-size: 0.89rem;
-      border-block-end: 1px solid rgba(220, 207, 178, 0.6);
+      padding: 0.92rem 0;
+      font-size: 0.94rem;
+      border-block-end: 1px solid rgba(198, 161, 91, 0.34);
       text-align: start;
     }
 
+    .vs-cancel-table tr:first-child th,
+    .vs-cancel-table tr:first-child td {
+      border-block-start: 1.5px solid var(--gold);
+    }
+
     .vs-cancel-table th {
-      color: var(--muted);
+      color: var(--ink);
       font-weight: 400;
     }
 
@@ -4131,17 +4081,41 @@
       font-weight: 600;
       font-variant-numeric: tabular-nums;
       white-space: nowrap;
+      padding-inline-start: 1rem;
     }
 
-    .vs-cancel-table tr:last-child th,
-    .vs-cancel-table tr:last-child td {
-      border-block-end: 0;
+    .policy-notes {
+      display: flex;
+      flex-direction: column;
+      border-block-start: 1.5px solid var(--line);
     }
 
-    .vs-policy__validity {
-      margin-block-start: 0.75rem;
-      font-size: 0.82rem;
+    .policy-note {
+      padding-block: 0.92rem;
+      border-block-end: 1px solid rgba(220, 207, 178, 0.72);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .policy-note__kicker {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .proposal-viewport[lang="ar"] .policy-note__kicker {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.8rem;
+    }
+
+    .policy-note__text {
+      font-size: 0.92rem;
       color: var(--muted);
+      line-height: 1.58;
     }
 
     .terms-strip summary:hover {
@@ -4705,7 +4679,7 @@
       }
 
       .vs-enh-strip,
-      .vs-milestones {
+      .policy-grid {
         grid-template-columns: minmax(0, 1fr);
       }
 
@@ -5330,7 +5304,7 @@
           voiceAudioUrl: "./vietnam-safar-mockup-assets/voice-letter-en.mp3",
           voiceLabel: "Voice letter from Ms. Safa",
           voicePlayingLabel: "Ms. Safa is reading your letter",
-          voiceUnlockLabel: "Tap anywhere to hear Ms. Safa’s voice letter",
+          voiceUnlockLabel: "Tap to hear Ms. Safa’s letter",
           licenceTitle: "International tour operator licence",
           licenceCode: "48-243/2023/TCDL-GP LHQT",
           licenceMeta1: "Issued in 2023 by the Vietnam National Administration of Tourism to Discovery Asia Travel Group JSC (DIAS Travel Group).",
@@ -5587,9 +5561,17 @@
           enhTitle: "Optional privileges",
           enhSub: "Arranged upon request",
           paymentEyebrow: "Payment schedule",
-          depositNote: "Secures connecting suites, pool villas, domestic flights & private guides.",
-          balanceNote: "Due 30 days prior to arrival. Bookings within 30 days settle 100%.",
-          validityNote: "Proposal valid for 14 days · Official currency USD.",
+          depositShort: "30% Deposit",
+          depositSub: "Upon confirmation",
+          balanceShort: "70% Balance",
+          balanceSub: "Before 25 Feb 2027",
+          policyEyebrow: "Booking & cancellation policy",
+          policyTitle: "Clear terms, | before you decide",
+          policyNotes: [
+            { k: "Validity", t: "This proposal remains valid for 14 days in Official USD." },
+            { k: "Short-notice bookings", t: "Journeys confirmed within 30 days of arrival settle 100% upon confirmation." },
+            { k: "Flexibility before deposit", t: "Dates, suite categories, and pacing may be adjusted freely before confirming." }
+          ],
           cancelRows: [
             ["More than 45 days before arrival", "15% + non-refundable flights"],
             ["30 – 44 days before arrival", "30%"],
@@ -5676,7 +5658,7 @@
           voiceAudioUrl: "./vietnam-safar-mockup-assets/voice-letter-ar.mp3",
           voiceLabel: "رسالة صوتية من الأستاذة صفا",
           voicePlayingLabel: "الأستاذة صفا تقرأ رسالتكم",
-          voiceUnlockLabel: "اضغطوا في أي مكان للاستماع لرسالة الأستاذة صفا",
+          voiceUnlockLabel: "المس للاستماع لرسالة الأستاذة صفا",
           licenceTitle: "ترخيص منظّم الرحلات الدولية",
           licenceCode: "48-243/2023/TCDL-GP LHQT",
           licenceMeta1: "صادر عام 2023 عن الهيئة الوطنية للسياحة في فيتنام لصالح مجموعة Discovery Asia Travel Group (DIAS Travel Group).",
@@ -5835,9 +5817,17 @@
           enhTitle: "امتيازات إضافية",
           enhSub: "تُرتّب حسب الطلب",
           paymentEyebrow: "جدول الدفعات",
-          depositNote: "تثبّت الأجنحة المتصلة والفلل والطيران الداخلي والمرشد الخاص.",
-          balanceNote: "يُسدَّد قبل الوصول بـ 30 يوماً. الحجوزات خلال 30 يوماً تُسدَّد 100%.",
-          validityNote: "العرض سارٍ لمدة 14 يوماً · العملة الرسمية USD.",
+          depositShort: "دفعة أولى 30%",
+          depositSub: "عند التأكيد",
+          balanceShort: "الرصيد 70%",
+          balanceSub: "قبل 25 فبراير 2027",
+          policyEyebrow: "سياسة الحجز والإلغاء",
+          policyTitle: "شروط واضحة | قبل قراركم",
+          policyNotes: [
+            { k: "صلاحية العرض", t: "العرض سارٍ لمدة 14 يوماً بالعملة الرسمية USD." },
+            { k: "الحجز القريب", t: "الحجوزات المؤكدة خلال 30 يوماً من الوصول تُسدَّد بنسبة 100% عند التأكيد." },
+            { k: "مرونة قبل التثبيت", t: "يمكن تعديل التواريخ والفنادق وإيقاع الرحلة بحرية تامة قبل دفع الدفعة الأولى." }
+          ],
           cancelRows: [
             ["أكثر من 45 يوماً قبل الوصول", "15% + تذاكر غير مستردة"],
             ["30 – 44 يوماً قبل الوصول", "30%"],
@@ -6159,21 +6149,21 @@
       map.fitBounds(bounds, { animate: false, padding: padPx });
       leafletMap = map;
 
-      // Exact Self-Drawing SVG Mask + Faster Gold Runner Point + Mobile Horizontal Timeline Auto-Sync!
+      // Exact Self-Drawing SVG Mask + 75% Pace Gold Runner + Guaranteed Auto-Replay + Mobile Timeline Sync!
       const SVG_NS = "http://www.w3.org/2000/svg";
-      const DRAW_MS = 2300;
-      const HOLD_MS = 850;
-      const RESUME_MS = 2400;
+      const DRAW_MS = 3100;
+      const HOLD_MS = 1100;
+      const RESUME_MS = 2200;
       const maskedLegs = [];
       let runner = null;
       let runnerHalo = null;
       let rafId = null;
-      let phase = "drawing"; // drawing | holding | target | frozen | waiting
+      let phase = "drawing"; // drawing | holding | target | waiting
       let elapsed = 0;
       let targetStart = 0;
       let targetEnd = 1;
       let targetElapsed = 0;
-      const TARGET_DUR = 440;
+      const TARGET_DUR = 580;
       let lastTime = 0;
       let visible = false;
       let lastAutoScrolledIdx = -1;
@@ -6368,6 +6358,7 @@
           elapsed += dt;
           paintProgress(1, false);
           if (elapsed >= HOLD_MS) {
+            lastAutoScrolledIdx = -1;
             phase = "drawing";
             elapsed = 0;
           }
@@ -6385,11 +6376,10 @@
           elapsed += dt;
           paintProgress(1, false);
           if (elapsed >= RESUME_MS) {
+            lastAutoScrolledIdx = -1;
             phase = "drawing";
             elapsed = 0;
           }
-        } else if (phase === "frozen") {
-          paintProgress(1, false);
         }
 
         if (visible) rafId = requestAnimationFrame(tick);
@@ -6404,18 +6394,29 @@
       }
 
       const container = map.getContainer();
-      const onPointerDown = () => { phase = "frozen"; elapsed = 0; paintProgress(1, false); };
-      const onPointerLeave = () => { if (phase === "frozen") { phase = "waiting"; elapsed = 0; } };
-      const onPointerEnter = () => { if (phase === "waiting") { phase = "frozen"; elapsed = 0; } };
-      container.addEventListener("pointerdown", onPointerDown);
-      container.addEventListener("pointerleave", onPointerLeave);
-      container.addEventListener("pointerenter", onPointerEnter);
+      // Never permanently freeze on mobile touch — pause gently and auto-replay after RESUME_MS!
+      const onPointerDown = () => {
+        phase = "waiting";
+        elapsed = 0;
+        paintProgress(1, false);
+        ensureRunning();
+      };
+      container.addEventListener("pointerdown", onPointerDown, { passive: true });
 
       const mapVisObserver = new IntersectionObserver(([entry]) => {
         visible = Boolean(entry?.isIntersecting);
-        if (visible) ensureRunning();
-        else if (rafId !== null) { cancelAnimationFrame(rafId); rafId = null; }
-      }, { threshold: 0.1 });
+        if (visible) {
+          if (phase === "holding" || phase === "waiting") {
+            lastAutoScrolledIdx = -1;
+            phase = "drawing";
+            elapsed = 0;
+          }
+          ensureRunning();
+        } else if (rafId !== null) {
+          cancelAnimationFrame(rafId);
+          rafId = null;
+        }
+      }, { threshold: 0.08 });
       mapVisObserver.observe(container);
 
       routeController = {
@@ -6458,8 +6459,6 @@
         if (rafId !== null) cancelAnimationFrame(rafId);
         mapVisObserver.disconnect();
         container.removeEventListener("pointerdown", onPointerDown);
-        container.removeEventListener("pointerleave", onPointerLeave);
-        container.removeEventListener("pointerenter", onPointerEnter);
         if (timelineBox) {
           timelineBox.removeEventListener("pointerdown", onTimelineTouch);
           timelineBox.removeEventListener("touchstart", onTimelineTouch);
@@ -7030,7 +7029,7 @@
           </div>
         </section>
 
-        <!-- BAND 7: Open Brochure Investment Ledger + Architectural Inclusions + Payment Milestones (#F8F4EA Paper) -->
+        <!-- BAND 7: Open Brochure Investment Ledger + Merged Payment Schedule + Inclusions (#F8F4EA Paper) -->
         <section id="pricing" class="band band--paper">
           <div class="wrap">
             <div class="quote-top">
@@ -7040,27 +7039,16 @@
                 <h2 class="section-title" data-field="/pricing/title">${splitHeadline(doc.pricing.title)}</h2>
                 <p class="section-lede" data-field="/pricing/description">${esc(doc.pricing.description)}</p>
               </div>
-
-              <!-- Side Touch Atelier Trigger (Opens Edge-Anchored Architectural Folio) -->
-              <button type="button" class="bro-st-inline-trigger" id="bro-st-inline-trigger" data-reveal="end">
-                <span class="bro-st-inline-trigger__meta">
-                  <span class="bro-st-inline-trigger__kicker">${esc(doc.ui.st.inlineKicker)}</span>
-                  <span class="bro-st-inline-trigger__label" id="bro-st-inline-label">${esc(state.selectedOptIdx === 1 ? doc.ui.st.inlineReturn : doc.ui.st.inlineCompare)}</span>
-                </span>
-                <svg class="bro-st-inline-trigger__arrow" width="28" height="10" viewBox="0 0 28 10" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
-                  <path d="M0 5h26.5M22.5 1l4.2 4-4.2 4" />
-                </svg>
-              </button>
             </div>
 
-            <!-- In-Place Swapped Banner (Exact Brochure Reverse Trigger #3 when viewing Option 2 VVIP) -->
+            <!-- In-Place Swapped Banner (Shown ONLY when swapped to Option 2 VVIP via Side Touch) -->
             <div class="bro-st-swapped-banner ${state.selectedOptIdx === 1 ? "is-visible" : ""}" id="bro-st-swapped-banner">
               <span>${esc(doc.ui.st.swappedText)}</span>
               <button type="button" class="bro-st-swapped-banner__return" id="bro-st-inline-return">${esc(doc.ui.st.swappedReturn)}</button>
             </div>
 
             <div class="quote-summary-grid">
-              <!-- Open Brochure Per-Person Ledger -> Journey Total (ZERO Boxy Buttons, ZERO Early Deposit Pressure!) -->
+              <!-- Open Brochure Per-Person Ledger -> Journey Total -> Simple 2-Step Payment Schedule -->
               <div class="quote-figure-card is-dark ${state.selectedOptIdx === 1 ? "is-vvip" : ""}" id="quote-figure-card" data-reveal="start" data-field="/pricing/options/${state.selectedOptIdx}">
                 <div class="quote-figure-card__mash" aria-hidden="true"></div>
                 <div>
@@ -7092,12 +7080,27 @@
                   </table>
                 </div>
 
-                <div class="quote-total-foot">
-                  <div class="quote-total-foot__meta">
-                    <span class="quote-total-foot__label">${esc(doc.ui.ledgerCols.totalLabel)}</span>
-                    <span class="quote-total-foot__guests">${esc(doc.ui.ledgerCols.guestsMeta)}</span>
+                <div>
+                  <div class="quote-total-foot">
+                    <div class="quote-total-foot__meta">
+                      <span class="quote-total-foot__label">${esc(doc.ui.ledgerCols.totalLabel)}</span>
+                      <span class="quote-total-foot__guests">${esc(doc.ui.ledgerCols.guestsMeta)}</span>
+                    </div>
+                    <p class="quote-figure-card__amount" id="price-total-val" data-field="/pricing/options/${state.selectedOptIdx}/groupTotalAmountMinor">${money(opt.groupTotalAmountMinor, opt.currency)}</p>
                   </div>
-                  <p class="quote-figure-card__amount" id="price-total-val" data-field="/pricing/options/${state.selectedOptIdx}/groupTotalAmountMinor">${money(opt.groupTotalAmountMinor, opt.currency)}</p>
+
+                  <div class="quote-pay-row" data-field="/bookingTermNumbers">
+                    <div class="quote-pay-item">
+                      <span class="quote-pay-item__label">${esc(doc.ui.depositShort)}</span>
+                      <span class="quote-pay-item__val" id="price-dep-val">${money(depMinor, opt.currency)}</span>
+                      <span class="quote-pay-item__sub">${esc(doc.ui.depositSub)}</span>
+                    </div>
+                    <div class="quote-pay-item">
+                      <span class="quote-pay-item__label">${esc(doc.ui.balanceShort)}</span>
+                      <span class="quote-pay-item__val" id="price-bal-val">${money(balMinor, opt.currency)}</span>
+                      <span class="quote-pay-item__sub">${esc(doc.ui.balanceSub)}</span>
+                    </div>
+                  </div>
                 </div>
               </div>
 
@@ -7172,54 +7175,44 @@
                 </ul>
               </div>
             </div>
+          </div>
+        </section>
 
-            <!-- Calm 2-Step Payment Milestones + Borderless Italic Cancellation Schedule Table -->
-            <div class="vs-policy" data-reveal="up" data-field="/content/sections/booking_terms">
-              <p class="eyebrow">${esc(doc.ui.paymentEyebrow)}</p>
-              <div class="vs-milestones" data-field="/bookingTermNumbers">
-                <div class="vs-milestone">
-                  <div class="vs-milestone__top">
-                    <span class="vs-milestone__pct">${doc.pricing.depositPercent}%</span>
-                    <span class="vs-milestone__amt" id="price-dep-val">${money(depMinor, opt.currency)}</span>
+        <!-- BAND 8: Dedicated Open Booking & Cancellation Policy Section (#F0E8D6 Sand — Zero Expand Button!) -->
+        <section id="policy" class="band band--sand" data-field="/content/sections/booking_terms">
+          <div class="wrap">
+            <div class="section-head" data-reveal="up">
+              ${SHAMSA_DIVIDER_HTML}
+              <p class="eyebrow">${esc(doc.ui.policyEyebrow)}</p>
+              <h2 class="section-title">${splitHeadline(doc.ui.policyTitle)}</h2>
+            </div>
+
+            <div class="policy-grid">
+              <table class="vs-cancel-table" data-reveal="up" aria-label="Cancellation schedule">
+                <tbody>
+                  ${doc.ui.cancelRows.map((r) => `
+                    <tr>
+                      <th scope="row">${esc(r[0])}</th>
+                      <td><bdi dir="ltr">${esc(r[1])}</bdi></td>
+                    </tr>
+                  `).join("")}
+                </tbody>
+              </table>
+
+              <div class="policy-notes" data-reveal="end" style="--d: 90ms;">
+                ${doc.ui.policyNotes.map((n) => `
+                  <div class="policy-note">
+                    <span class="policy-note__kicker">${esc(n.k)}</span>
+                    <p class="policy-note__text">${esc(n.t)}</p>
                   </div>
-                  <p class="vs-milestone__label">${esc(doc.ui.depositPrefix)}</p>
-                  <p class="vs-milestone__note">${esc(doc.ui.depositNote)}</p>
-                </div>
-                <div class="vs-milestone">
-                  <div class="vs-milestone__top">
-                    <span class="vs-milestone__pct">${100 - doc.pricing.depositPercent}%</span>
-                    <span class="vs-milestone__amt" id="price-bal-val">${money(balMinor, opt.currency)}</span>
-                  </div>
-                  <p class="vs-milestone__label">${esc(doc.pricing.balanceLabel)}</p>
-                  <p class="vs-milestone__note">${esc(doc.ui.balanceNote)}</p>
-                </div>
+                `).join("")}
               </div>
-
-              <details class="vs-cancel-disclosure">
-                <summary>
-                  <span>${esc(doc.ui.termsLink)}</span>
-                  <span class="touch-chev" aria-hidden="true">
-                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                  </span>
-                </summary>
-                <table class="vs-cancel-table">
-                  <tbody>
-                    ${doc.ui.cancelRows.map((r) => `
-                      <tr>
-                        <th scope="row">${esc(r[0])}</th>
-                        <td><bdi dir="ltr">${esc(r[1])}</bdi></td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-                <p class="vs-policy__validity">${esc(doc.ui.validityNote)}</p>
-              </details>
             </div>
           </div>
         </section>
 
-        <!-- BAND 8: "Reply with a hello" 2-Host Composer (#F0E8D6 Sand) -->
-        <section id="reply" class="band band--sand">
+        <!-- BAND 9: "Reply with a hello" 2-Host Composer (#F8F4EA Paper) -->
+        <section id="reply" class="band band--paper">
           <div class="mashrabiya-light" aria-hidden="true"></div>
           <div class="wrap composer-grid">
             <div class="composer-left" data-reveal="start">
@@ -7823,7 +7816,9 @@
       const wave = document.getElementById("voice-wave");
       const waveBars = wave ? [...wave.querySelectorAll(".voice-wave__bar")] : [];
 
-      function syncVoiceUi(waitingForTap = false) {
+      let waitingForUnlock = false;
+
+      function syncVoiceUi() {
         const playing = !letterAudio.paused && !letterAudio.ended;
         const dur = Number.isFinite(letterAudio.duration) ? letterAudio.duration : (doc.lang === "ar" ? 41.9 : 23.6);
         const cur = letterAudio.currentTime || 0;
@@ -7837,50 +7832,61 @@
           ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
           : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
         if (barTime) barTime.innerHTML = `<bdi dir="ltr">${fmtSec(cur)} / ${fmtSec(dur)}</bdi>`;
-        if (barLabel) barLabel.textContent = playing ? doc.narrative.voicePlayingLabel : (waitingForTap ? doc.narrative.voiceUnlockLabel : doc.narrative.voiceLabel);
-        if (floatText) floatText.textContent = playing ? `${doc.narrative.voicePlayingLabel} · ${fmtSec(cur)}` : (waitingForTap ? doc.narrative.voiceUnlockLabel : doc.narrative.voiceLabel);
+        if (barLabel) barLabel.textContent = playing ? doc.narrative.voicePlayingLabel : (waitingForUnlock ? doc.narrative.voiceUnlockLabel : doc.narrative.voiceLabel);
+        if (floatText) floatText.textContent = playing ? `${doc.narrative.voicePlayingLabel} · ${fmtSec(cur)}` : (waitingForUnlock ? doc.narrative.voiceUnlockLabel : doc.narrative.voiceLabel);
 
         const activeCount = Math.round(ratio * waveBars.length);
         waveBars.forEach((b, i) => b.classList.toggle("is-played", i < activeCount));
         wave?.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
 
         if (pill && !voiceDismissed) {
-          pill.classList.toggle("is-visible", playing || waitingForTap);
+          pill.classList.toggle("is-visible", playing || waitingForUnlock);
         }
       }
 
-      letterAudio.onloadedmetadata = () => syncVoiceUi(false);
-      letterAudio.ontimeupdate = () => syncVoiceUi(false);
+      letterAudio.onloadedmetadata = () => syncVoiceUi();
+      letterAudio.ontimeupdate = () => syncVoiceUi();
       letterAudio.onplay = () => {
+        waitingForUnlock = false;
         if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
-        syncVoiceUi(false);
+        syncVoiceUi();
       };
-      letterAudio.onpause = () => syncVoiceUi(false);
+      letterAudio.onpause = () => syncVoiceUi();
       letterAudio.onended = () => {
+        waitingForUnlock = false;
         letterAudio.currentTime = 0;
-        syncVoiceUi(false);
+        syncVoiceUi();
         pill?.classList.remove("is-visible");
       };
 
       const togglePlay = () => {
         voiceDismissed = false;
         if (letterAudio.paused || letterAudio.ended) {
-          letterAudio.play().catch(() => {});
+          letterAudio.play().then(() => {
+            waitingForUnlock = false;
+            syncVoiceUi();
+          }).catch(() => {});
         } else {
+          waitingForUnlock = false;
           letterAudio.pause();
         }
       };
 
       document.getElementById("btn-voice-toggle")?.addEventListener("click", (e) => { e.stopPropagation(); togglePlay(); });
       document.getElementById("btn-float-voice-toggle")?.addEventListener("click", (e) => { e.stopPropagation(); togglePlay(); });
+      pill?.addEventListener("click", (e) => {
+        if (e.target?.closest?.("#btn-float-voice-close, #btn-float-voice-toggle")) return;
+        togglePlay();
+      });
       document.getElementById("btn-voice-mute")?.addEventListener("click", (e) => {
         e.stopPropagation();
         letterAudio.muted = !letterAudio.muted;
-        syncVoiceUi(false);
+        syncVoiceUi();
       });
       document.getElementById("btn-float-voice-close")?.addEventListener("click", (e) => {
         e.stopPropagation();
         voiceDismissed = true;
+        waitingForUnlock = false;
         letterAudio.pause();
         pill?.classList.remove("is-visible");
         if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
@@ -7893,36 +7899,53 @@
           const dur = Number.isFinite(letterAudio.duration) ? letterAudio.duration : 24;
           letterAudio.currentTime = (doc.lang === "ar" ? (1 - ratio) : ratio) * dur;
           if (letterAudio.paused) letterAudio.play().catch(() => {});
-          syncVoiceUi(false);
+          syncVoiceUi();
         });
       }
 
-      // Attempt automatic playback on proposal open!
+      // Attempt immediate unmuted autoplay on page load / refresh; if blocked by Chrome/Safari policy,
+      // keep the golden prompt visible and stay armed across real tap/click/key events until play() succeeds!
+      const armUnlock = () => {
+        waitingForUnlock = true;
+        syncVoiceUi();
+        const tryUnlock = (ev) => {
+          if (ev.target?.closest?.("#btn-float-voice-close, #btn-voice-mute, #btn-voice-toggle, #btn-float-voice-toggle")) return;
+          if (voiceDismissed || !letterAudio.paused) {
+            if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
+            return;
+          }
+          const p = letterAudio.play();
+          if (p && typeof p.then === "function") {
+            p.then(() => {
+              waitingForUnlock = false;
+              if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
+              syncVoiceUi();
+            }).catch(() => {
+              // Gesture did not qualify as user activation (e.g. passive scroll swipe) -> keep armed!
+            });
+          }
+        };
+        const evts = ["click", "touchend", "pointerup", "keydown"];
+        evts.forEach((t) => window.addEventListener(t, tryUnlock, { passive: true, capture: true }));
+        voiceUnlockCleanup = () => {
+          evts.forEach((t) => window.removeEventListener(t, tryUnlock, { capture: true }));
+        };
+      };
+
       if (!voiceDismissed) {
         const playPromise = letterAudio.play();
         if (playPromise && typeof playPromise.then === "function") {
           playPromise.then(() => {
-            syncVoiceUi(false);
+            waitingForUnlock = false;
+            syncVoiceUi();
           }).catch(() => {
-            // Browser blocked unmuted autoplay until first gesture -> arm seamless one-time unlock!
-            syncVoiceUi(true);
-            const unlock = (ev) => {
-              if (ev.target?.closest?.("#btn-float-voice-close, #btn-voice-mute, #btn-voice-toggle, #btn-float-voice-toggle")) return;
-              if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
-              if (!voiceDismissed && letterAudio.paused) {
-                letterAudio.play().catch(() => {});
-              }
-            };
-            window.addEventListener("pointerdown", unlock, { passive: true });
-            window.addEventListener("keydown", unlock, { passive: true });
-            voiceUnlockCleanup = () => {
-              window.removeEventListener("pointerdown", unlock);
-              window.removeEventListener("keydown", unlock);
-            };
+            armUnlock();
           });
+        } else {
+          syncVoiceUi();
         }
       } else {
-        syncVoiceUi(false);
+        syncVoiceUi();
       }
     }
 
