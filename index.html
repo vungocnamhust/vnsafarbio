@@ -2747,107 +2747,189 @@
     }
 
     /* ==========================================================================
-       BAND 6: Along the Route (Single-Photo Stays) + Quiet Preparation (#F0E8D6)
+       BAND 6: Royal Arched Sanctuary Showcase (#062A20 Night Emerald + Mobile Peek Gallery)
        ========================================================================== */
+    .stays-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem 2.5rem;
+    }
+
+    .stays-counter {
+      font-family: var(--serif-en);
+      font-size: 1.25rem;
+      color: var(--gold-light);
+      letter-spacing: 0.08em;
+      font-variant-numeric: lining-nums tabular-nums;
+      display: none;
+    }
+
     .stays-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.85rem;
-      margin-block-start: 2.4rem;
+      gap: clamp(2rem, 3.8cqi, 3.25rem);
+      margin-block-start: 2.75rem;
     }
 
     .stay-card {
-      background: var(--card);
-      border: 1px solid var(--line);
       display: flex;
       flex-direction: column;
+      gap: 1.2rem;
       min-inline-size: 0;
-      transition: border-color 300ms ease, transform 420ms var(--ease-royal);
+      transition: transform 420ms var(--ease-royal);
     }
 
     .stay-card:hover {
-      border-color: var(--gold);
       transform: translateY(-4px);
     }
 
-    .stay-card__media {
+    /* Sculptural Royal Pill-Arch Portrait Poster (Zero White Booking.com Box!) */
+    .stay-card__arch {
       position: relative;
-      aspect-ratio: 16 / 10;
+      aspect-ratio: 4 / 4.45;
+      border-radius: 999px 999px 0 0;
       overflow: hidden;
-      background: var(--sand);
+      background: var(--dark-deep);
+      border: 1px solid rgba(227, 203, 148, 0.42);
+      box-shadow: 0 24px 56px rgba(2, 16, 12, 0.42);
+      transition: border-color 320ms ease, box-shadow 320ms ease;
     }
 
-    .stay-card__media img {
+    .stay-card:hover .stay-card__arch {
+      border-color: var(--gold-bright);
+      box-shadow: 0 28px 66px rgba(2, 16, 12, 0.56);
+    }
+
+    /* Fine Concentric Inner Gold Arch Hairline */
+    .stay-card__arch::before {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      border-radius: 999px 999px 0 0;
+      border: 1px solid rgba(246, 230, 189, 0.28);
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    .stay-card__arch::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        180deg,
+        rgba(4, 24, 18, 0.22) 0%,
+        transparent 28%,
+        rgba(4, 24, 18, 0.16) 54%,
+        rgba(4, 24, 18, 0.88) 100%
+      );
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .stay-card__arch img {
+      display: block;
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
-      transition: transform 750ms var(--ease-royal);
+      transition: transform 820ms var(--ease-royal);
     }
 
-    .stay-card:hover .stay-card__media img {
-      transform: scale(1.045);
+    .stay-card:hover .stay-card__arch img {
+      transform: scale(1.055);
     }
 
-    .stay-card__body {
-      padding: 1.45rem 1.6rem 1.65rem;
+    .stay-card__badge {
+      position: absolute;
+      inset-block-start: 1.5rem;
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      background: rgba(6, 42, 32, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(227, 203, 148, 0.36);
+      border-radius: 999px;
+      padding: 0.26rem 0.85rem;
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .proposal-viewport[lang="ar"] .stay-card__badge {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.78rem;
+    }
+
+    .stay-card__overlay {
+      position: absolute;
+      inset-inline: 1.5rem;
+      inset-block-end: 1.45rem;
+      z-index: 4;
       display: flex;
       flex-direction: column;
-      gap: 0.45rem;
-      flex-grow: 1;
+      gap: 0.28rem;
     }
 
     .stay-card__name {
-      font-size: 1.7rem;
-      color: var(--forest);
+      font-family: var(--font-h3);
+      font-size: clamp(1.55rem, 2.3cqi, 2rem);
+      font-weight: 500;
+      color: var(--on-dark);
+      line-height: 1.14;
+      text-shadow: 0 2px 16px rgba(4, 24, 18, 0.55);
     }
 
     .stay-card__room {
-      font-size: 0.89rem;
+      font-size: 0.86rem;
       font-weight: 500;
-      color: var(--ink);
+      color: var(--gold-light);
+      letter-spacing: 0.02em;
     }
 
     .stay-card__desc {
-      color: var(--muted);
-      font-size: 0.93rem;
-      line-height: 1.6;
+      color: var(--on-dark-muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+      padding-inline: 0.35rem;
     }
 
-    .care-strip {
-      margin-block-start: 3.75rem;
-      padding-block-start: 3rem;
-      border-block-start: 1px solid var(--line);
+    .stay-card__illus {
+      position: absolute;
+      inset-block-start: 3.6rem;
+      inset-inline-start: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      font-size: 0.62rem;
+      color: rgba(248, 244, 234, 0.72);
+      letter-spacing: 0.05em;
+      white-space: nowrap;
     }
 
-    .care-four {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 1.85rem;
-      margin-block-start: 2.15rem;
+    .stays-dots {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-block-start: 1.35rem;
     }
 
-    .care-col {
-      border-block-start: 1.5px solid var(--gold);
-      padding-block-start: 1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.7rem;
+    .stays-dot {
+      inline-size: 0.42rem;
+      block-size: 0.42rem;
+      border-radius: 999px;
+      background: rgba(227, 203, 148, 0.3);
+      transition: inline-size 280ms var(--ease-royal), background-color 280ms ease;
     }
 
-    .care-col h3 {
-      font-size: 1.48rem;
-      color: var(--forest);
-    }
-
-    .care-col ul {
-      margin: 0;
-      padding: 0;
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 0.48rem;
-      color: var(--muted);
-      font-size: 0.91rem;
+    .stays-dot.is-active {
+      inline-size: 1.65rem;
+      background: var(--gold-bright);
     }
 
     /* ==========================================================================
@@ -3633,97 +3715,164 @@
       gap: 1rem;
     }
 
+    /* Open Brochure-Style 3-Column Investment Ledger (Per-Person -> Journey Total, Zero Boxy Buttons!) */
+    .vs-ledger-table {
+      inline-size: 100%;
+      border-collapse: collapse;
+      margin-block-start: 0.4rem;
+    }
+
+    .vs-ledger-table thead th {
+      font-size: 0.67rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(227, 203, 148, 0.74);
+      padding: 0 0 0.65rem;
+      border-block-end: 1px solid rgba(227, 203, 148, 0.24);
+      text-align: start;
+    }
+
+    .proposal-viewport[lang="ar"] .vs-ledger-table thead th {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.78rem;
+    }
+
+    .vs-ledger-table thead th.is-num,
+    .vs-ledger-table tbody td.is-num {
+      text-align: end;
+      font-variant-numeric: lining-nums tabular-nums;
+      white-space: nowrap;
+    }
+
+    .vs-ledger-table tbody th,
+    .vs-ledger-table tbody td {
+      padding: 0.82rem 0;
+      font-size: 0.94rem;
+      font-weight: 400;
+      color: var(--on-dark-muted);
+      border-block-end: 1px solid rgba(227, 203, 148, 0.14);
+      text-align: start;
+    }
+
+    .vs-ledger-table tbody th {
+      color: var(--on-dark);
+      font-weight: 500;
+    }
+
+    .vs-ledger-table tbody td.is-sub {
+      color: var(--on-dark);
+      font-weight: 600;
+    }
+
+    .vs-ledger-table tbody tr:last-child th,
+    .vs-ledger-table tbody tr:last-child td {
+      border-block-end: 0;
+    }
+
+    .quote-total-foot {
+      padding-block-start: 1.35rem;
+      border-block-start: 1px solid rgba(227, 203, 148, 0.42);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 0.65rem 1.5rem;
+    }
+
+    .quote-total-foot__meta {
+      display: flex;
+      flex-direction: column;
+      gap: 0.18rem;
+    }
+
+    .quote-total-foot__label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+    }
+
+    .proposal-viewport[lang="ar"] .quote-total-foot__label {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.82rem;
+    }
+
+    .quote-total-foot__guests {
+      font-size: 0.84rem;
+      color: var(--on-dark-soft);
+    }
+
     .quote-figure-card__amount {
       font-family: var(--serif-en);
       font-weight: 500;
-      font-size: clamp(2.85rem, 6cqi, 4.9rem);
-      line-height: 1;
+      font-size: clamp(2.85rem, 5.4cqi, 4.4rem);
+      line-height: 0.96;
       letter-spacing: -0.025em;
       color: var(--on-dark);
       font-variant-numeric: lining-nums tabular-nums;
-      margin-block-start: 0.45rem;
+      margin: 0;
     }
 
-    .quote-schedule {
+    /* Optional Privileges Hairline Strip (Matches Brochure optionalEnhancements — Zero Boxy Button!) */
+    .vs-enh-strip {
+      margin-block-start: 2.2rem;
+      padding-block: 1.55rem;
+      border-block-start: 1px solid var(--line);
+      border-block-end: 1px solid var(--line);
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.25rem;
-      padding-block-start: 1.3rem;
-      border-block-start: 1px solid var(--line-dark);
+      grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
+      gap: 1rem 2.5rem;
+      align-items: start;
     }
 
-    .quote-schedule__label {
-      color: var(--gold-light);
-      font-size: 0.85rem;
-    }
-
-    .quote-schedule__val {
-      color: var(--on-dark);
-      font-size: 1.2rem;
-      font-weight: 600;
-      margin-block-start: 0.14rem;
-      font-variant-numeric: tabular-nums;
-    }
-
-    /* Touch-Sized Disclosure Button (min 48px height, full-width bordered, rotating chevron!) */
-    .quiet-details {
-      margin-block-start: 1.15rem;
-      font-size: 0.88rem;
-    }
-
-    .quiet-details summary {
-      list-style: none;
-      cursor: pointer;
-      color: var(--gold-light);
-      font-weight: 500;
-      min-block-size: 3.1rem;
-      padding: 0.72rem 1rem;
-      border: 1px solid rgba(227, 203, 148, 0.36);
-      background: rgba(4, 24, 18, 0.34);
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 0.75rem;
-      transition: background-color 200ms ease, border-color 200ms ease;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .quiet-details summary:hover {
-      background: rgba(227, 203, 148, 0.12);
-      border-color: var(--gold-light);
-    }
-
-    .quiet-details summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .touch-chev {
-      flex: none;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 260ms var(--ease-royal);
-    }
-
-    details[open] > summary .touch-chev {
-      transform: rotate(180deg);
-    }
-
-    .quiet-details__body {
-      margin-block-start: 0.85rem;
-      padding: 0.85rem 1rem;
-      border: 1px solid rgba(227, 203, 148, 0.2);
-      background: rgba(4, 24, 18, 0.25);
+    .vs-enh-strip__head {
       display: flex;
       flex-direction: column;
-      gap: 0.55rem;
-      color: var(--on-dark-muted);
+      gap: 0.25rem;
     }
 
-    .quiet-details__row {
+    .vs-enh-strip__title {
+      font-family: var(--font-h3);
+      font-size: 1.38rem;
+      font-weight: 500;
+      color: var(--forest);
+    }
+
+    .vs-enh-strip__list {
       display: flex;
+      flex-direction: column;
+    }
+
+    .vs-enh-row {
+      display: flex;
+      align-items: baseline;
       justify-content: space-between;
       gap: 1rem;
+      padding-block: 0.68rem;
+      border-block-end: 1px solid rgba(220, 207, 178, 0.65);
+      font-size: 0.93rem;
+      color: var(--ink);
+    }
+
+    .vs-enh-row:first-child {
+      padding-block-start: 0;
+    }
+
+    .vs-enh-row:last-child {
+      border-block-end: 0;
+      padding-block-end: 0;
+    }
+
+    .vs-enh-row__price {
+      color: var(--ochre);
+      font-weight: 600;
+      font-size: 0.86rem;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
     }
 
     .quote-comp-panel {
@@ -3759,11 +3908,6 @@
       border-block-end: 1px solid var(--gold);
     }
 
-    .vs-table thead th[data-opt-idx] {
-      cursor: pointer;
-      min-block-size: 2.75rem;
-    }
-
     .vs-table tbody th {
       color: var(--forest);
       font-weight: 600;
@@ -3778,65 +3922,226 @@
       background: rgba(198, 161, 91, 0.15);
     }
 
+    /* Architectural Luxury Ledger for Included & Quoted Separately (ZERO White Boxes, ZERO Word Bullets!) */
     .covers-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.45rem;
-      margin-block-start: 1.45rem;
+      gap: 2.25rem 3.5rem;
+      margin-block-start: 2.75rem;
     }
 
     .covers-panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      padding: 1.55rem 1.75rem;
+      background: transparent;
+      border: 0;
+      padding: 0;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.9rem;
+    }
+
+    .covers-panel__head {
+      padding-block-end: 0.72rem;
+      border-block-end: 1.5px solid var(--gold);
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+    }
+
+    .covers-panel--muted .covers-panel__head {
+      border-block-end-color: var(--line);
     }
 
     .covers-panel h3 {
-      font-size: 1.46rem;
+      font-family: var(--font-h3);
+      font-size: 1.52rem;
+      font-weight: 500;
       color: var(--forest);
     }
 
-    .covers-panel ul {
-      margin: 0;
-      padding-inline-start: 1.1rem;
-      display: flex;
-      flex-direction: column;
-      gap: 0.52rem;
-      color: var(--ink);
-      font-size: 0.93rem;
-    }
-
-    .terms-strip {
-      margin-block-start: 1.4rem;
-      padding-block-start: 1.2rem;
-      border-block-start: 1px solid var(--line);
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 0.95rem 2rem;
-      font-size: 0.87rem;
+    .covers-panel--muted h3 {
       color: var(--muted);
     }
 
-    .terms-strip summary {
+    .covers-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .covers-list li {
+      display: grid;
+      grid-template-columns: 1.15rem minmax(0, 1fr);
+      gap: 0.72rem;
+      align-items: start;
+      padding-block: 0.85rem;
+      border-block-end: 1px solid rgba(220, 207, 178, 0.65);
+      color: var(--ink);
+      font-size: 0.94rem;
+      line-height: 1.62;
+    }
+
+    .covers-list li:last-child {
+      border-block-end: 0;
+    }
+
+    .covers-list__mark {
+      margin-block-start: 0.28rem;
+      color: var(--ochre);
+      display: inline-flex;
+    }
+
+    .covers-panel--muted .covers-list li {
+      color: var(--muted);
+    }
+
+    .covers-panel--muted .covers-list__mark {
+      color: rgba(128, 96, 42, 0.55);
+    }
+
+    /* Payment Milestones Timeline + Borderless Italic Cancellation Schedule Table */
+    .vs-policy {
+      margin-block-start: 2.75rem;
+      padding-block-start: 2.35rem;
+      border-block-start: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 1.85rem;
+    }
+
+    .vs-milestones {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem 3rem;
+      position: relative;
+    }
+
+    .vs-milestone {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      padding-inline-start: 1.25rem;
+      border-inline-start: 1.5px solid var(--gold);
+    }
+
+    .vs-milestone__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .vs-milestone__pct {
+      font-family: var(--serif-en);
+      font-size: 2rem;
+      font-weight: 500;
+      line-height: 1;
+      color: var(--ochre);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .vs-milestone__amt {
+      font-family: var(--serif-en);
+      font-size: 1.55rem;
+      font-weight: 500;
+      color: var(--forest);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .vs-milestone__label {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--forest);
+    }
+
+    .vs-milestone__note {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .vs-cancel-disclosure {
+      border-block-start: 1px solid rgba(220, 207, 178, 0.65);
+      padding-block-start: 1.25rem;
+    }
+
+    .vs-cancel-disclosure summary {
       list-style: none;
       cursor: pointer;
-      color: var(--forest);
-      font-weight: 600;
-      min-block-size: 3rem;
-      padding: 0.65rem 1.15rem;
-      border: 1px solid rgba(198, 161, 91, 0.75);
-      background: var(--card);
       display: inline-flex;
       align-items: center;
-      justify-content: space-between;
-      gap: 0.65rem;
-      transition: border-color 200ms ease, background-color 200ms ease;
-      -webkit-tap-highlight-color: transparent;
+      gap: 0.55rem;
+      font-family: var(--serif-en);
+      font-size: 1.18rem;
+      font-style: italic;
+      color: var(--forest);
+      padding-block: 0.25rem;
+      border-block-end: 1px solid var(--gold);
+      transition: color 200ms ease, border-color 200ms ease;
+    }
+
+    .proposal-viewport[lang="ar"] .vs-cancel-disclosure summary {
+      font-family: var(--serif-ar);
+      font-style: normal;
+      font-size: 1.05rem;
+    }
+
+    .vs-cancel-disclosure summary:hover {
+      color: var(--ochre);
+    }
+
+    .vs-cancel-disclosure summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .vs-cancel-disclosure .touch-chev {
+      color: var(--ochre);
+      display: inline-flex;
+      transition: transform 260ms var(--ease-royal);
+    }
+
+    .vs-cancel-disclosure[open] .touch-chev {
+      transform: rotate(180deg);
+    }
+
+    .vs-cancel-table {
+      inline-size: 100%;
+      max-inline-size: 38rem;
+      border-collapse: collapse;
+      margin-block-start: 1.15rem;
+    }
+
+    .vs-cancel-table th,
+    .vs-cancel-table td {
+      padding: 0.65rem 0;
+      font-size: 0.89rem;
+      border-block-end: 1px solid rgba(220, 207, 178, 0.6);
+      text-align: start;
+    }
+
+    .vs-cancel-table th {
+      color: var(--muted);
+      font-weight: 400;
+    }
+
+    .vs-cancel-table td {
+      text-align: end;
+      color: var(--forest);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .vs-cancel-table tr:last-child th,
+    .vs-cancel-table tr:last-child td {
+      border-block-end: 0;
+    }
+
+    .vs-policy__validity {
+      margin-block-start: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .terms-strip summary:hover {
@@ -4360,6 +4665,50 @@
         scroll-snap-align: start;
       }
 
+      .stays-counter {
+        display: block;
+      }
+
+      /* Mobile Horizontal Peek Royal Arch Sanctuary Gallery with Depth Focus! */
+      .stays-grid {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 1.15rem;
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+        scroll-padding-inline: var(--gutter);
+        scrollbar-width: none;
+      }
+
+      .stays-grid::-webkit-scrollbar {
+        display: none;
+      }
+
+      .stay-card {
+        flex: 0 0 82%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        opacity: 0.72;
+        transform: scale(0.95);
+        transition: transform 380ms var(--ease-royal), opacity 380ms ease;
+      }
+
+      .stay-card.is-stay-active {
+        opacity: 1;
+        transform: scale(1);
+      }
+
+      .stays-dots {
+        display: flex;
+      }
+
+      .vs-enh-strip,
+      .vs-milestones {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
       .bro-st-inline-trigger {
         inline-size: 100%;
       }
@@ -4371,11 +4720,6 @@
 
       .bro-st-clasp.is-labeled .bro-st-clasp__label-wrap {
         max-inline-size: 185px;
-      }
-
-      .terms-strip details,
-      .terms-strip summary {
-        inline-size: 100%;
       }
 
       .fora-theater {
@@ -5238,7 +5582,20 @@
           currencyTag: "Official USD",
           depositPrefix: "To hold dates (30%)",
           breakdownLink: "Per-traveller breakdown & optional enhancements",
-          termsLink: "Cancellation & change terms",
+          termsLink: "Cancellation & change schedule",
+          ledgerCols: { guests: "Guests", perPerson: "Per person", amount: "Subtotal", adults: "3 Adults", children: "3 Children", totalLabel: "Journey total", guestsMeta: "All 6 guests · Official USD" },
+          enhTitle: "Optional privileges",
+          enhSub: "Arranged upon request",
+          paymentEyebrow: "Payment schedule",
+          depositNote: "Secures connecting suites, pool villas, domestic flights & private guides.",
+          balanceNote: "Due 30 days prior to arrival. Bookings within 30 days settle 100%.",
+          validityNote: "Proposal valid for 14 days · Official currency USD.",
+          cancelRows: [
+            ["More than 45 days before arrival", "15% + non-refundable flights"],
+            ["30 – 44 days before arrival", "30%"],
+            ["15 – 29 days before arrival", "50%"],
+            ["Less than 15 days before arrival", "100%"]
+          ],
           st: {
             claspKickerAlt: "Option 2 · VVIP",
             claspTitleAlt: "Compare +USD 7,800",
@@ -5473,7 +5830,20 @@
           currencyTag: "العملة الرسمية USD",
           depositPrefix: "لتثبيت المواعيد (30%)",
           breakdownLink: "تفصيل المسافرين والخيارات الإضافية",
-          termsLink: "سياسة التعديل والإلغاء",
+          termsLink: "جدول التعديل والإلغاء",
+          ledgerCols: { guests: "المسافرون", perPerson: "للفرد", amount: "المجموع", adults: "3 بالغين", children: "3 أطفال", totalLabel: "إجمالي الرحلة", guestsMeta: "جميع المسافرين الستة · USD" },
+          enhTitle: "امتيازات إضافية",
+          enhSub: "تُرتّب حسب الطلب",
+          paymentEyebrow: "جدول الدفعات",
+          depositNote: "تثبّت الأجنحة المتصلة والفلل والطيران الداخلي والمرشد الخاص.",
+          balanceNote: "يُسدَّد قبل الوصول بـ 30 يوماً. الحجوزات خلال 30 يوماً تُسدَّد 100%.",
+          validityNote: "العرض سارٍ لمدة 14 يوماً · العملة الرسمية USD.",
+          cancelRows: [
+            ["أكثر من 45 يوماً قبل الوصول", "15% + تذاكر غير مستردة"],
+            ["30 – 44 يوماً قبل الوصول", "30%"],
+            ["15 – 29 يوماً قبل الوصول", "50%"],
+            ["أقل من 15 يوماً قبل الوصول", "100%"]
+          ],
           st: {
             claspKickerAlt: "الخيار الثاني · VVIP",
             claspTitleAlt: "مقارنة +USD 7,800",
@@ -6174,15 +6544,20 @@
         quoteCard.classList.add("bro-st-just-swapped");
       }
 
+      const prevAdultsSub = prevOpt.perAdultMinor * doc.traveler.adults;
+      const adultsSub = opt.perAdultMinor * doc.traveler.adults;
+      const prevKidsSub = prevOpt.perChildMinor * doc.traveler.children;
+      const kidsSub = opt.perChildMinor * doc.traveler.children;
+
+      animatePriceValue(document.getElementById("price-adult-val"), prevOpt.perAdultMinor, opt.perAdultMinor, opt.currency);
+      animatePriceValue(document.getElementById("price-adult-sub"), prevAdultsSub, adultsSub, opt.currency);
+      animatePriceValue(document.getElementById("price-child-val"), prevOpt.perChildMinor, opt.perChildMinor, opt.currency);
+      animatePriceValue(document.getElementById("price-child-sub"), prevKidsSub, kidsSub, opt.currency);
       animatePriceValue(document.getElementById("price-total-val"), prevOpt.groupTotalAmountMinor, opt.groupTotalAmountMinor, opt.currency);
       animatePriceValue(document.getElementById("price-dep-val"), prevDep, dep, opt.currency);
       animatePriceValue(document.getElementById("price-bal-val"), prevBal, bal, opt.currency);
 
-      const adultEl = document.getElementById("price-adult-val");
-      const childEl = document.getElementById("price-child-val");
       const lblEl = document.getElementById("price-level-label");
-      if (adultEl) adultEl.innerHTML = money(opt.perAdultMinor, opt.currency);
-      if (childEl) childEl.innerHTML = money(opt.perChildMinor, opt.currency);
       if (lblEl) lblEl.textContent = `${opt.label} · ${doc.ui.journeyTotalLabel}`;
 
       // Update In-Place Swapped Banner & Inline Side Touch Trigger
@@ -6619,36 +6994,43 @@
           </div>
         </section>
 
-        <!-- BAND 6: Along the Route Stays (#F0E8D6 Sand) -->
-        <section id="stays" class="band band--sand">
-          <div class="mashrabiya-light" aria-hidden="true"></div>
+        <!-- BAND 6: Royal Arched Sanctuary Showcase (#062A20 Night Emerald + Mobile Peek Gallery) -->
+        <section id="stays" class="band band--dark is-dark">
+          <div class="mashrabiya-edges" aria-hidden="true"></div>
           <div class="wrap">
-            <div class="section-head" data-reveal="up">
-              ${SHAMSA_DIVIDER_HTML}
-              <p class="eyebrow">${esc(doc.stays.eyebrow)}</p>
-              <h2 class="section-title">${splitHeadline(doc.stays.title)}</h2>
+            <div class="stays-head">
+              <div class="section-head" data-reveal="up">
+                ${SHAMSA_DIVIDER_HTML}
+                <p class="eyebrow">${esc(doc.stays.eyebrow)}</p>
+                <h2 class="section-title">${splitHeadline(doc.stays.title)}</h2>
+              </div>
+              <p class="stays-counter" id="stays-counter" aria-live="polite">01 / ${String(doc.stays.hotels.length).padStart(2, "0")}</p>
             </div>
 
-            <div class="stays-grid" data-field="/stays/hotels">
+            <div class="stays-grid" id="stays-grid" data-field="/stays/hotels">
               ${doc.stays.hotels.map((h, i) => `
-                <article class="stay-card" data-reveal="up" style="--d: ${(i % 2) * 110}ms;" data-field="/stays/hotels/${i}">
-                  <div class="stay-card__media">
+                <article class="stay-card ${i === 0 ? "is-stay-active" : ""}" data-stay-idx="${i}" data-reveal="up" style="--d: ${(i % 2) * 110}ms;" data-field="/stays/hotels/${i}">
+                  <div class="stay-card__arch">
                     <img src="${esc(h.image)}" alt="${esc(h.name)}" loading="lazy" />
-                    ${h.illus ? `<span class="illus-tag">${esc(doc.ui.illusBadge)}</span>` : ""}
+                    <span class="stay-card__badge">${esc(h.eyebrow)}</span>
+                    ${h.illus ? `<span class="stay-card__illus">${esc(doc.ui.illusBadge)}</span>` : ""}
+                    <div class="stay-card__overlay">
+                      <h3 class="stay-card__name">${esc(h.name)}</h3>
+                      <p class="stay-card__room">${esc(h.roomType)}</p>
+                    </div>
                   </div>
-                  <div class="stay-card__body">
-                    <p class="eyebrow">${esc(h.eyebrow)}</p>
-                    <h3 class="stay-card__name">${esc(h.name)}</h3>
-                    <p class="stay-card__room">${esc(h.roomType)}</p>
-                    <p class="stay-card__desc">${esc(h.intro)}</p>
-                  </div>
+                  <p class="stay-card__desc">${esc(h.intro)}</p>
                 </article>
               `).join("")}
+            </div>
+
+            <div class="stays-dots" id="stays-dots" aria-hidden="true">
+              ${doc.stays.hotels.map((_, i) => `<span class="stays-dot ${i === 0 ? "is-active" : ""}" data-stay-dot="${i}"></span>`).join("")}
             </div>
           </div>
         </section>
 
-        <!-- BAND 7: Clean Single-Option Quotation + Exact Brochure Side Touch Folio Trigger (#F8F4EA Paper) -->
+        <!-- BAND 7: Open Brochure Investment Ledger + Architectural Inclusions + Payment Milestones (#F8F4EA Paper) -->
         <section id="pricing" class="band band--paper">
           <div class="wrap">
             <div class="quote-top">
@@ -6659,7 +7041,7 @@
                 <p class="section-lede" data-field="/pricing/description">${esc(doc.pricing.description)}</p>
               </div>
 
-              <!-- Side Touch Atelier Trigger (Zero 2-Tab Bar — Opens Edge-Anchored Architectural Folio!) -->
+              <!-- Side Touch Atelier Trigger (Opens Edge-Anchored Architectural Folio) -->
               <button type="button" class="bro-st-inline-trigger" id="bro-st-inline-trigger" data-reveal="end">
                 <span class="bro-st-inline-trigger__meta">
                   <span class="bro-st-inline-trigger__kicker">${esc(doc.ui.st.inlineKicker)}</span>
@@ -6678,6 +7060,7 @@
             </div>
 
             <div class="quote-summary-grid">
+              <!-- Open Brochure Per-Person Ledger -> Journey Total (ZERO Boxy Buttons, ZERO Early Deposit Pressure!) -->
               <div class="quote-figure-card is-dark ${state.selectedOptIdx === 1 ? "is-vvip" : ""}" id="quote-figure-card" data-reveal="start" data-field="/pricing/options/${state.selectedOptIdx}">
                 <div class="quote-figure-card__mash" aria-hidden="true"></div>
                 <div>
@@ -6685,36 +7068,36 @@
                     <span class="eyebrow" id="price-level-label">${esc(opt.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
                     <span class="eyebrow" data-field="/pricing/options/${state.selectedOptIdx}/currency">${esc(doc.ui.currencyTag)}</span>
                   </div>
-                  <p class="quote-figure-card__amount" id="price-total-val" data-field="/pricing/options/${state.selectedOptIdx}/groupTotalAmountMinor">${money(opt.groupTotalAmountMinor, opt.currency)}</p>
+
+                  <table class="vs-ledger-table" aria-label="Per-traveller breakdown">
+                    <thead>
+                      <tr>
+                        <th scope="col">${esc(doc.ui.ledgerCols.guests)}</th>
+                        <th scope="col" class="is-num">${esc(doc.ui.ledgerCols.perPerson)}</th>
+                        <th scope="col" class="is-num">${esc(doc.ui.ledgerCols.amount)}</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      <tr>
+                        <th scope="row">${esc(doc.ui.ledgerCols.adults)}</th>
+                        <td class="is-num" id="price-adult-val">${money(opt.perAdultMinor, opt.currency)}</td>
+                        <td class="is-num is-sub" id="price-adult-sub">${money(opt.perAdultMinor * doc.traveler.adults, opt.currency)}</td>
+                      </tr>
+                      <tr>
+                        <th scope="row">${esc(doc.ui.ledgerCols.children)}</th>
+                        <td class="is-num" id="price-child-val">${money(opt.perChildMinor, opt.currency)}</td>
+                        <td class="is-num is-sub" id="price-child-sub">${money(opt.perChildMinor * doc.traveler.children, opt.currency)}</td>
+                      </tr>
+                    </tbody>
+                  </table>
                 </div>
 
-                <div>
-                  <div class="quote-schedule" data-field="/bookingTermNumbers">
-                    <div>
-                      <p class="quote-schedule__label">${esc(doc.ui.depositPrefix)}</p>
-                      <p class="quote-schedule__val" id="price-dep-val">${money(depMinor, opt.currency)}</p>
-                    </div>
-                    <div>
-                      <p class="quote-schedule__label">${esc(doc.pricing.balanceLabel)}</p>
-                      <p class="quote-schedule__val" id="price-bal-val">${money(balMinor, opt.currency)}</p>
-                    </div>
+                <div class="quote-total-foot">
+                  <div class="quote-total-foot__meta">
+                    <span class="quote-total-foot__label">${esc(doc.ui.ledgerCols.totalLabel)}</span>
+                    <span class="quote-total-foot__guests">${esc(doc.ui.ledgerCols.guestsMeta)}</span>
                   </div>
-
-                  <details class="quiet-details" data-field="/optionalEnhancements">
-                    <summary>
-                      <span>${esc(doc.ui.breakdownLink)}</span>
-                      <span class="touch-chev" aria-hidden="true">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
-                      </span>
-                    </summary>
-                    <div class="quiet-details__body">
-                      <div class="quiet-details__row"><span>Adults ×3</span><span id="price-adult-val">${money(opt.perAdultMinor, opt.currency)}</span></div>
-                      <div class="quiet-details__row"><span>Children ×3</span><span id="price-child-val">${money(opt.perChildMinor, opt.currency)}</span></div>
-                      ${doc.pricing.optionalEnhancements.map((e) => `
-                        <div class="quiet-details__row"><span>+ ${esc(e.title)}</span><span style="color: var(--gold-light);">${esc(e.price)}</span></div>
-                      `).join("")}
-                    </div>
-                  </details>
+                  <p class="quote-figure-card__amount" id="price-total-val" data-field="/pricing/options/${state.selectedOptIdx}/groupTotalAmountMinor">${money(opt.groupTotalAmountMinor, opt.currency)}</p>
                 </div>
               </div>
 
@@ -6740,48 +7123,97 @@
               </div>
             </div>
 
-            <div class="covers-grid" data-field="/content/sections/inclusions_exclusions">
-              <div class="covers-panel" data-reveal="up">
-                <h3>${esc(doc.pricing.includedTitle)}</h3>
-                <ul>${doc.pricing.included.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+            <!-- Optional Privileges Hairline Strip (Matches Brochure optionalEnhancements) -->
+            <div class="vs-enh-strip" data-reveal="up" data-field="/optionalEnhancements">
+              <div class="vs-enh-strip__head">
+                <p class="eyebrow">${esc(doc.ui.enhSub)}</p>
+                <h3 class="vs-enh-strip__title">${esc(doc.ui.enhTitle)}</h3>
               </div>
-              <div class="covers-panel" data-reveal="up" style="--d: 100ms;">
-                <h3>${esc(doc.pricing.excludedTitle)}</h3>
-                <ul>${doc.pricing.excluded.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+              <div class="vs-enh-strip__list">
+                ${doc.pricing.optionalEnhancements.map((e) => `
+                  <div class="vs-enh-row">
+                    <span>${esc(e.title)}</span>
+                    <span class="vs-enh-row__price"><bdi dir="ltr">${esc(e.price)}</bdi></span>
+                  </div>
+                `).join("")}
               </div>
             </div>
 
-            <div class="terms-strip" data-field="/content/sections/booking_terms">
-              <p>${esc(doc.pricing.termsShort)}</p>
-              <details>
+            <!-- Architectural Editorial Ledger for Included & Quoted Separately (Zero Boxes, Zero Word Bullets) -->
+            <div class="covers-grid" data-field="/content/sections/inclusions_exclusions">
+              <div class="covers-panel" data-reveal="up">
+                <div class="covers-panel__head">
+                  <h3>${esc(doc.pricing.includedTitle)}</h3>
+                </div>
+                <ul class="covers-list">
+                  ${doc.pricing.included.map((x) => `
+                    <li>
+                      <span class="covers-list__mark" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>
+                      </span>
+                      <span>${esc(x)}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+              <div class="covers-panel covers-panel--muted" data-reveal="up" style="--d: 100ms;">
+                <div class="covers-panel__head">
+                  <h3>${esc(doc.pricing.excludedTitle)}</h3>
+                </div>
+                <ul class="covers-list">
+                  ${doc.pricing.excluded.map((x) => `
+                    <li>
+                      <span class="covers-list__mark" aria-hidden="true">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14"/></svg>
+                      </span>
+                      <span>${esc(x)}</span>
+                    </li>
+                  `).join("")}
+                </ul>
+              </div>
+            </div>
+
+            <!-- Calm 2-Step Payment Milestones + Borderless Italic Cancellation Schedule Table -->
+            <div class="vs-policy" data-reveal="up" data-field="/content/sections/booking_terms">
+              <p class="eyebrow">${esc(doc.ui.paymentEyebrow)}</p>
+              <div class="vs-milestones" data-field="/bookingTermNumbers">
+                <div class="vs-milestone">
+                  <div class="vs-milestone__top">
+                    <span class="vs-milestone__pct">${doc.pricing.depositPercent}%</span>
+                    <span class="vs-milestone__amt" id="price-dep-val">${money(depMinor, opt.currency)}</span>
+                  </div>
+                  <p class="vs-milestone__label">${esc(doc.ui.depositPrefix)}</p>
+                  <p class="vs-milestone__note">${esc(doc.ui.depositNote)}</p>
+                </div>
+                <div class="vs-milestone">
+                  <div class="vs-milestone__top">
+                    <span class="vs-milestone__pct">${100 - doc.pricing.depositPercent}%</span>
+                    <span class="vs-milestone__amt" id="price-bal-val">${money(balMinor, opt.currency)}</span>
+                  </div>
+                  <p class="vs-milestone__label">${esc(doc.pricing.balanceLabel)}</p>
+                  <p class="vs-milestone__note">${esc(doc.ui.balanceNote)}</p>
+                </div>
+              </div>
+
+              <details class="vs-cancel-disclosure">
                 <summary>
                   <span>${esc(doc.ui.termsLink)}</span>
                   <span class="touch-chev" aria-hidden="true">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
                   </span>
                 </summary>
-                <div class="terms-strip__body">
-                  ${doc.pricing.termsFull.map((t) => `<p>${esc(t)}</p>`).join("")}
-                </div>
+                <table class="vs-cancel-table">
+                  <tbody>
+                    ${doc.ui.cancelRows.map((r) => `
+                      <tr>
+                        <th scope="row">${esc(r[0])}</th>
+                        <td><bdi dir="ltr">${esc(r[1])}</bdi></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+                <p class="vs-policy__validity">${esc(doc.ui.validityNote)}</p>
               </details>
-            </div>
-
-            <!-- Official Diplomatic Licence Certificate with 4 Authentic Khatam Brass Corners -->
-            <div class="licence-frame" data-reveal="scale" data-field="/narrative/footerText">
-              <span class="licence-corner licence-corner--tl">${KHATAM_CORNER_SVG}</span>
-              <span class="licence-corner licence-corner--tr">${KHATAM_CORNER_SVG}</span>
-              <span class="licence-corner licence-corner--bl">${KHATAM_CORNER_SVG}</span>
-              <span class="licence-corner licence-corner--br">${KHATAM_CORNER_SVG}</span>
-              <div class="licence-frame__inner">
-                <div>
-                  <h3 class="licence-frame__title">${esc(doc.narrative.licenceTitle)}</h3>
-                  <p class="licence-frame__code"><bdi dir="ltr">${esc(doc.narrative.licenceCode)}</bdi></p>
-                </div>
-                <div class="licence-frame__meta">
-                  <p>${esc(doc.narrative.licenceMeta1)}</p>
-                  <p>${esc(doc.narrative.licenceMeta2)}</p>
-                </div>
-              </div>
             </div>
           </div>
         </section>
@@ -6900,9 +7332,43 @@
       setupRevealObserver();
       setupSealObserver();
       initForaItineraryScroll(doc);
+      initStaysGallery();
       initSideTouchFolio(doc);
       initVoiceLetter(doc);
       mountBrochureMap(doc);
+    }
+
+    /* Mobile Peek Sanctuary Gallery Depth Focus & Counter Sync */
+    function initStaysGallery() {
+      const grid = document.getElementById("stays-grid");
+      const counter = document.getElementById("stays-counter");
+      if (!grid) return;
+      const cards = Array.from(grid.querySelectorAll("[data-stay-idx]"));
+      const dots = Array.from(document.querySelectorAll("[data-stay-dot]"));
+      if (!cards.length) return;
+
+      let raf = 0;
+      const sync = () => {
+        raf = 0;
+        const gRect = grid.getBoundingClientRect();
+        const center = gRect.left + gRect.width * 0.46;
+        let bestIdx = 0;
+        let bestDist = Infinity;
+        cards.forEach((c, i) => {
+          const r = c.getBoundingClientRect();
+          const d = Math.abs((r.left + r.width * 0.5) - center);
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        });
+        cards.forEach((c, i) => c.classList.toggle("is-stay-active", i === bestIdx));
+        dots.forEach((d, i) => d.classList.toggle("is-active", i === bestIdx));
+        if (counter) {
+          counter.textContent = `${String(bestIdx + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
+        }
+      };
+
+      grid.addEventListener("scroll", () => {
+        if (!raf) raf = requestAnimationFrame(sync);
+      }, { passive: true });
     }
 
     /* Exact Brochure Side Touch Architectural Folio Controller (Plan 135g) */
