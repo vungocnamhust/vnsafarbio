@@ -2580,83 +2580,138 @@
       letter-spacing: 0;
     }
 
-    .fora-chapter__beats {
+    /* Exact Brochure Day Narrative (ItineraryDay.tsx + itinerary.css):
+       Two clean flowing paragraphs (no First/Later labels, no left bar) -> Highlights ledger -> Overnight & Meals row */
+    .fora-chapter__story {
       display: flex;
       flex-direction: column;
-      gap: 1.25rem;
-      padding-inline-start: 1.25rem;
-      border-inline-start: 1.5px solid rgba(198, 161, 91, 0.46);
+      gap: 0.95rem;
     }
 
-    .fora-beat:nth-child(1) {
-      transform: translate3d(0, calc(var(--p, 0) * 34px), 0);
+    .bro-day__paragraph {
+      color: var(--ink);
+      font-size: 0.99rem;
+      line-height: 1.74;
+      margin: 0;
+    }
+
+    .bro-day__paragraph:nth-child(1) {
+      transform: translate3d(0, calc(var(--p, 0) * 30px), 0);
       opacity: calc(0.28 + var(--focus, 1) * 0.72);
       will-change: transform, opacity;
     }
 
-    .fora-beat:nth-child(2) {
-      transform: translate3d(0, calc(var(--p, 0) * 46px), 0);
+    .bro-day__paragraph:nth-child(2) {
+      transform: translate3d(0, calc(var(--p, 0) * 40px), 0);
       opacity: calc(0.24 + var(--focus, 1) * 0.76);
       will-change: transform, opacity;
     }
 
-    .fora-beat__label {
-      font-size: 0.72rem;
+    .bro-day__ledger {
+      margin-block-start: 0.35rem;
+      transform: translate3d(0, calc(var(--p, 0) * 48px), 0);
+      opacity: calc(0.24 + var(--focus, 1) * 0.76);
+      will-change: transform, opacity;
+    }
+
+    .bro-day__highlights-label {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-size: 0.7rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--ochre);
-      margin-block-end: 0.32rem;
+      color: var(--forest);
     }
 
-    .proposal-viewport[lang="ar"] .fora-beat__label {
+    .proposal-viewport[lang="ar"] .bro-day__highlights-label {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
 
-    .fora-beat__text {
+    .bro-day__highlights-label::before {
+      content: "";
+      inline-size: 1.15rem;
+      block-size: 1px;
+      background: rgba(198, 161, 91, 0.75);
+      flex: none;
+    }
+
+    .bro-day__highlights-label::after {
+      content: "";
+      flex: 1;
+      block-size: 1px;
+      background: rgba(198, 161, 91, 0.75);
+    }
+
+    .bro-day__highlights {
+      display: grid;
+      gap: 0.58rem;
+      margin: 0;
+      padding: 0.85rem 0 0.25rem;
+      list-style: none;
+    }
+
+    .bro-day__highlight {
+      display: grid;
+      grid-template-columns: 1.25rem minmax(0, 1fr);
+      align-items: baseline;
+      font-size: 0.93rem;
+      line-height: 1.55;
       color: var(--ink);
-      font-size: 0.99rem;
-      line-height: 1.72;
     }
 
-    .fora-chapter__meta {
+    .bro-day__highlight-mark {
+      color: var(--gold);
+      transform: translateY(-1px);
+    }
+
+    .bro-day__facts {
       display: flex;
-      flex-direction: column;
-      gap: 0.55rem;
-      padding-block-start: 1.25rem;
+      flex-wrap: wrap;
+      gap: 0.65rem 1.5rem;
+      margin: 0.25rem 0 0;
+      padding: 1rem 0 0;
       border-block-start: 1px solid var(--line);
-      transform: translate3d(0, calc(var(--p, 0) * 56px), 0);
+      list-style: none;
+      transform: translate3d(0, calc(var(--p, 0) * 54px), 0);
       opacity: calc(0.24 + var(--focus, 1) * 0.76);
       will-change: transform, opacity;
     }
 
-    .fora-meta-row {
+    .bro-day__fact {
       display: flex;
-      align-items: center;
-      gap: 0.58rem;
-      font-size: 0.87rem;
-      line-height: 1.45;
+      align-items: baseline;
+      gap: 0.45rem;
+      font-size: 0.86rem;
+      line-height: 1.48;
+    }
+
+    .bro-day__fact-icon {
+      flex: none;
+      color: var(--gold);
+      transform: translateY(2px);
+    }
+
+    .bro-day__fact-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: var(--muted);
     }
 
-    .fora-meta-row--stay {
+    .proposal-viewport[lang="ar"] .bro-day__fact-label {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.8rem;
+    }
+
+    .bro-day__fact-value {
       color: var(--forest);
-      font-weight: 600;
-    }
-
-    .fora-meta-row--halal {
-      color: var(--ok);
       font-weight: 500;
-    }
-
-    .status-dot {
-      inline-size: 0.48rem;
-      block-size: 0.48rem;
-      border-radius: 50%;
-      background: var(--ok);
-      flex: none;
     }
 
     .fora-chapter__print-img {
@@ -5311,73 +5366,103 @@
           ledgerLead: "Scroll gently through each day’s rhythm, private stay, and verified halal table — every timing still bends around your family.",
           days: [
             {
-              day: "Day 1", date: "25 Mar", title: "Arrive in Hanoi and settle into connecting suites", overnight: "Overnight · Pullman Hanoi",
-              firstPart: "Your host meets you at the arrival gate with your family name while luggage is collected and loaded into your waiting vehicle, child seats already fitted.",
-              laterPart: "Check in directly to two connecting executive suites. Rest unhurriedly after the flight; halal dinner can be served privately in your suite or in a screened family room nearby.",
-              halal: "Halal-arranged Indian dinner · Private family room or in-suite",
+              day: "Day 1", date: "25 Mar", title: "Hanoi, on arrival", overnight: "Pullman Hanoi",
+              description: [
+                "You land in Hanoi to a personal welcome at the arrival gate, with luggage collected and loaded into your waiting private car while the city slows to your pace.",
+                "The rest of the afternoon is left entirely open to settle into your connecting suites, rest after the flight, and let Hanoi begin quietly."
+              ],
+              activities: [],
+              halal: "Dinner · Private family room or in-suite",
               img: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false
             },
             {
-              day: "Day 2", date: "26 Mar", title: "Hanoi’s Old Quarter, Al-Noor Mosque and water puppets", overnight: "Overnight · Pullman Hanoi",
-              firstPart: "A gentle morning ride through the shaded Old Quarter by private cyclo, timed early so grandmother enjoys the cool air without walking far.",
-              laterPart: "Friday prayer at Al-Noor Mosque followed by a curated halal lunch. After a quiet hotel rest hour for Asr, the children enjoy the water puppet show before dinner by West Lake.",
-              halal: "Halal-arranged lunch & West Lake family dinner · Alcohol not served",
+              day: "Day 2", date: "26 Mar", title: "The Old Quarter, Al-Noor Mosque and water puppets", overnight: "Pullman Hanoi",
+              description: [
+                "Slip through the shaded lanes of the Old Quarter by private cyclo while the morning air is still cool, taking in century-old guild streets without long stretches on foot. Midday brings you to Al-Noor Mosque for Friday prayer.",
+                "After a quiet afternoon pause back at the hotel for Asr and rest, the early evening opens with Hanoi’s traditional water puppet theatre before a gentle stroll along West Lake."
+              ],
+              activities: ["Private Old Quarter cyclo ride", "Friday prayer at Al-Noor Mosque", "Traditional water puppet theatre", "Evening walk along West Lake"],
+              halal: "Breakfast, Lunch, Dinner · Halal-arranged, alcohol-free",
               img: "./vietnam-safar-mockup-assets/stop-hanoi.webp", illus: false
             },
             {
-              day: "Day 3", date: "27 Mar", title: "Private motorway to Ha Long Bay, then your yacht", overnight: "Overnight · Ambassador Signature Cruise",
-              firstPart: "Leave Hanoi after a slow breakfast on the 2.5-hour expressway to the bay, arriving straight at the private boarding lounge with luggage handled for you.",
-              laterPart: "Cruise through quiet limestone islands from your balcony suites (or private full-charter yacht in VVIP). Your own family table is set on deck, with alcohol removed from suites and dining.",
-              halal: "Dedicated onboard halal chef · Separate pans & verified ingredients",
+              day: "Day 3", date: "27 Mar", title: "East to Ha Long Bay, and onto the water", overnight: "Ambassador Signature Cruise",
+              description: [
+                "Leave Hanoi behind on a smooth private motorway drive to the coast, stepping straight through the private boarding lounge onto your limestone-bay cruise as luggage follows aboard.",
+                "The afternoon drifts past quiet karst islands and hidden coves, with private balcony views and an unhurried family evening on deck as dusk settles over the water."
+              ],
+              activities: ["Overnight cruise through Ha Long Bay", "Limestone cave & quiet cove visit", "Sunset on the private deck"],
+              halal: "Breakfast, Lunch, Dinner · Dedicated onboard chef, separate cookware",
               img: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false
             },
             {
-              day: "Day 4", date: "28 Mar", title: "Morning on the bay, then south to your beach pool villa", overnight: "Overnight · Hyatt Regency Danang · 3BR Pool Villa",
-              firstPart: "Unhurried morning light on the water before returning to shore and transferring smoothly to Hanoi airport for your short 1h 20m flight to Da Nang.",
-              laterPart: "Check straight into your walled three-bedroom beachfront pool villa — ground-floor suite ready for grandmother — followed by a calm first evening by the sea.",
-              halal: "Middle Eastern grill dinner · Verified halal meat, supplier shown",
+              day: "Day 4", date: "28 Mar", title: "Morning light on the bay, then south to the coast", overnight: "Hyatt Regency Danang · 3BR Pool Villa",
+              description: [
+                "Wake to pale morning light over calm water before gliding back to shore and transferring directly to Hanoi airport for the short flight south to Da Nang.",
+                "From the terminal, a coastal drive brings you straight to your walled beachfront pool villa, leaving the evening free for the sea breeze and the first quiet swim."
+              ],
+              activities: ["Final morning cruise on Ha Long Bay"],
+              halal: "Breakfast, Dinner · Verified halal grill",
               img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", illus: false
             },
             {
-              day: "Day 5", date: "29 Mar", title: "Early Golden Bridge cable car and a quiet villa afternoon", overnight: "Overnight · Hyatt Regency Danang · 3BR Pool Villa",
-              firstPart: "Ascend early by private-cabin cable car into the cool mountain air of Ba Na Hills so your family walks the Golden Bridge before the crowds arrive.",
-              laterPart: "Return to your villa before midday heat for Dhuhr, private halal lunch, and a full unhurried afternoon in your walled pool.",
-              halal: "Pre-arranged halal city lunch & family grill dinner",
+              day: "Day 5", date: "29 Mar", title: "Cool mountain air at the Golden Bridge", overnight: "Hyatt Regency Danang · 3BR Pool Villa",
+              description: [
+                "Ascend early in a private cable-car cabin into the cool mist of Ba Na Hills, walking the curved span of the Golden Bridge before the midday crowds arrive.",
+                "You descend before the afternoon heat builds, returning to the stillness of your walled garden pool for Dhuhr, unhurried family time, and a slow evening by the ocean."
+              ],
+              activities: ["Private-cabin Ba Na Hills cable car", "Early walk across the Golden Bridge"],
+              halal: "Breakfast, Lunch, Dinner · Pre-arranged halal dining",
               img: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: true
             },
             {
-              day: "Day 6", date: "30 Mar", title: "Slow beach morning and Hoi An lanterns after Maghrib", overnight: "Overnight · Hyatt Regency Danang · 3BR Pool Villa",
-              firstPart: "Nothing scheduled in the morning — private pool, white sand, and slow family breakfast inside your villa.",
-              laterPart: "Late afternoon drive into Hoi An as the temperature drops, strolling the lantern-lit riverside after Maghrib with a private family table waiting.",
-              halal: "Halal-arranged family dinner in Hoi An · Reserved quiet seating",
+              day: "Day 6", date: "30 Mar", title: "A free beach morning, then Hoi An by lantern light", overnight: "Hyatt Regency Danang · 3BR Pool Villa",
+              description: [
+                "Nothing is scheduled before late afternoon — the morning belongs to the white sand, your private pool, and an unhurried pace inside the villa.",
+                "Once the sun softens, a short coastal drive brings you into Hoi An’s heritage quarter as silk lanterns light the riverfront after Maghrib."
+              ],
+              activities: ["Evening walk through Hoi An Ancient Town", "Lantern-lit riverside after Maghrib"],
+              halal: "Breakfast, Dinner · Reserved quiet family table in Hoi An",
               img: "./assets/quang-nam/hoian2.jpg", illus: false
             },
             {
-              day: "Day 7", date: "31 Mar", title: "Direct island flight to your Phu Quoc beachfront sanctuary", overnight: "Overnight · Phu Quoc Oceanfront 3BR Pool Villa",
-              firstPart: "Direct flight from Da Nang to Phu Quoc island with airport welcome straight to your private oceanfront villa.",
-              laterPart: "Swim in your secluded garden pool, watch sunset from the terrace, and enjoy freshly caught island seafood prepared inside your villa — completely alcohol-free.",
-              halal: "Private villa seafood dinner · Fresh oil, zero alcohol in villa",
+              day: "Day 7", date: "31 Mar", title: "South to Phu Quoc’s quiet shore", overnight: "Phu Quoc Oceanfront 3BR Pool Villa",
+              description: [
+                "A direct morning flight carries you from Da Nang to Phu Quoc island, where your private driver waits at arrivals for the short transfer to your oceanfront sanctuary.",
+                "Spend the afternoon swimming in complete privacy behind garden walls, watching the horizon turn gold from your terrace."
+              ],
+              activities: ["Private beachfront & garden pool afternoon"],
+              halal: "Breakfast, Dinner · Fresh island seafood served in-villa",
               img: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", illus: false
             },
             {
-              day: "Day 8", date: "1 Apr", title: "Over-sea cable car to Hon Thom and sunset at Kiss Bridge", overnight: "Overnight · Phu Quoc Oceanfront 3BR Pool Villa",
-              firstPart: "Glide above turquoise coral water on the world’s longest over-sea cable car for a fun family morning at the waterpark and beach.",
-              laterPart: "Return to your villa for Dhuhr, Asr, and rest, then head out late afternoon for golden-hour family photos at Kiss Bridge.",
-              halal: "Fresh seafood lunch & halal-arranged island family dinner",
+              day: "Day 8", date: "1 Apr", title: "Over turquoise water to Hon Thom and Kiss Bridge", overnight: "Phu Quoc Oceanfront 3BR Pool Villa",
+              description: [
+                "Glide high above fishing boats and coral reefs on the world’s longest over-sea cable car to Hon Thom, spending a lively morning by the waterpark and sheltered beach.",
+                "Return to the villa through midday for Dhuhr, Asr, and rest, heading back out at golden hour for calm sunset photographs along Kiss Bridge."
+              ],
+              activities: ["Hon Thom over-sea cable car", "Aquatopia waterpark & beach morning", "Golden-hour walk at Kiss Bridge"],
+              halal: "Breakfast, Lunch, Dinner · Fresh seafood & halal-arranged dining",
               img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", illus: false
             },
             {
-              day: "Day 9", date: "2 Apr", title: "Vinpearl Safari by private electric buggy and farewell feast", overnight: "Overnight · Phu Quoc Oceanfront 3BR Pool Villa",
-              firstPart: "Explore Vinpearl Safari in a private electric buggy — giraffe feeding for the children with zero long walks in the sun for grandmother.",
-              laterPart: "Your final afternoon belongs to the sea and pool, closing with a private farewell seafood feast served inside your villa.",
-              halal: "Private villa farewell seafood feast · Prepared to your timing",
+              day: "Day 9", date: "2 Apr", title: "Vinpearl Safari by private buggy and a final evening by the sea", overnight: "Phu Quoc Oceanfront 3BR Pool Villa",
+              description: [
+                "Explore Vinpearl Safari in a private electric buggy — feeding giraffes up close and moving through the reserve shaded from the sun without long walks.",
+                "Your last afternoon stays unscheduled between the sea and your pool, closing the journey with a quiet family evening back at the villa."
+              ],
+              activities: ["Vinpearl Safari by private electric buggy", "Giraffe feeding experience"],
+              halal: "Breakfast, Dinner · Private farewell seafood feast in-villa",
               img: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true
             },
             {
-              day: "Day 10", date: "3 Apr", title: "Unhurried breakfast and escorted departure home", overnight: "Departure · Phu Quoc Airport",
-              firstPart: "A quiet final breakfast at your villa with late check-out arranged around your flight time.",
-              laterPart: "Your private driver and host escort your family all the way to check-in at Phu Quoc airport.",
-              halal: "Private villa breakfast",
+              day: "Day 10", date: "3 Apr", title: "Slow morning, and the flight home", overnight: "Departure · Phu Quoc Airport",
+              description: [
+                "The final morning stays unhurried at the villa, with late check-out arranged around your departure time so bags are packed without rush.",
+                "Your private driver and host escort you to Phu Quoc airport and stay with your family through check-in."
+              ],
+              activities: [],
+              halal: "Breakfast · Served privately in-villa",
               img: "./assets/hotels/quang-nam/hoiana-resort/interior/interior_1.jpg", illus: true
             }
           ]
@@ -5467,8 +5552,9 @@
           expertEyebrow: "Your host in Vietnam",
           expandAll: "Expand all",
           collapseAll: "Collapse all",
-          firstPartLabel: "First part of the day",
-          laterPartLabel: "Later in the day",
+          firstPartLabel: "Highlights",
+          overnightLabel: "Overnight",
+          mealsLabel: "Meals",
           illusBadge: "Illustrative image",
           journeyTotalLabel: "Whole family · 9 nights for six",
           currencyTag: "Official USD",
@@ -5635,16 +5721,106 @@
           ledgerTitle: "تفاصيل الرحلة | يوماً بيوم",
           ledgerLead: "تصفّحوا إيقاع كل يوم وإقامتكم الخاصة وترتيبات الطعام الحلال — كل توقيت يبقى مرناً حول رحلتكم وصلاتكم.",
           days: [
-            { day: "اليوم 1", date: "25 مارس", title: "الوصول إلى هانوي والاستقرار في الأجنحة المتصلة", overnight: "المبيت · بولمان هانوي", firstPart: "يستقبلكم مضيفنا عند بوابة الوصول باسم العائلة بينما تُحمل الأمتعة إلى سيارتكم الخاصة ومقاعد الأطفال مثبّتة مسبقاً.", laterPart: "تسجيل دخول مباشر إلى جناحين تنفيذيين متصلين، مع راحة هادئة وعشاء حلال في الجناح أو في غرفة عائلية خاصة.", halal: "عشاء هندي معتمد حلال · غرفة عائلية خاصة أو في الجناح", img: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false },
-            { day: "اليوم 2", date: "26 مارس", title: "الحي القديم بالسيكلو ومسجد النور ودمى الماء", overnight: "المبيت · بولمان هانوي", firstPart: "جولة صباحية لطيفة في شوارع الحي القديم المظللة بسيكلو خاص في وقت مبكر يريح الجدة.", laterPart: "صلاة الجمعة في مسجد النور يليها غداء حلال مرتّب مسبقاً، ثم ساعة راحة لصلاة العصر وعرض دمى الماء للأطفال قبل العشاء.", halal: "غداء حلال مرتّب وعشاء عائلي مطلّ على البحيرة · دون كحول", img: "./vietnam-safar-mockup-assets/stop-hanoi.webp", illus: false },
-            { day: "اليوم 3", date: "27 مارس", title: "الطريق السريع إلى خليج ها لونغ ثم الإبحار باليخت", overnight: "المبيت · يخت أمباسادور سيغنتشر", firstPart: "انطلاق مريح بعد الإفطار عبر الطريق السريع (ساعتان ونصف) مباشرة إلى صالة الصعود الخاصة.", laterPart: "إبحار بين الجزر الكلسية الهادئة من أجنحتكم ذات الشرفات (أو اليخت بالكامل في VVIP) مع طاولة عائلية خاصة خالية من الكحول.", halal: "طاهٍ مخصص على اليخت · مكونات حلال وأوانٍ منفصلة", img: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false },
-            { day: "اليوم 4", date: "28 مارس", title: "صباح على الماء ثم الطيران إلى فيلا المسبح الشاطئية", overnight: "المبيت · حياة ريجنسي دا نانغ · فيلا 3 غرف بمسبح", firstPart: "صباح هادئ على سطح اليخت ثم التوجه الميسّر إلى المطار لرحلة داخلية قصيرة إلى دا نانغ.", laterPart: "استقرار مباشر في فيلا مسوّرة من ثلاث غرف على الشاطئ مع غرفة أرضية مريحة للجدة وأمسية هادئة.", halal: "عشاء مشويات شرقية · لحم حلال موثّق ببيان المورّد", img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", illus: false },
-            { day: "اليوم 5", date: "29 مارس", title: "تلفريك الجسر الذهبي المبكر وعصر هادئ في الفيلا", overnight: "المبيت · حياة ريجنسي دا نانغ · فيلا 3 غرف بمسبح", firstPart: "صعود مبكر بتلفريك خاص إلى هواء تلال با نا البارد للاستمتاع بالجسر الذهبي قبل الازدحام.", laterPart: "العودة إلى الفيلا قبل حر الظهيرة لصلاة الظهر وغداء حلال وعصر كامل للاسترخاء في المسبح الخاص.", halal: "غداء حلال مرتّب مسبقاً وعشاء مشويات عائلي", img: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: true },
-            { day: "اليوم 6", date: "30 مارس", title: "صباح حر على الشاطئ وفوانيس هوي آن بعد المغرب", overnight: "المبيت · حياة ريجنسي دا نانغ · فيلا 3 غرف بمسبح", firstPart: "صباح بلا أي التزام — إفطار هادئ في الفيلا وشاطئ خاص ومسبح للعائلة.", laterPart: "نزهة مسائية في هوي آن بعد انكسار الحرارة، ومشاهدة الفوانيس بعد المغرب مع طاولة عائلية محجوزة.", halal: "عشاء عائلي مرتّب على معيار الحلال في هوي آن", img: "./assets/quang-nam/hoian2.jpg", illus: false },
-            { day: "اليوم 7", date: "31 مارس", title: "طيران مباشر إلى ملاذ فيلا فو كوك الشاطئية", overnight: "المبيت · ملاذ فلل فو كوك الشاطئية (3 غرف)", firstPart: "رحلة مباشرة من دا نانغ إلى جزيرة فو كوك مع استقبال خاص حتى باب الفيلا.", laterPart: "سباحة في مسبحكم المعزول وغروب على الشاطئ وعشاء بحري طازج يُحضَّر داخل الفيلا دون كحول إطلاقاً.", halal: "عشاء بحري خاص في الفيلا · زيت جديد ولا يوجد كحول", img: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", illus: false },
-            { day: "اليوم 8", date: "1 أبريل", title: "تلفريك فوق البحر إلى هون ثوم والغروب عند كيس بريدج", overnight: "المبيت · ملاذ فلل فو كوك الشاطئية (3 غرف)", firstPart: "رحلة بالتلفريك فوق المياه الفيروزية لصباح ممتع للأطفال في الحديقة المائية والشاطئ.", laterPart: "عودة للفيلا للظهر والعصر والراحة، ثم جولة غروب هادئة لصور العائلة عند كيس بريدج.", halal: "غداء بحري حلال وعشاء عائلي معتمد في الجزيرة", img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", illus: false },
-            { day: "اليوم 9", date: "2 أبريل", title: "سفاري فينبيرل بعربة كهربائية ووليمة الوداع البحرية", overnight: "المبيت · ملاذ فلل فو كوك الشاطئية (3 غرف)", firstPart: "جولة في سفاري فينبيرل بعربة كهربائية خاصة وإطعام الزرافات للأطفال دون مشي طويل للجدة.", laterPart: "أمسية وداع هادئة على الشاطئ مع وليمة بحرية خاصة تُقدَّم داخل فيلتكم.", halal: "وليمة بحرية خاصة داخل الفيلا حسب توقيتكم", img: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true },
-            { day: "اليوم 10", date: "3 أبريل", title: "إفطار هادئ ومرافقة كاملة حتى المطار", overnight: "المغادرة · مطار فو كوك", firstPart: "إفطار أخير هادئ في الفيلا مع ترتيب مغادرة متأخرة تتناسب مع موعد رحلتكم.", laterPart: "مرافقة كاملة من السائق والمضيف حتى إنهاء إجراءات السفر في مطار فو كوك.", halal: "إفطار خاص في الفيلا", img: "./assets/hotels/quang-nam/hoiana-resort/interior/interior_1.jpg", illus: true }
+            {
+              day: "اليوم 1", date: "25 مارس", title: "هانوي عند الوصول", overnight: "بولمان هانوي",
+              description: [
+                "يبدأ استقبالكم الشخصي عند بوابة الوصول في هانوي بينما تُنقل الأمتعة بهدوء إلى سيارتكم الخاصة وتبدأ المدينة بالتباطؤ على إيقاع عائلتكم.",
+                "يبقى ما تبقّى من بعد الظهر مفتوحاً بالكامل للاستقرار في الأجنحة المتصلة والراحة بعد السفر دون أي عجلة."
+              ],
+              activities: [],
+              halal: "العشاء · غرفة عائلية خاصة أو في الجناح",
+              img: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false
+            },
+            {
+              day: "اليوم 2", date: "26 مارس", title: "الحي القديم ومسجد النور ودمى الماء", overnight: "بولمان هانوي",
+              description: [
+                "تنطلقون في هواء الصباح اللطيف عبر أزقة الحي القديم المظللة بسيكلو خاص، للاستمتاع بالشوارع التراثية العريقة دون مشي طويل. وعند الظهر تتجهون إلى مسجد النور لأداء صلاة الجمعة.",
+                "بعد استراحة هادئة في الفندق لصلاة العصر، يفتح المساء بعرض مسرح دمى الماء التقليدي يليها نزهة لطيفة على ضفاف البحيرة الغربية."
+              ],
+              activities: ["جولة سيكلو خاصة في الحي القديم", "صلاة الجمعة في مسجد النور", "عرض مسرح دمى الماء التقليدي", "نزهة مسائية على ضفاف البحيرة الغربية"],
+              halal: "الإفطار، الغداء، العشاء · ترتيب حلال دون كحول",
+              img: "./vietnam-safar-mockup-assets/stop-hanoi.webp", illus: false
+            },
+            {
+              day: "اليوم 3", date: "27 مارس", title: "شرقاً إلى خليج ها لونغ ثم الإبحار", overnight: "يخت أمباسادور سيغنتشر",
+              description: [
+                "تغادرون هانوي عبر الطريق السريع المريح نحو الساحل، لتنتقلوا مباشرة عبر صالة الصعود الخاصة إلى اليخت بينما تتبعكم الأمتعة إلى الأجنحة.",
+                "ينساب بعد الظهر بين الجزر الكلسية الهادئة والخلجان الساكنة، مع إطلالات الشرفة الخاصة وأمسية عائلية هادئة على السطح عند الغسق."
+              ],
+              activities: ["إبحار ليلي في خليج ها لونغ", "زيارة الكهوف الكلسية والخلجان الهادئة", "غروب الشمس على السطح الخاص"],
+              halal: "الإفطار، الغداء، العشاء · طاهٍ مخصص وأوانٍ منفصلة",
+              img: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false
+            },
+            {
+              day: "اليوم 4", date: "28 مارس", title: "ضوء الصباح على الخليج ثم جنوباً إلى الشاطئ", overnight: "حياة ريجنسي دا نانغ · فيلا 3 غرف بمسبح",
+              description: [
+                "تستيقظون على ضوء الفجر الهادئ فوق المياه الساكنة قبل العودة إلى المرفأ والتوجه الميسّر إلى مطار هانوي لرحلتكم القصيرة جنوباً إلى دا نانغ.",
+                "من المطار ينقلكم الطريق الساحلي مباشرة إلى فيلتكم المسوّرة على الشاطئ، ليبقى المساء حراً لنسيم البحر وأول سباحة هادئة."
+              ],
+              activities: ["إبحار الصباح الأخير في خليج ها لونغ"],
+              halal: "الإفطار، العشاء · مشويات شرقية حلال موثّقة",
+              img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", illus: false
+            },
+            {
+              day: "اليوم 5", date: "29 مارس", title: "هواء الجبل البارد عند الجسر الذهبي", overnight: "حياة ريجنسي دا نانغ · فيلا 3 غرف بمسبح",
+              description: [
+                "تصعدون مبكراً في كابينة تلفريك خاصة إلى ضباب تلال با نا البارد، للسير على امتداد الجسر الذهبي قبل وصول زحام الظهيرة.",
+                "تعودون قبل اشتداد الحر إلى هدوء المسبح المسوّر لصلاة الظهر ووقت عائلي غير مستعجل وأمسية ساكنة على البحر."
+              ],
+              activities: ["تلفريك تلال با نا بكابينة خاصة", "نزهة مبكرة على الجسر الذهبي"],
+              halal: "الإفطار، الغداء، العشاء · مطابخ حلال مرتّبة مسبقاً",
+              img: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: true
+            },
+            {
+              day: "اليوم 6", date: "30 مارس", title: "صباح شاطئي حر وفوانيس هوي آن مساءً", overnight: "حياة ريجنسي دا نانغ · فيلا 3 غرف بمسبح",
+              description: [
+                "لا شيء مجدول قبل أواخر بعد الظهر — فالصباح ملكٌ للرمل الأبيض ومسبحكم الخاص وإيقاع العائلة الهادئ داخل الفيلا.",
+                "وعندما تنكسر حرارة الشمس، تنقلكم رحلة قصيرة إلى البلدة القديمة في هوي آن حين تضيء فوانيس الحرير ضفاف النهر بعد المغرب."
+              ],
+              activities: ["جولة مسائية في بلدة هوي آن التراثية", "ضفاف النهر المضاءة بالفوانيس بعد المغرب"],
+              halal: "الإفطار، العشاء · طاولة عائلية هادئة محجوزة في هوي آن",
+              img: "./assets/quang-nam/hoian2.jpg", illus: false
+            },
+            {
+              day: "اليوم 7", date: "31 مارس", title: "جنوباً إلى شواطئ فو كوك الهادئة", overnight: "ملاذ فلل فو كوك الشاطئية (3 غرف)",
+              description: [
+                "تنقلكم رحلة طيران مباشرة من دا نانغ إلى جزيرة فو كوك، حيث ينتظركم سائقكم الخاص للانتقال السريع إلى ملاذكم الشاطئي.",
+                "تمضون بعد الظهر في السباحة بخصوصية تامة خلف أسوار الحديقة، ومراقبة الغروب الذهبي من التراس الخاص."
+              ],
+              activities: ["أمسية شاطئية ومسبح خاص في الفيلا"],
+              halal: "الإفطار، العشاء · مأكولات بحرية طازجة داخل الفيلا",
+              img: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", illus: false
+            },
+            {
+              day: "اليوم 8", date: "1 أبريل", title: "فوق المياه الفيروزية إلى هون ثوم وكيس بريدج", overnight: "ملاذ فلل فو كوك الشاطئية (3 غرف)",
+              description: [
+                "تحلّقون فوق القوارب والشعاب المرجانية بأطول تلفريك فوق البحر نحو جزيرة هون ثوم، لقضاء صباح مبهج بين الحديقة المائية والشاطئ الهادئ.",
+                "تعودون إلى الفيلا منتصف النهار للظهر والعصر والراحة، ثم تخرجون في الساعة الذهبية لصور الغروب العائلية عند كيس بريدج."
+              ],
+              activities: ["تلفريك هون ثوم فوق البحر", "صباح الحديقة المائية والشاطئ", "نزهة الغروب عند كيس بريدج"],
+              halal: "الإفطار، الغداء، العشاء · بحري طازج ومطابخ حلال مرتّبة",
+              img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", illus: false
+            },
+            {
+              day: "اليوم 9", date: "2 أبريل", title: "سفاري فينبيرل بعربة خاصة وآخر أمسية على البحر", overnight: "ملاذ فلل فو كوك الشاطئية (3 غرف)",
+              description: [
+                "تستكشفون سفاري فينبيرل بعربة كهربائية خاصة ومظللة — مع إطعام الزرافات عن قرب والتنقل المريح عبر المحمية دون مشي طويل.",
+                "يبقى آخر بعد ظهر حراً بين البحر والمسبح، لتُختتم الرحلة بأمسية عائلية دافئة وهادئة في الفيلا."
+              ],
+              activities: ["جولة سفاري فينبيرل بعربة كهربائية خاصة", "تجربة إطعام الزرافات"],
+              halal: "الإفطار، العشاء · وليمة وداع بحرية خاصة داخل الفيلا",
+              img: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true
+            },
+            {
+              day: "اليوم 10", date: "3 أبريل", title: "صباح هادئ ورحلة العودة", overnight: "المغادرة · مطار فو كوك",
+              description: [
+                "يمضي الصباح الأخير بهدوء تام في الفيلا مع ترتيب مغادرة متأخرة تتوافق مع موعد رحلتكم دون أي استعجال.",
+                "يرافقكم السائق والمضيف حتى مطار فو كوك وإتمام إجراءات السفر بسلاسة."
+              ],
+              activities: [],
+              halal: "الإفطار · يُقدَّم بخصوصية داخل الفيلا",
+              img: "./assets/hotels/quang-nam/hoiana-resort/interior/interior_1.jpg", illus: true
+            }
           ]
         },
         stays: {
@@ -5732,8 +5908,9 @@
           expertEyebrow: "مضيفتكم في فيتنام",
           expandAll: "فتح الكل",
           collapseAll: "طيّ الكل",
-          firstPartLabel: "الجزء الأول من اليوم",
-          laterPartLabel: "في وقت لاحق من اليوم",
+          firstPartLabel: "أبرز المحطات",
+          overnightLabel: "المبيت",
+          mealsLabel: "الوجبات",
           illusBadge: "صورة توضيحية",
           journeyTotalLabel: "للعائلة كلها · 9 ليالٍ لستة أشخاص",
           currencyTag: "العملة الرسمية USD",
@@ -7062,27 +7239,38 @@
                         <h3 class="fora-chapter__title">${esc(d.title)}</h3>
                       </header>
 
-                      <div class="fora-chapter__beats">
-                        <div class="fora-beat">
-                          <p class="fora-beat__label">${esc(doc.ui.firstPartLabel)}</p>
-                          <p class="fora-beat__text">${esc(d.firstPart)}</p>
-                        </div>
-                        <div class="fora-beat">
-                          <p class="fora-beat__label">${esc(doc.ui.laterPartLabel)}</p>
-                          <p class="fora-beat__text">${esc(d.laterPart)}</p>
-                        </div>
+                      <div class="fora-chapter__story">
+                        ${(d.description || []).map((para) => `
+                          <p class="bro-day__paragraph">${esc(para)}</p>
+                        `).join("")}
                       </div>
 
-                      <footer class="fora-chapter__meta">
-                        <p class="fora-meta-row fora-meta-row--stay">
-                          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" aria-hidden="true"><path d="M3 18v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5"/><path d="M5 11V7a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v4"/><path d="M2 18h20"/></svg>
-                          <span>${esc(d.overnight)}</span>
-                        </p>
-                        <p class="fora-meta-row fora-meta-row--halal">
-                          <span class="status-dot" aria-hidden="true"></span>
-                          <span>${esc(d.halal)}</span>
-                        </p>
-                      </footer>
+                      ${d.activities && d.activities.length ? `
+                        <div class="bro-day__ledger">
+                          <span class="bro-day__highlights-label">${esc(doc.ui.firstPartLabel)}</span>
+                          <ul class="bro-day__highlights">
+                            ${d.activities.map((item) => `
+                              <li class="bro-day__highlight">
+                                <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true" class="bro-day__highlight-mark"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>
+                                <span>${esc(item)}</span>
+                              </li>
+                            `).join("")}
+                          </ul>
+                        </div>
+                      ` : ""}
+
+                      <ul class="bro-day__facts">
+                        <li class="bro-day__fact">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="bro-day__fact-icon"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/><circle cx="7" cy="11" r="1.6"/></svg>
+                          <span class="bro-day__fact-label">${esc(doc.ui.overnightLabel)}</span>
+                          <span class="bro-day__fact-value">${esc(d.overnight)}</span>
+                        </li>
+                        <li class="bro-day__fact">
+                          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="bro-day__fact-icon"><path d="M4 9h13v4a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9z"/><path d="M17 10h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></svg>
+                          <span class="bro-day__fact-label">${esc(doc.ui.mealsLabel)}</span>
+                          <span class="bro-day__fact-value">${esc(d.halal)}</span>
+                        </li>
+                      </ul>
                     </div>
                   </article>
                 `;
