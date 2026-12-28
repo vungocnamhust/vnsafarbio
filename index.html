@@ -1129,17 +1129,18 @@
     }
 
     /* ==========================================================================
-       BAND 2: Ms. Safa Host Strip + Pre-Recorded Voice Greeting
+       BAND 2: Ms. Safa Host Introduction Strip (Compact, Zero Audio Player)
        ========================================================================== */
     .band--host {
-      padding-block: clamp(2.15rem, 4.2cqi, 3.25rem);
+      padding-block: clamp(1.85rem, 3.6cqi, 2.75rem);
     }
 
     .letter-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
-      gap: clamp(1.5rem, 4cqi, 3.5rem);
+      display: flex;
       align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 1.5rem 3rem;
     }
 
     .host-column {
@@ -1151,12 +1152,12 @@
     }
 
     .host-column__portrait {
-      inline-size: clamp(6.25rem, 11cqi, 7.75rem);
+      inline-size: clamp(5.75rem, 9.5cqi, 7.25rem);
       flex: none;
     }
 
     .host-column__name {
-      font-size: clamp(1.5rem, 2.4cqi, 1.8rem);
+      font-size: clamp(1.48rem, 2.3cqi, 1.75rem);
       color: var(--forest);
       line-height: 1.15;
     }
@@ -1165,18 +1166,40 @@
       color: var(--ochre);
       font-size: 0.85rem;
       font-weight: 600;
-      margin-block-start: 0.2rem;
+      margin-block-start: 0.18rem;
     }
 
     .host-column__note {
       color: var(--muted);
       font-size: 0.91rem;
-      margin-block-start: 0.35rem;
-      max-inline-size: 40ch;
+      margin-block-start: 0.32rem;
+      max-inline-size: 46ch;
     }
 
-    .host-voice-wrap {
-      min-inline-size: 0;
+    .host-direct-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--forest);
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding-block-end: 0.35rem;
+      border-block-end: 1px solid var(--gold);
+      transition: color 180ms ease, border-color 180ms ease;
+    }
+
+    .host-direct-link:hover {
+      color: var(--ochre);
+      border-block-end-color: var(--forest);
+    }
+
+    .proposal-viewport[lang="ar"] .host-direct-link {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.92rem;
     }
 
     /* Embedded Royal Pre-Recorded Voice Letter Bar */
@@ -1507,37 +1530,104 @@
     }
 
     /* ==========================================================================
-       BAND 3: EXACT Brochure Route Map UI + Self-Drawing Animated Gold Point!
-       Directly mirrors quote-generator/app/brochure/route.css & globals.css
+       BAND 3: EXACT Brochure Route Map UI + Architectural Overnight Strip
        ========================================================================== */
     .route-header {
       display: grid;
-      grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
-      gap: 1.5rem 3.25rem;
+      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
+      gap: 1.75rem 3.5rem;
       align-items: end;
-      margin-block-end: 2.5rem;
+      margin-block-end: 2.75rem;
     }
 
-    .overnight-summary {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-block-start: 2px solid var(--gold);
-      padding: 1.2rem 1.4rem;
+    .overnight-strip {
       display: flex;
       flex-direction: column;
-      gap: 0.38rem;
+      gap: 0.85rem;
+      min-inline-size: 0;
     }
 
-    .overnight-summary__chain {
-      color: var(--ink);
-      font-size: 0.94rem;
-      font-weight: 500;
-      line-height: 1.6;
+    .overnight-strip__top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.35rem 1.25rem;
+      padding-block-end: 0.55rem;
+      border-block-end: 1px solid var(--gold);
     }
 
-    .overnight-summary__note {
+    .overnight-strip__note {
       color: var(--muted);
-      font-size: 0.87rem;
+      font-size: 0.85rem;
+      margin: 0;
+    }
+
+    .overnight-ledger {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0;
+    }
+
+    .overnight-cell {
+      display: flex;
+      flex-direction: column;
+      gap: 0.22rem;
+      padding-inline: 1rem;
+      border-inline-start: 1px solid var(--line);
+      min-inline-size: 0;
+    }
+
+    .overnight-cell:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    .overnight-cell:last-child {
+      padding-inline-end: 0;
+    }
+
+    .overnight-cell__num-row {
+      display: flex;
+      align-items: baseline;
+      gap: 0.35rem;
+    }
+
+    .overnight-cell__num {
+      font-family: var(--serif-en);
+      font-size: clamp(1.75rem, 2.5cqi, 2.2rem);
+      font-weight: 500;
+      line-height: 0.95;
+      color: var(--forest);
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .overnight-cell__unit {
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .proposal-viewport[lang="ar"] .overnight-cell__unit {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.78rem;
+    }
+
+    .overnight-cell__place {
+      font-family: var(--font-h3);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .overnight-cell__dates {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-variant-numeric: lining-nums;
     }
 
     /* Exact Brochure .bro-route .display-route-map__screen layout (649px map + timeline) */
@@ -2091,135 +2181,23 @@
       font-size: 1.05rem;
     }
 
-    /* Royal Emerald & Gold Sticky Chapter Ribbon */
-    .fora-ribbon {
-      position: sticky;
-      inset-block-start: 0;
-      z-index: 50;
-      background: rgba(6, 42, 32, 0.96);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border-block-start: 1px solid rgba(227, 203, 148, 0.28);
-      border-block-end: 1px solid rgba(227, 203, 148, 0.22);
-      color: var(--on-dark);
-    }
-
-    .fora-ribbon__inner {
-      inline-size: 100%;
-      max-inline-size: calc(var(--wrap) + var(--gutter) * 2);
-      padding-inline: var(--gutter);
-      margin-inline: auto;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-block-size: 3.35rem;
-    }
-
-    .fora-ribbon__days {
-      display: flex;
-      align-items: center;
-      gap: 0.22rem;
-      overflow-x: auto;
-      scrollbar-width: none;
-      padding-block: 0.3rem;
-    }
-
-    .fora-ribbon__days::-webkit-scrollbar {
-      display: none;
-    }
-
-    .fora-jump-btn {
-      appearance: none;
-      border: 0;
-      background: transparent;
-      color: rgba(216, 226, 220, 0.56);
-      font-family: var(--serif-en);
-      font-size: 1.12rem;
-      font-weight: 500;
-      padding: 0.4rem 0.68rem;
-      cursor: pointer;
-      position: relative;
-      flex: none;
-      transition: color 240ms var(--ease-royal), transform 240ms var(--ease-royal);
-    }
-
-    .fora-jump-btn::after {
-      content: "";
-      position: absolute;
-      inset-inline: 0.42rem;
-      inset-block-end: 0.1rem;
-      block-size: 2px;
-      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-bright) 100%);
-      transform: scaleX(0);
-      transform-origin: center;
-      transition: transform 320ms var(--ease-royal);
-    }
-
-    .fora-jump-btn:hover {
-      color: var(--gold-light);
-    }
-
-    .fora-jump-btn.is-active {
-      color: var(--gold-bright);
-      font-weight: 600;
-    }
-
-    .fora-jump-btn.is-active::after {
-      transform: scaleX(1);
-    }
-
-    .fora-ribbon__active-label {
-      font-size: 0.8rem;
-      color: var(--gold-light);
-      font-weight: 500;
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      max-inline-size: 24rem;
-    }
-
-    .proposal-viewport[lang="ar"] .fora-ribbon__active-label {
-      letter-spacing: 0;
-      text-transform: none;
-      font-size: 0.86rem;
-    }
-
-    .fora-ribbon__progress {
-      position: absolute;
-      inset-inline: 0;
-      inset-block-end: -1px;
-      block-size: 2px;
-      background: linear-gradient(90deg, #B58C43 0%, #F6E6BD 55%, #D9B670 100%);
-      box-shadow: 0 0 12px rgba(246, 230, 189, 0.55);
-      transform-origin: left center;
-      transform: scaleX(var(--fora-progress, 0));
-      will-change: transform;
-      pointer-events: none;
-    }
-
-    .proposal-viewport[dir="rtl"] .fora-ribbon__progress {
-      transform-origin: right center;
-    }
-
-    /* THE CINEMATIC 50/50 SPLIT THEATER */
+    /* THE CINEMATIC 50/50 SPLIT THEATER (Zero Sticky Header Ribbon — Pure Uninterrupted Frame!) */
     .fora-theater {
       display: grid;
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       align-items: start;
       background: var(--paper);
       position: relative;
+      border-block-start: 1px solid var(--line);
       border-block-end: 1px solid var(--line);
     }
 
-    /* PINNED FULL-VIEWPORT-HEIGHT CINEMATIC PHOTO STAGE (Feathered Seamlessly Into Ivory Paper!) */
+    /* PINNED FULL-VIEWPORT-HEIGHT CINEMATIC PHOTO STAGE (Flush to top edge, Feathered Seamlessly Into Ivory Paper!) */
     .fora-stage {
       position: sticky;
-      inset-block-start: 3.35rem;
-      block-size: calc(100vh - 3.35rem);
-      block-size: calc(100dvh - 3.35rem);
+      inset-block-start: 0;
+      block-size: 100vh;
+      block-size: 100dvh;
       background: var(--paper);
       overflow: hidden;
       z-index: 20;
@@ -2698,189 +2676,179 @@
     }
 
     /* ==========================================================================
-       BAND 6: Royal Arched Sanctuary Showcase (#062A20 Night Emerald + Mobile Peek Gallery)
+       BAND 6: EXACT Brochure "Where You Will Stay" (stays.css + StayRow.tsx)
+       Emerald header band -> Ivory body with numbered rows & 1.35:1 photo pairs
        ========================================================================== */
-    .stays-head {
+    .bro-stays {
+      position: relative;
+      padding: 0;
+      background: var(--paper);
+      color: var(--ink);
+    }
+
+    .bro-stays__band {
+      position: relative;
+      background: var(--forest);
+      color: var(--on-dark);
+      padding-block: clamp(3.75rem, 7cqi, 6.25rem) clamp(3rem, 5.5cqi, 4.75rem);
+    }
+
+    .bro-stays__band .eyebrow {
+      color: var(--gold-light);
+    }
+
+    .bro-stays__band .section-title {
+      color: var(--on-dark);
+    }
+
+    .bro-stays__band .accent-phrase {
+      color: var(--gold-light);
+    }
+
+    .bro-stays__intro {
+      max-inline-size: 56ch;
+      margin-block-start: 1rem;
+      color: var(--on-dark-muted);
+      font-size: 0.99rem;
+      line-height: 1.65;
+    }
+
+    .bro-stays__body {
+      padding-block: 0.75rem clamp(3.5rem, 6.5cqi, 5.5rem);
+    }
+
+    /* Exact Brochure StayRow: words on left (0.8fr), photo pair on right (1.2fr) */
+    .bro-stay {
+      display: grid;
+      grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+      gap: 1.5rem clamp(2rem, 4.5cqi, 3.5rem);
+      align-items: start;
+      padding-block: clamp(2.25rem, 4cqi, 3rem);
+      border-block-end: 1px solid var(--line);
+    }
+
+    .bro-stay:last-child {
+      border-block-end: 0;
+    }
+
+    .bro-stay__words {
+      min-inline-size: 0;
+    }
+
+    .bro-stay__ordinal {
+      display: block;
+      font-family: var(--serif-en);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--ochre);
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: 0.08em;
+    }
+
+    .bro-stay__city {
+      display: block;
+      margin-block-start: 0.65rem;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .proposal-viewport[lang="ar"] .bro-stay__city {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.84rem;
+    }
+
+    .bro-stay__name {
+      margin: 0.45rem 0 0;
+      font-family: var(--font-h3);
+      font-size: clamp(1.48rem, 2.2cqi, 1.85rem);
+      font-weight: 500;
+      color: var(--forest);
+      line-height: 1.18;
+    }
+
+    .bro-stay__room {
+      margin: 0.4rem 0 0;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--ochre);
+    }
+
+    .bro-stay__intro {
+      margin: 0.65rem 0 0;
+      max-inline-size: 46ch;
+      color: var(--muted);
+      font-size: 0.94rem;
+      line-height: 1.65;
+    }
+
+    .bro-stay__when {
       display: flex;
       flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1.25rem 2.5rem;
+      align-items: baseline;
+      gap: 0.35rem 1.15rem;
+      margin-block-start: 1rem;
+      font-size: 0.82rem;
     }
 
-    .stays-counter {
-      font-family: var(--serif-en);
-      font-size: 1.25rem;
-      color: var(--gold-light);
-      letter-spacing: 0.08em;
-      font-variant-numeric: lining-nums tabular-nums;
-      display: none;
+    .bro-stay__dates {
+      color: var(--ink);
+      font-weight: 600;
+      letter-spacing: 0.03em;
     }
 
-    .stays-grid {
+    .bro-stay__nights {
+      color: var(--muted);
+    }
+
+    /* Exact Brochure Photo Pair (1.35fr hotel exterior + 1fr suite/villa interior, pure photography!) */
+    .bro-stay__photos {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: clamp(2rem, 3.8cqi, 3.25rem);
-      margin-block-start: 2.75rem;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
     }
 
-    .stay-card {
-      display: flex;
-      flex-direction: column;
-      gap: 1.2rem;
-      min-inline-size: 0;
-      transition: transform 420ms var(--ease-royal);
+    .bro-stay__photos.is-pair {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
     }
 
-    .stay-card:hover {
-      transform: translateY(-4px);
+    .bro-stay__photo-cell {
+      margin: 0;
     }
 
-    /* Sculptural Royal Pill-Arch Portrait Poster (Zero White Booking.com Box!) */
-    .stay-card__arch {
+    .bro-stay__pane {
       position: relative;
-      aspect-ratio: 4 / 4.45;
-      border-radius: 999px 999px 0 0;
+      block-size: 256px;
       overflow: hidden;
-      background: var(--dark-deep);
-      border: 1px solid rgba(227, 203, 148, 0.42);
-      box-shadow: 0 24px 56px rgba(2, 16, 12, 0.42);
-      transition: border-color 320ms ease, box-shadow 320ms ease;
+      background: var(--sand);
     }
 
-    .stay-card:hover .stay-card__arch {
-      border-color: var(--gold-bright);
-      box-shadow: 0 28px 66px rgba(2, 16, 12, 0.56);
-    }
-
-    /* Fine Concentric Inner Gold Arch Hairline */
-    .stay-card__arch::before {
-      content: "";
-      position: absolute;
-      inset: 8px;
-      border-radius: 999px 999px 0 0;
-      border: 1px solid rgba(246, 230, 189, 0.28);
-      pointer-events: none;
-      z-index: 3;
-    }
-
-    .stay-card__arch::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(
-        180deg,
-        rgba(4, 24, 18, 0.22) 0%,
-        transparent 28%,
-        rgba(4, 24, 18, 0.16) 54%,
-        rgba(4, 24, 18, 0.88) 100%
-      );
-      pointer-events: none;
-      z-index: 2;
-    }
-
-    .stay-card__arch img {
+    .bro-stay__photo {
       display: block;
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
-      transition: transform 820ms var(--ease-royal);
+      filter: saturate(0.9) contrast(1.03);
+      transition: transform 720ms var(--ease-royal);
     }
 
-    .stay-card:hover .stay-card__arch img {
-      transform: scale(1.055);
+    .bro-stay:hover .bro-stay__photo {
+      transform: scale(1.03);
     }
 
-    .stay-card__badge {
+    .bro-stay__illus {
       position: absolute;
-      inset-block-start: 1.5rem;
-      inset-inline-start: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      background: rgba(6, 42, 32, 0.62);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
-      border: 1px solid rgba(227, 203, 148, 0.36);
-      border-radius: 999px;
-      padding: 0.26rem 0.85rem;
-      font-size: 0.67rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      white-space: nowrap;
-    }
-
-    .proposal-viewport[lang="ar"] .stay-card__badge {
-      letter-spacing: 0;
-      text-transform: none;
-      font-size: 0.78rem;
-    }
-
-    .stay-card__overlay {
-      position: absolute;
-      inset-inline: 1.5rem;
-      inset-block-end: 1.45rem;
-      z-index: 4;
-      display: flex;
-      flex-direction: column;
-      gap: 0.28rem;
-    }
-
-    .stay-card__name {
-      font-family: var(--font-h3);
-      font-size: clamp(1.55rem, 2.3cqi, 2rem);
-      font-weight: 500;
-      color: var(--on-dark);
-      line-height: 1.14;
-      text-shadow: 0 2px 16px rgba(4, 24, 18, 0.55);
-    }
-
-    .stay-card__room {
-      font-size: 0.86rem;
-      font-weight: 500;
-      color: var(--gold-light);
-      letter-spacing: 0.02em;
-    }
-
-    .stay-card__desc {
-      color: var(--on-dark-muted);
-      font-size: 0.94rem;
-      line-height: 1.65;
-      padding-inline: 0.35rem;
-    }
-
-    .stay-card__illus {
-      position: absolute;
-      inset-block-start: 3.6rem;
-      inset-inline-start: 50%;
-      transform: translateX(-50%);
-      z-index: 4;
-      font-size: 0.62rem;
-      color: rgba(248, 244, 234, 0.72);
+      inset-block-end: 0.55rem;
+      inset-inline-end: 0.6rem;
+      background: rgba(6, 42, 32, 0.68);
+      color: rgba(248, 244, 234, 0.86);
+      font-size: 0.64rem;
       letter-spacing: 0.05em;
-      white-space: nowrap;
-    }
-
-    .stays-dots {
-      display: none;
-      align-items: center;
-      justify-content: center;
-      gap: 0.45rem;
-      margin-block-start: 1.35rem;
-    }
-
-    .stays-dot {
-      inline-size: 0.42rem;
-      block-size: 0.42rem;
-      border-radius: 999px;
-      background: rgba(227, 203, 148, 0.3);
-      transition: inline-size 280ms var(--ease-royal), background-color 280ms ease;
-    }
-
-    .stays-dot.is-active {
-      inline-size: 1.65rem;
-      background: var(--gold-bright);
+      padding: 0.16rem 0.5rem;
+      backdrop-filter: blur(4px);
     }
 
     /* ==========================================================================
@@ -3649,6 +3617,126 @@
       z-index: 2;
     }
 
+    /* ==========================================================================
+       BAND 7: EXACT Brochure Investment Section (investment.css + PricingSection.tsx)
+       Emerald background + Left title/CTA + Right ivory paper card with restrained total
+       ========================================================================== */
+    .bro-invest {
+      position: relative;
+      background: var(--forest);
+      color: var(--on-dark);
+      padding-block: clamp(3.75rem, 7cqi, 6.25rem);
+    }
+
+    .bro-invest__wrap {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 560px);
+      gap: 2.5rem clamp(2.5rem, 5.5cqi, 5rem);
+      align-items: center;
+    }
+
+    .bro-invest__heading .eyebrow {
+      color: var(--gold-light);
+    }
+
+    .bro-invest__heading .section-title {
+      color: var(--on-dark);
+    }
+
+    .bro-invest__heading .accent-phrase {
+      color: var(--gold-light);
+    }
+
+    .bro-invest__heading .section-lede {
+      color: var(--on-dark-muted);
+      max-inline-size: 40ch;
+    }
+
+    .bro-invest__rule {
+      inline-size: 5.5rem;
+      block-size: 1px;
+      background: rgba(227, 203, 148, 0.52);
+      margin-block: 1.5rem 1.35rem;
+    }
+
+    .bro-invest__confirm {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      color: var(--gold-bright);
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding-block-end: 0.35rem;
+      border-block-end: 1px solid rgba(227, 203, 148, 0.55);
+      transition: color 200ms ease, border-color 200ms ease, gap 200ms ease;
+    }
+
+    .bro-invest__confirm:hover {
+      color: var(--on-dark);
+      border-block-end-color: var(--gold-bright);
+      gap: 0.85rem;
+    }
+
+    .proposal-viewport[lang="ar"] .bro-invest__confirm {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.96rem;
+    }
+
+    .bro-invest__figures {
+      min-inline-size: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    /* Exact Brochure Ivory Paper Card on Emerald Ground (investment.css lines 80-112) */
+    .bro-invest__card {
+      position: relative;
+      background: #FDFBF5;
+      color: var(--ink);
+      padding: clamp(2rem, 4cqi, 3rem) clamp(1.65rem, 3.8cqi, 2.85rem) clamp(2rem, 3.6cqi, 2.65rem);
+      box-shadow: 0 28px 58px rgba(2, 16, 12, 0.36);
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      transition: box-shadow 260ms ease;
+    }
+
+    .bro-invest__card.is-vvip {
+      box-shadow: 0 28px 62px rgba(2, 16, 12, 0.46), 0 0 0 1px rgba(198, 161, 91, 0.55);
+    }
+
+    .bro-invest__card-frame {
+      position: absolute;
+      inset: 10px;
+      border: 1px solid rgba(212, 196, 162, 0.65);
+      pointer-events: none;
+    }
+
+    .bro-invest__seal {
+      position: absolute;
+      inset-inline-end: 1.5rem;
+      inset-block-end: -1.85rem;
+      z-index: 3;
+      inline-size: 4.5rem;
+      block-size: 4.5rem;
+      background: #FDFBF5;
+      border-radius: 50%;
+      padding: 3px;
+      transform: rotate(6deg);
+      filter: drop-shadow(0 6px 12px rgba(4, 24, 18, 0.3));
+      pointer-events: none;
+    }
+
+    .bro-invest__card > *:not(.bro-invest__card-frame):not(.bro-invest__seal) {
+      position: relative;
+      z-index: 2;
+    }
+
     .quote-figure-card__top {
       display: flex;
       justify-content: space-between;
@@ -3656,11 +3744,20 @@
       gap: 1rem;
     }
 
-    /* Open Brochure-Style 3-Column Investment Ledger (Per-Person -> Journey Total, Zero Boxy Buttons!) */
+    .bro-invest__card .quote-figure-card__top .eyebrow {
+      color: var(--forest);
+    }
+
+    .bro-invest__card .quote-figure-card__top .eyebrow:last-child {
+      color: var(--ochre);
+    }
+
+    /* Exact Brochure 3-Column Investment Ledger on Ivory Paper (Per-Person highlighted -> Calm Journey Total) */
     .vs-ledger-table {
       inline-size: 100%;
       border-collapse: collapse;
-      margin-block-start: 0.4rem;
+      margin-block-start: 0.75rem;
+      font-variant-numeric: lining-nums tabular-nums;
     }
 
     .vs-ledger-table thead th {
@@ -3668,9 +3765,9 @@
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: rgba(227, 203, 148, 0.74);
-      padding: 0 0 0.65rem;
-      border-block-end: 1px solid rgba(227, 203, 148, 0.24);
+      color: var(--muted);
+      padding: 0 0 0.75rem;
+      border-block-end: 1px solid rgba(212, 196, 162, 0.8);
       text-align: start;
     }
 
@@ -3689,22 +3786,27 @@
 
     .vs-ledger-table tbody th,
     .vs-ledger-table tbody td {
-      padding: 0.82rem 0;
-      font-size: 0.94rem;
+      padding: 0.95rem 0;
+      font-size: 0.96rem;
       font-weight: 400;
-      color: var(--on-dark-muted);
-      border-block-end: 1px solid rgba(227, 203, 148, 0.14);
+      color: var(--ink);
+      border-block-end: 1px solid rgba(220, 207, 178, 0.55);
       text-align: start;
     }
 
     .vs-ledger-table tbody th {
-      color: var(--on-dark);
+      color: var(--ink);
       font-weight: 500;
     }
 
-    .vs-ledger-table tbody td.is-sub {
-      color: var(--on-dark);
+    .vs-ledger-table tbody td.is-unit {
+      color: var(--ochre);
       font-weight: 600;
+    }
+
+    .vs-ledger-table tbody td.is-sub {
+      color: var(--ink);
+      font-weight: 500;
     }
 
     .vs-ledger-table tbody tr:last-child th,
@@ -3712,28 +3814,29 @@
       border-block-end: 0;
     }
 
+    /* Restrained Brochure Journey Total Footer (Calmer, smaller scale — never intimidating!) */
     .quote-total-foot {
-      padding-block-start: 1.35rem;
-      border-block-start: 1px solid rgba(227, 203, 148, 0.42);
+      padding-block-start: 1.25rem;
+      border-block-start: 1.5px solid var(--forest);
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 0.65rem 1.5rem;
+      gap: 0.5rem 1.25rem;
     }
 
     .quote-total-foot__meta {
       display: flex;
       flex-direction: column;
-      gap: 0.18rem;
+      gap: 0.14rem;
     }
 
     .quote-total-foot__label {
       font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.16em;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--forest);
     }
 
     .proposal-viewport[lang="ar"] .quote-total-foot__label {
@@ -3743,132 +3846,27 @@
     }
 
     .quote-total-foot__guests {
-      font-size: 0.84rem;
-      color: var(--on-dark-soft);
+      font-size: 0.82rem;
+      color: var(--muted);
     }
 
     .quote-figure-card__amount {
       font-family: var(--serif-en);
-      font-weight: 500;
-      font-size: clamp(2.85rem, 5.4cqi, 4.4rem);
-      line-height: 0.96;
-      letter-spacing: -0.025em;
-      color: var(--on-dark);
+      font-weight: 600;
+      font-size: clamp(1.62rem, 2.55cqi, 2.05rem);
+      line-height: 1.05;
+      letter-spacing: -0.015em;
+      color: var(--forest);
       font-variant-numeric: lining-nums tabular-nums;
       margin: 0;
-    }
-
-    /* Optional Privileges Hairline Strip (Matches Brochure optionalEnhancements — Zero Boxy Button!) */
-    .vs-enh-strip {
-      margin-block-start: 2.2rem;
-      padding-block: 1.55rem;
-      border-block-start: 1px solid var(--line);
-      border-block-end: 1px solid var(--line);
-      display: grid;
-      grid-template-columns: minmax(0, 0.34fr) minmax(0, 0.66fr);
-      gap: 1rem 2.5rem;
-      align-items: start;
-    }
-
-    .vs-enh-strip__head {
-      display: flex;
-      flex-direction: column;
-      gap: 0.25rem;
-    }
-
-    .vs-enh-strip__title {
-      font-family: var(--font-h3);
-      font-size: 1.38rem;
-      font-weight: 500;
-      color: var(--forest);
-    }
-
-    .vs-enh-strip__list {
-      display: flex;
-      flex-direction: column;
-    }
-
-    .vs-enh-row {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 1rem;
-      padding-block: 0.68rem;
-      border-block-end: 1px solid rgba(220, 207, 178, 0.65);
-      font-size: 0.93rem;
-      color: var(--ink);
-    }
-
-    .vs-enh-row:first-child {
-      padding-block-start: 0;
-    }
-
-    .vs-enh-row:last-child {
-      border-block-end: 0;
-      padding-block-end: 0;
-    }
-
-    .vs-enh-row__price {
-      color: var(--ochre);
-      font-weight: 600;
-      font-size: 0.86rem;
       white-space: nowrap;
-      font-variant-numeric: tabular-nums;
     }
 
-    .quote-comp-panel {
-      background: var(--card);
-      border: 1px solid var(--line);
-      border-block-start: 2px solid var(--gold);
-      padding: 1.45rem 1.65rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-    }
-
-    .vs-table {
-      inline-size: 100%;
-      border-collapse: collapse;
-    }
-
-    .vs-table th,
-    .vs-table td {
-      padding: 0.78rem 0.58rem;
-      text-align: start;
-      vertical-align: top;
-      font-size: 0.89rem;
-      border-block-end: 1px solid var(--line);
-      transition: background-color 280ms ease;
-    }
-
-    .vs-table thead th {
-      font-size: 0.78rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--ochre);
-      border-block-end: 1px solid var(--gold);
-    }
-
-    .vs-table tbody th {
-      color: var(--forest);
-      font-weight: 600;
-    }
-
-    .vs-table tbody tr:last-child th,
-    .vs-table tbody tr:last-child td {
-      border-block-end: 0;
-    }
-
-    .vs-table .is-active-col {
-      background: rgba(198, 161, 91, 0.15);
-    }
-
-    /* Architectural Luxury Ledger for Included & Quoted Separately (ZERO White Boxes, ZERO Word Bullets!) */
+    /* Architectural Luxury Ledger for Included & Quoted Separately (Clean Paper Band Below Pricing) */
     .covers-grid {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 2.25rem 3.5rem;
-      margin-block-start: 2.75rem;
     }
 
     .covers-panel {
@@ -3941,47 +3939,59 @@
       color: rgba(128, 96, 42, 0.55);
     }
 
-    /* Simple In-Card Payment Schedule Row (Merged Directly Into Pricing Card!) */
+    /* Simple In-Card Payment Schedule Row on Ivory Paper */
     .quote-pay-row {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.9rem 1.4rem;
       padding-block-start: 1.15rem;
-      border-block-start: 1px solid rgba(227, 203, 148, 0.24);
+      border-block-start: 1px solid rgba(212, 196, 162, 0.75);
     }
 
     .quote-pay-item {
       display: flex;
       flex-direction: column;
-      gap: 0.14rem;
+      gap: 0.12rem;
     }
 
     .quote-pay-item__label {
-      font-size: 0.72rem;
+      font-size: 0.69rem;
       font-weight: 600;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--gold-light);
+      color: var(--ochre);
     }
 
     .proposal-viewport[lang="ar"] .quote-pay-item__label {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 0.82rem;
+      font-size: 0.8rem;
     }
 
     .quote-pay-item__val {
       font-family: var(--serif-en);
-      font-size: 1.42rem;
-      font-weight: 500;
-      color: var(--on-dark);
+      font-size: 1.28rem;
+      font-weight: 600;
+      color: var(--forest);
       font-variant-numeric: lining-nums tabular-nums;
       line-height: 1.15;
     }
 
     .quote-pay-item__sub {
       font-size: 0.78rem;
-      color: var(--on-dark-soft);
+      color: var(--muted);
+    }
+
+    /* Swapped Banner Contrast Over Emerald Investment Band */
+    .bro-invest .bro-st-swapped-banner {
+      background: rgba(253, 251, 245, 0.1);
+      border-color: rgba(227, 203, 148, 0.36);
+      color: var(--on-dark);
+      margin-block-end: 0;
+    }
+
+    .bro-invest .bro-st-swapped-banner__return {
+      color: var(--gold-bright);
     }
 
     /* BAND 8: Dedicated Open Booking & Cancellation Policy Section (Zero Expand Button!) */
@@ -4516,37 +4526,17 @@
       }
 
       .cover-grid,
-      .letter-grid,
       .route-header,
-      .stays-grid,
-      .halal-grid,
-      .quote-summary-grid,
+      .bro-invest__wrap,
       .covers-grid,
-      .licence-frame__inner,
       .composer-grid {
         grid-template-columns: minmax(0, 1fr);
         gap: 2rem;
       }
 
-      .licence-frame__meta {
-        padding-inline-start: 0;
-        padding-block-start: 1.25rem;
-        border-inline-start: 0;
-        border-block-start: 1px solid var(--line);
-      }
-
       .cover-media {
         justify-self: center;
         max-inline-size: 23rem;
-      }
-
-      .wish-row {
-        grid-template-columns: minmax(0, 1fr);
-        gap: 0.38rem;
-      }
-
-      .care-four {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
       }
 
       .prayer-moments {
@@ -4570,52 +4560,60 @@
         scroll-snap-align: start;
       }
 
-      .stays-counter {
-        display: block;
+      .overnight-ledger {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 1.1rem 0;
       }
 
-      /* Mobile Horizontal Peek Royal Arch Sanctuary Gallery with Depth Focus! */
-      .stays-grid {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        -webkit-overflow-scrolling: touch;
+      .overnight-cell:nth-child(odd) {
+        padding-inline-start: 0;
+        border-inline-start: 0;
+      }
+
+      .overnight-cell:nth-child(even) {
+        padding-inline-end: 0;
+      }
+
+      /* Exact Brochure Stays Mobile Layout (stays.css lines 236-265): photos above words, 2-up 4/3 pair! */
+      .bro-stay {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas: "photos" "words";
         gap: 1.15rem;
-        margin-inline: calc(var(--gutter) * -1);
-        padding-inline: var(--gutter);
-        scroll-padding-inline: var(--gutter);
-        scrollbar-width: none;
+        padding-block: 1.85rem;
       }
 
-      .stays-grid::-webkit-scrollbar {
-        display: none;
+      .bro-stay__photos {
+        grid-area: photos;
+        gap: 0.5rem;
       }
 
-      .stay-card {
-        flex: 0 0 82%;
-        scroll-snap-align: start;
-        scroll-snap-stop: always;
-        opacity: 0.72;
-        transform: scale(0.95);
-        transition: transform 380ms var(--ease-royal), opacity 380ms ease;
+      .bro-stay__photos.is-pair {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.5rem;
       }
 
-      .stay-card.is-stay-active {
-        opacity: 1;
-        transform: scale(1);
+      .bro-stay__pane {
+        block-size: auto;
+        aspect-ratio: 4 / 3;
       }
 
-      .stays-dots {
-        display: flex;
+      .bro-stay__words {
+        grid-area: words;
       }
 
-      .vs-enh-strip,
+      .bro-invest__card {
+        padding: 1.75rem 1.35rem 2.15rem;
+      }
+
+      .bro-invest__seal {
+        inline-size: 3.75rem;
+        block-size: 3.75rem;
+        inset-inline-end: 1rem;
+        inset-block-end: -1.35rem;
+      }
+
       .policy-grid {
         grid-template-columns: minmax(0, 1fr);
-      }
-
-      .bro-st-inline-trigger {
-        inline-size: 100%;
       }
 
       .bro-st-dock {
@@ -4631,11 +4629,11 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      /* Mobile Sticky Full-Bleed Cinema Stage — Velvet Ivory Paper-Mist Dissolve (ZERO Hard Boxy Seam!) */
+      /* Mobile Sticky Full-Bleed Cinema Stage — Flush to Top Edge (Zero Header Ribbon!) + Paper-Mist Dissolve */
       .fora-stage {
         position: sticky;
-        inset-block-start: 3.1rem;
-        block-size: clamp(14.5rem, 37svh, 19.5rem);
+        inset-block-start: 0;
+        block-size: clamp(15rem, 39svh, 20.5rem);
         inline-size: 100%;
         z-index: 35;
         overflow: visible;
@@ -4659,14 +4657,6 @@
         );
         pointer-events: none;
         z-index: 15;
-      }
-
-      .fora-ribbon__inner {
-        min-block-size: 3.1rem;
-      }
-
-      .fora-ribbon__active-label {
-        display: none;
       }
 
       .fora-stage__ornament {
@@ -5395,11 +5385,12 @@
         stays: {
           eyebrow: "Along the route · Inspected in person",
           title: "Where your family | will rest",
+          subtitle: "Four sanctuaries chosen for connecting space, walled privacy, and calm proximity to every stop.",
           hotels: [
-            { eyebrow: "Hanoi · 2 nights", name: "Pullman Hanoi", roomType: "Two Connecting Executive Suites", intro: "Quiet connecting suites ten minutes from Hoan Kiem and Al-Noor Mosque, with prayer mats and qibla set before arrival.", image: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", illus: false },
-            { eyebrow: "Ha Long Bay · 1 night", name: "Ambassador Signature Cruise", roomType: "Balcony Suites · VVIP: Full Private Yacht", intro: "Private limestone views and a dedicated galley cooking with separate pans for your family’s deck table.", image: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", illus: false },
-            { eyebrow: "Da Nang & Hoi An · 3 nights", name: "Hyatt Regency Danang Resort & Spa", roomType: "3-Bedroom Walled Pool Villa", intro: "Direct beachfront privacy with a ground-floor bedroom for grandmother and an enclosed pool for the children.", image: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", illus: false },
-            { eyebrow: "Phu Quoc · 3 nights", name: "Phu Quoc Oceanfront Sanctuary", roomType: "3-Bedroom Beachfront Pool Villa", intro: "Complete seaside stillness where fresh island seafood is cooked and served inside your own villa.", image: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true }
+            { city: "Hanoi", dates: "25–27 Mar", nights: "2 nights", eyebrow: "Hanoi · 2 nights", name: "Pullman Hanoi", roomType: "Two Connecting Executive Suites", intro: "Quiet connecting suites ten minutes from Hoan Kiem and Al-Noor Mosque, with prayer mats and qibla set before arrival.", image: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", roomImage: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false },
+            { city: "Ha Long Bay", dates: "27–28 Mar", nights: "1 night", eyebrow: "Ha Long Bay · 1 night", name: "Ambassador Signature Cruise", roomType: "Balcony Suites · VVIP: Full Private Yacht", intro: "Private limestone views and a dedicated galley cooking with separate pans for your family’s deck table.", image: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", roomImage: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false },
+            { city: "Da Nang & Hoi An", dates: "28–31 Mar", nights: "3 nights", eyebrow: "Da Nang & Hoi An · 3 nights", name: "Hyatt Regency Danang Resort & Spa", roomType: "3-Bedroom Walled Pool Villa", intro: "Direct beachfront privacy with a ground-floor bedroom for grandmother and an enclosed pool for the children.", image: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", roomImage: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: false },
+            { city: "Phu Quoc", dates: "31 Mar–3 Apr", nights: "3 nights", eyebrow: "Phu Quoc · 3 nights", name: "Phu Quoc Oceanfront Sanctuary", roomType: "3-Bedroom Beachfront Pool Villa", intro: "Complete seaside stillness where fresh island seafood is cooked and served inside your own villa.", image: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", roomImage: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true }
           ],
           careEyebrow: "Quiet preparation",
           careTitle: "Someone is already thinking about | the details before you arrive.",
@@ -5534,21 +5525,29 @@
             ctaToVip: "Return to VIP proposal",
             closeLabel: "Close option comparison"
           },
-          replyEyebrow: "No forms · Direct WhatsApp",
-          replyTitle: "Reply | with a hello",
-          replySub: "Choose your preferred level and anything you would like adjusted. Your message writes itself.",
-          labelLevel: "Preferred level",
-          labelAdjust: "Anything you would like to adjust?",
-          chips: ["More time at the beach", "A slower pace", "Another hotel", "More for the children", "Different dates"],
-          sendTo: (name) => `Send to ${name}`,
-          voiceBtn: "Or send a voice note",
-          waReadyNote: "WhatsApp opens with your message ready to send.",
-          dialogTitle: "Who would you like to speak with?",
-          dialogVoice: "Voice",
-          dialogWrite: "Write",
+          hostDirectLabel: "Message Ms. Safa directly →",
+          nightSingular: "night",
+          nightPlural: "nights",
+          investCta: "Confirm or request a revision",
+          replyEyebrow: "Next step · Direct advisor",
+          replyTitle: "Confirm this journey, | or refine any detail",
+          replySub: "Ready to hold your suites and villas, or want to adjust dates, hotels, or pacing? Send a quick message or voice note directly to your travel advisor.",
+          labelIntent: "How would you like to proceed?",
+          intentConfirm: "Confirm & hold dates",
+          intentRevise: "Request a revision",
+          labelLevel: "Selected edition",
+          labelAdjust: "What should your advisor refine?",
+          chips: ["Adjust travel dates", "Swap a hotel or villa", "Slower family pace", "More beach or kid time", "Dining preferences"],
+          sendConfirmTo: (name) => `Confirm with ${name} on WhatsApp`,
+          sendReviseTo: (name) => `Send revision to ${name} on WhatsApp`,
+          voiceBtn: (name) => `Voice note to ${name} on WhatsApp`,
+          waReadyNote: "Prefer to speak? Tap Voice note to open your advisor’s direct WhatsApp chat and record.",
+          dialogTitle: "Speak or message your travel advisor",
+          dialogVoice: "Voice note",
+          dialogWrite: "Quick text",
           dialogCall: "Call",
-          msgYes: (hostName, lv) => `Hello ${hostName},\nWe would like to go ahead with the ${lv} family journey (25 March – 3 April). What comes next?`,
-          msgEdit: (hostName, lv, list) => `Hello ${hostName},\nWe like the ${lv} journey, and would love to adjust: ${list.join(", ").toLowerCase()}.`
+          msgYes: (hostName, lv) => `${hostName}, we are ready to confirm the ${lv} Vietnam family proposal (25 March – 3 April 2027). Please send the confirmation details to hold our suites and villas.`,
+          msgEdit: (hostName, lv, list) => `${hostName}, we reviewed the ${lv} proposal (25 March – 3 April 2027) and would like to revise: ${list.join(", ").toLowerCase()}.`
         }
       },
 
@@ -5651,11 +5650,12 @@
         stays: {
           eyebrow: "على امتداد المسار · معاينة شخصياً",
           title: "حيث ترتاح | عائلتكم",
+          subtitle: "أربع إقامات مختارة بعناية للأجنحة المتصلة والخصوصية التامة والهدوء قرب كل محطة.",
           hotels: [
-            { eyebrow: "هانوي · ليلتان", name: "بولمان هانوي", roomType: "جناحان تنفيذيان متصلان", intro: "أجنحة هادئة ومتصلة على بُعد عشر دقائق من مسجد النور مع تجهيز سجاد الصلاة والقبلة مسبقاً.", image: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", illus: false },
-            { eyebrow: "خليج ها لونغ · ليلة واحدة", name: "يخت أمباسادور سيغنتشر", roomType: "أجنحة بشرفة · VVIP: اليخت بالكامل", intro: "إطلالة خاصة على الخليج ومطبخ مخصص بأوانٍ منفصلة لطاولتكم العائلية على سطح اليخت.", image: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", illus: false },
-            { eyebrow: "دا نانغ وهوي آن · 3 ليالٍ", name: "حياة ريجنسي دا نانغ ريزورت آند سبا", roomType: "فيلا مسوّرة 3 غرف بمسبح خاص", intro: "خصوصية شاطئية مباشرة مع غرفة أرضية مريحة للوالدة ومسبح معزول للأطفال.", image: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", illus: false },
-            { eyebrow: "فو كوك · 3 ليالٍ", name: "ملاذ فلل فو كوك الشاطئية", roomType: "فيلا شاطئية 3 غرف بمسبح خاص", intro: "هدوء بحري كامل حيث تُحضَّر وتُقدَّم المأكولات البحرية الطازجة داخل فيلتكم.", image: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true }
+            { city: "هانوي", dates: "25–27 مارس", nights: "ليلتان", eyebrow: "هانوي · ليلتان", name: "بولمان هانوي", roomType: "جناحان تنفيذيان متصلان", intro: "أجنحة هادئة ومتصلة على بُعد عشر دقائق من مسجد النور مع تجهيز سجاد الصلاة والقبلة مسبقاً.", image: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", roomImage: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false },
+            { city: "خليج ها لونغ", dates: "27–28 مارس", nights: "ليلة واحدة", eyebrow: "خليج ها لونغ · ليلة واحدة", name: "يخت أمباسادور سيغنتشر", roomType: "أجنحة بشرفة · VVIP: اليخت بالكامل", intro: "إطلالة خاصة على الخليج ومطبخ مخصص بأوانٍ منفصلة لطاولتكم العائلية على سطح اليخت.", image: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", roomImage: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false },
+            { city: "دا نانغ وهوي آن", dates: "28–31 مارس", nights: "3 ليالٍ", eyebrow: "دا نانغ وهوي آن · 3 ليالٍ", name: "حياة ريجنسي دا نانغ ريزورت آند سبا", roomType: "فيلا مسوّرة 3 غرف بمسبح خاص", intro: "خصوصية شاطئية مباشرة مع غرفة أرضية مريحة للوالدة ومسبح معزول للأطفال.", image: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", roomImage: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: false },
+            { city: "فو كوك", dates: "31 مارس–3 أبريل", nights: "3 ليالٍ", eyebrow: "فو كوك · 3 ليالٍ", name: "ملاذ فلل فو كوك الشاطئية", roomType: "فيلا شاطئية 3 غرف بمسبح خاص", intro: "هدوء بحري كامل حيث تُحضَّر وتُقدَّم المأكولات البحرية الطازجة داخل فيلتكم.", image: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", roomImage: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true }
           ],
           careEyebrow: "تحضير هادئ مسبق",
           careTitle: "هناك من يفكّر في التفاصيل | قبل أن تصلوا.",
@@ -5790,21 +5790,29 @@
             ctaToVip: "العودة إلى باقة VIP",
             closeLabel: "إغلاق المقارنة الجانبية"
           },
-          replyEyebrow: "بلا نماذج · واتساب مباشر",
-          replyTitle: "ابدؤوا | برسالة ترحيب",
-          replySub: "اختاروا المستوى المناسب وأي تعديل تودّونه، وستُكتب رسالتكم تلقائياً.",
-          labelLevel: "المستوى المفضّل",
-          labelAdjust: "هل تودّون تعديل أي تفصيل؟",
-          chips: ["وقت أطول على الشاطئ", "إيقاع أهدأ", "فندق آخر", "أنشطة أكثر للأطفال", "تواريخ مختلفة"],
-          sendTo: (name) => `إرسال إلى ${name}`,
-          voiceBtn: "أو إرسال رسالة صوتية",
-          waReadyNote: "يفتح واتساب ورسالتكم جاهزة للإرسال.",
-          dialogTitle: "مع من تودّون التحدث؟",
-          dialogVoice: "صوتية",
-          dialogWrite: "كتابة",
+          hostDirectLabel: "راسلوا الأستاذة صفا مباشرة ←",
+          nightSingular: "ليلة",
+          nightPlural: "ليالٍ",
+          investCta: "تأكيد العرض أو طلب تعديل",
+          replyEyebrow: "الخطوة التالية · مستشاركم المباشر",
+          replyTitle: "تأكيد هذه الرحلة، | أم تعديل أي تفصيل؟",
+          replySub: "جاهزون لتثبيت الأجنحة والفلل أم تودّون تعديل التواريخ أو الفنادق أو وتيرة الرحلة؟ أرسلوا رسالة سريعة أو ملاحظة صوتية مباشرة لمستشار السفر.",
+          labelIntent: "كيف تودّون المتابعة؟",
+          intentConfirm: "تأكيد وتثبيت المواعيد",
+          intentRevise: "طلب تعديل على العرض",
+          labelLevel: "الباقة المختارة",
+          labelAdjust: "ما الذي تودّون تعديله؟",
+          chips: ["تعديل التواريخ", "تغيير فندق أو فيلا", "إيقاع أهدأ للعائلة", "وقت أطول للشاطئ والأطفال", "تفضيلات الطعام"],
+          sendConfirmTo: (name) => `تأكيد الرحلة مع ${name} عبر واتساب`,
+          sendReviseTo: (name) => `إرسال التعديل إلى ${name} عبر واتساب`,
+          voiceBtn: (name) => `رسالة صوتية إلى ${name} عبر واتساب`,
+          waReadyNote: "تفضّلون التحدث؟ اضغطوا على رسالة صوتية لفتح محادثة المستشار مباشرة وتسجيل صوتكم.",
+          dialogTitle: "تواصلوا مع مستشار السفر مباشرة",
+          dialogVoice: "رسالة صوتية",
+          dialogWrite: "رسالة سريعة",
           dialogCall: "اتصال",
-          msgYes: (hostName, lv) => `السلام عليكم ${hostName}،\nنرغب بالمضي قدماً في رحلة ${lv} للعائلة (25 مارس – 3 أبريل). ما الخطوة التالية؟`,
-          msgEdit: (hostName, lv, list) => `السلام عليكم ${hostName}،\nأعجبتنا رحلة ${lv}، ونودّ تعديل: ${list.join("، ")}.`
+          msgYes: (hostName, lv) => `${hostName}، نحن جاهزون لتأكيد عرض رحلة ${lv} للعائلة (25 مارس – 3 أبريل 2027). يرجى إرسال تفاصيل التثبيت لحجز الأجنحة والفلل.`,
+          msgEdit: (hostName, lv, list) => `${hostName}، راجعنا عرض ${lv} (25 مارس – 3 أبريل 2027) ونودّ تعديل: ${list.join("، ")}.`
         }
       }
     };
@@ -5817,6 +5825,7 @@
       openDays: [0],
       selectedOptIdx: 0,
       selectedHostIdx: 0,
+      replyIntent: "confirm",
       pickedChips: []
     };
 
@@ -6631,7 +6640,8 @@
         <h3 id="dialog-title" class="concierge-dialog__title">${esc(doc.ui.dialogTitle)}</h3>
         ${doc.hosts.map((h) => {
           const num = h.phone.replace(/[^\d]/g, "");
-          const href = `https://wa.me/${num}?text=${encodeURIComponent(waMsg)}`;
+          const hrefText = `https://wa.me/${num}?text=${encodeURIComponent(waMsg)}`;
+          const hrefVoice = `https://wa.me/${num}`;
           return `
             <div class="dialog-host">
               <div class="dialog-host__top">
@@ -6642,8 +6652,8 @@
                 </div>
               </div>
               <div class="dialog-host__actions">
-                <a href="${esc(href)}" target="_blank" rel="noopener" class="dialog-host__btn dialog-host__btn--voice">${MIC_SVG}<span>${esc(doc.ui.dialogVoice)}</span></a>
-                <a href="${esc(href)}" target="_blank" rel="noopener" class="dialog-host__btn">${WA_SVG}<span>${esc(doc.ui.dialogWrite)}</span></a>
+                <a href="${esc(hrefVoice)}" target="_blank" rel="noopener" class="dialog-host__btn dialog-host__btn--voice">${MIC_SVG}<span>${esc(doc.ui.dialogVoice)}</span></a>
+                <a href="${esc(hrefText)}" target="_blank" rel="noopener" class="dialog-host__btn">${WA_SVG}<span>${esc(doc.ui.dialogWrite)}</span></a>
                 <a href="tel:${esc(h.phone)}" class="dialog-host__btn">${CALL_SVG}<span>${esc(doc.ui.dialogCall)}</span></a>
               </div>
             </div>
@@ -6710,20 +6720,29 @@
 
     function updateComposerLive() {
       const doc = DOCS[state.lang];
-      const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[1];
+      const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[0];
       const activeHost = doc.hosts[state.selectedHostIdx] || doc.hosts[0];
       const picked = doc.ui.chips.filter((_, i) => state.pickedChips.includes(i));
-      const waMsg = picked.length
-        ? doc.ui.msgEdit(activeHost.name, opt.label, picked)
+      const isRevise = state.replyIntent === "revise";
+      const waMsg = isRevise
+        ? doc.ui.msgEdit(activeHost.name, opt.label, picked.length ? picked : [doc.ui.chips[0]])
         : doc.ui.msgYes(activeHost.name, opt.label);
-      const waHref = `https://wa.me/${activeHost.phone.replace(/[^\d]/g, "")}?text=${encodeURIComponent(waMsg)}`;
+      const phoneNum = activeHost.phone.replace(/[^\d]/g, "");
+      const waHref = `https://wa.me/${phoneNum}?text=${encodeURIComponent(waMsg)}`;
+      const waVoiceHref = `https://wa.me/${phoneNum}`;
 
       root.querySelectorAll("[data-host-idx]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-host-idx")) === state.selectedHostIdx));
       });
+      root.querySelectorAll("[data-reply-intent]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(btn.getAttribute("data-reply-intent") === state.replyIntent));
+      });
       root.querySelectorAll("[data-chip-idx]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(state.pickedChips.includes(Number(btn.getAttribute("data-chip-idx")))));
       });
+
+      const reviseWrap = document.getElementById("composer-revise-group");
+      if (reviseWrap) reviseWrap.style.opacity = isRevise ? "1" : "0.62";
 
       const bubble = document.getElementById("wa-live-bubble");
       if (bubble) {
@@ -6734,8 +6753,12 @@
       }
       const sendBtn = document.getElementById("wa-send-btn");
       const sendLbl = document.getElementById("wa-send-label");
+      const voiceBtn = document.getElementById("wa-voice-btn");
+      const voiceLbl = document.getElementById("wa-voice-label");
       if (sendBtn) sendBtn.setAttribute("href", waHref);
-      if (sendLbl) sendLbl.textContent = doc.ui.sendTo(activeHost.name);
+      if (sendLbl) sendLbl.textContent = isRevise ? doc.ui.sendReviseTo(activeHost.name) : doc.ui.sendConfirmTo(activeHost.name);
+      if (voiceBtn) voiceBtn.setAttribute("href", waVoiceHref);
+      if (voiceLbl) voiceLbl.textContent = doc.ui.voiceBtn(activeHost.name);
       renderDialog(doc, waMsg);
     }
 
@@ -6745,16 +6768,19 @@
       root.setAttribute("lang", state.lang);
       root.setAttribute("dir", isAr ? "rtl" : "ltr");
 
-      const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[1];
+      const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[0];
       const depMinor = Math.round(opt.groupTotalAmountMinor * (doc.pricing.depositPercent / 100));
       const balMinor = opt.groupTotalAmountMinor - depMinor;
 
       const activeHost = doc.hosts[state.selectedHostIdx] || doc.hosts[0];
       const picked = doc.ui.chips.filter((_, i) => state.pickedChips.includes(i));
-      const waMsg = picked.length
-        ? doc.ui.msgEdit(activeHost.name, opt.label, picked)
+      const isRevise = state.replyIntent === "revise";
+      const waMsg = isRevise
+        ? doc.ui.msgEdit(activeHost.name, opt.label, picked.length ? picked : [doc.ui.chips[0]])
         : doc.ui.msgYes(activeHost.name, opt.label);
-      const waHref = `https://wa.me/${activeHost.phone.replace(/[^\d]/g, "")}?text=${encodeURIComponent(waMsg)}`;
+      const activePhone = activeHost.phone.replace(/[^\d]/g, "");
+      const waHref = `https://wa.me/${activePhone}?text=${encodeURIComponent(waMsg)}`;
+      const waVoiceHref = `https://wa.me/${activePhone}`;
 
       const MIC_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M9 21h6"/></svg>`;
       const WA_SVG = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/></svg>`;
@@ -6851,7 +6877,7 @@
           </div>
         </header>
 
-        <!-- BAND 2: Ms. Safa Host Introduction + Pre-Recorded Voice Greeting -->
+        <!-- BAND 2: Ms. Safa Host Introduction (Clean, Direct, Zero Audio Player) -->
         <section id="letter" class="band band--paper band--host">
           <div class="wrap letter-grid">
             <aside class="host-column" data-reveal="curtain">
@@ -6863,32 +6889,13 @@
               </div>
             </aside>
 
-            <div class="host-voice-wrap" data-reveal="up" style="--d: 80ms;">
-              <!-- Pre-recorded Voice Note Player from Ms. Safa -->
-              <div class="letter-voice-bar" id="letter-voice-bar" data-field="/designer/voiceNoteUrl">
-                <button type="button" class="letter-voice-bar__play" id="btn-voice-toggle" aria-label="Play or pause Ms. Safa voice letter">
-                  <span id="voice-play-icon">▶</span>
-                </button>
-                <div class="letter-voice-bar__main">
-                  <div class="letter-voice-bar__meta">
-                    <span class="letter-voice-bar__label" id="voice-bar-label">${esc(doc.narrative.voiceLabel)}</span>
-                    <span class="letter-voice-bar__time" id="voice-bar-time"><bdi dir="ltr">0:00 / 0:24</bdi></span>
-                  </div>
-                  <div class="voice-wave" id="voice-wave" role="slider" aria-label="Voice letter playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-                    ${[34,62,48,84,56,96,70,42,88,64,78,46,92,58,74,40,86,52,68,36].map((h, idx) =>
-                      `<span class="voice-wave__bar" data-bar-idx="${idx}" style="--h:${h}%;--wd:${(idx % 5) * 110}ms;"></span>`
-                    ).join("")}
-                  </div>
-                </div>
-                <button type="button" class="letter-voice-bar__mute" id="btn-voice-mute" aria-label="Mute or unmute voice">
-                  <span id="voice-mute-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
-                </button>
-              </div>
-            </div>
+            <a href="#reply" class="host-direct-link" data-reveal="end" style="--d: 80ms;">
+              <span>${esc(doc.ui.hostDirectLabel)}</span>
+            </a>
           </div>
         </section>
 
-        <!-- BAND 3: EXACT Brochure Route Map UI + Self-Drawing Gold Point Animation -->
+        <!-- BAND 3: EXACT Brochure Route Map UI + Architectural Overnight Strip -->
         <section id="route-map" class="band band--paper band--ruled-top bro-route">
           <div class="wrap">
             <div class="route-header">
@@ -6897,10 +6904,28 @@
                 <p class="eyebrow">${esc(doc.route.eyebrow)}</p>
                 <h2 class="section-title" data-field="/route/title">${splitHeadline(doc.route.title)}</h2>
               </div>
-              <div class="overnight-summary" data-reveal="end" style="--d: 120ms;">
-                <p class="eyebrow">${esc(doc.route.overnightTitle)}</p>
-                <p class="overnight-summary__chain">${esc(doc.route.overnightChain)}</p>
-                <p class="overnight-summary__note" data-field="/route/description">${esc(doc.route.description)}</p>
+              <div class="overnight-strip" data-reveal="end" style="--d: 120ms;">
+                <div class="overnight-strip__top">
+                  <p class="eyebrow">${esc(doc.route.overnightTitle)}</p>
+                  <p class="overnight-strip__note" data-field="/route/description">${esc(doc.route.description)}</p>
+                </div>
+                <div class="overnight-ledger" role="list">
+                  ${[
+                    { n: 2, place: doc.route.staySegments[0].displayName, dates: doc.route.staySegments[0].datesLabel },
+                    { n: 1, place: doc.route.staySegments[1].displayName, dates: doc.route.staySegments[1].datesLabel },
+                    { n: 3, place: doc.route.staySegments[2].displayName, dates: doc.route.staySegments[2].datesLabel },
+                    { n: 3, place: doc.route.staySegments[3].displayName, dates: doc.route.staySegments[3].datesLabel }
+                  ].map((item) => `
+                    <div class="overnight-cell" role="listitem">
+                      <div class="overnight-cell__num-row">
+                        <span class="overnight-cell__num">${String(item.n).padStart(2, "0")}</span>
+                        <span class="overnight-cell__unit">${esc(item.n === 1 ? doc.ui.nightSingular : doc.ui.nightPlural)}</span>
+                      </div>
+                      <span class="overnight-cell__place">${esc(item.place)}</span>
+                      <span class="overnight-cell__dates"><bdi dir="ltr">${esc(item.dates)}</bdi></span>
+                    </div>
+                  `).join("")}
+                </div>
               </div>
             </div>
 
@@ -6988,27 +7013,7 @@
             </div>
           </div>
 
-          <!-- Royal Emerald & Gold Sticky Chapter Ribbon + Continuous 24k Gold Progress -->
-          <nav class="fora-ribbon" id="fora-ribbon" aria-label="Jump to itinerary day">
-            <div class="fora-ribbon__inner">
-              <div class="fora-ribbon__days" id="fora-ribbon-days">
-                ${doc.itinerary.days.map((d, idx) => `
-                  <button
-                    type="button"
-                    class="fora-jump-btn ${idx === 0 ? "is-active" : ""}"
-                    data-fora-jump="${idx}"
-                    aria-current="${idx === 0 ? "step" : "false"}"
-                  >${String(idx + 1).padStart(2, "0")}</button>
-                `).join("")}
-              </div>
-              <span class="fora-ribbon__active-label" id="fora-active-label">
-                ${esc(doc.itinerary.days[0].day)} · <bdi dir="ltr">${esc(doc.itinerary.days[0].date)}</bdi>
-              </span>
-            </div>
-            <div class="fora-ribbon__progress" id="fora-progress-bar" aria-hidden="true"></div>
-          </nav>
-
-          <!-- CINEMATIC SPLIT THEATER -->
+          <!-- CINEMATIC SPLIT THEATER (Zero Sticky Header Bar — Pure Uninterrupted Scroll Animation!) -->
           <div class="fora-theater" id="fora-theater">
             <!-- PINNED FULL-HEIGHT PHOTO STAGE (50% Desktop = 100vh | Full-Bleed Top 37svh Mobile!) -->
             <div class="fora-stage" id="fora-stage" aria-hidden="true">
@@ -7086,62 +7091,84 @@
           </div>
         </section>
 
-        <!-- BAND 6: Royal Arched Sanctuary Showcase (#062A20 Night Emerald + Mobile Peek Gallery) -->
-        <section id="stays" class="band band--dark is-dark">
-          <div class="wrap">
-            <div class="stays-head">
+        <!-- BAND 6: EXACT Brochure "Where You Will Stay" (Emerald Header Band + Ivory Numbered Rows & 1.35:1 Photo Pairs) -->
+        <section id="stays" class="bro-stays">
+          <div class="bro-stays__band is-dark">
+            <div class="wrap">
               <div class="section-head" data-reveal="up">
                 ${SHAMSA_DIVIDER_HTML}
                 <p class="eyebrow">${esc(doc.stays.eyebrow)}</p>
                 <h2 class="section-title">${splitHeadline(doc.stays.title)}</h2>
               </div>
-              <p class="stays-counter" id="stays-counter" aria-live="polite">01 / ${String(doc.stays.hotels.length).padStart(2, "0")}</p>
+              <p class="bro-stays__intro" data-reveal="up" style="--d: 90ms;">${esc(doc.stays.subtitle)}</p>
             </div>
+          </div>
 
-            <div class="stays-grid" id="stays-grid" data-field="/stays/hotels">
+          <div class="bro-stays__body">
+            <div class="wrap" data-field="/stays/hotels">
               ${doc.stays.hotels.map((h, i) => `
-                <article class="stay-card ${i === 0 ? "is-stay-active" : ""}" data-stay-idx="${i}" data-reveal="up" style="--d: ${(i % 2) * 110}ms;" data-field="/stays/hotels/${i}">
-                  <div class="stay-card__arch">
-                    <img src="${esc(h.image)}" alt="${esc(h.name)}" loading="lazy" />
-                    <span class="stay-card__badge">${esc(h.eyebrow)}</span>
-                    ${h.illus ? `<span class="stay-card__illus">${esc(doc.ui.illusBadge)}</span>` : ""}
-                    <div class="stay-card__overlay">
-                      <h3 class="stay-card__name">${esc(h.name)}</h3>
-                      <p class="stay-card__room">${esc(h.roomType)}</p>
+                <article class="bro-stay" data-reveal="up" style="--d: ${(i % 2) * 70}ms;" data-field="/stays/hotels/${i}">
+                  <div class="bro-stay__words">
+                    <span class="bro-stay__ordinal">${String(i + 1).padStart(2, "0")}</span>
+                    <span class="bro-stay__city">${esc(h.city)}</span>
+                    <h3 class="bro-stay__name">${esc(h.name)}</h3>
+                    <p class="bro-stay__room">${esc(h.roomType)}</p>
+                    <p class="bro-stay__intro">${esc(h.intro)}</p>
+                    <div class="bro-stay__when">
+                      <span class="bro-stay__dates"><bdi dir="ltr">${esc(h.dates)}</bdi></span>
+                      <span class="bro-stay__nights">${esc(h.nights)}</span>
                     </div>
                   </div>
-                  <p class="stay-card__desc">${esc(h.intro)}</p>
+                  <div class="bro-stay__photos ${h.roomImage ? "is-pair" : ""}">
+                    <figure class="bro-stay__photo-cell">
+                      <div class="bro-stay__pane">
+                        <img class="bro-stay__photo" src="${esc(h.image)}" alt="${esc(h.name)}" loading="lazy" />
+                        ${h.illus ? `<span class="bro-stay__illus">${esc(doc.ui.illusBadge)}</span>` : ""}
+                      </div>
+                    </figure>
+                    ${h.roomImage ? `
+                      <figure class="bro-stay__photo-cell">
+                        <div class="bro-stay__pane">
+                          <img class="bro-stay__photo" src="${esc(h.roomImage)}" alt="${esc(h.roomType)}" loading="lazy" />
+                        </div>
+                      </figure>
+                    ` : ""}
+                  </div>
                 </article>
               `).join("")}
-            </div>
-
-            <div class="stays-dots" id="stays-dots" aria-hidden="true">
-              ${doc.stays.hotels.map((_, i) => `<span class="stays-dot ${i === 0 ? "is-active" : ""}" data-stay-dot="${i}"></span>`).join("")}
             </div>
           </div>
         </section>
 
-        <!-- BAND 7: Open Brochure Investment Ledger + Merged Payment Schedule + Inclusions (#F8F4EA Paper) -->
-        <section id="pricing" class="band band--paper">
-          <div class="wrap">
-            <div class="quote-top">
-              <div class="section-head" data-reveal="up">
+        <!-- BAND 7: EXACT Brochure Investment (Emerald Ground + Left Heading + Right Ivory Paper Card with Restrained Total) -->
+        <section id="pricing" class="bro-invest is-dark">
+          <div class="wrap bro-invest__wrap">
+            <div class="bro-invest__heading" data-reveal="start">
+              <div class="section-head">
                 ${SHAMSA_DIVIDER_HTML}
                 <p class="eyebrow">${esc(doc.pricing.eyebrow)}</p>
                 <h2 class="section-title" data-field="/pricing/title">${splitHeadline(doc.pricing.title)}</h2>
                 <p class="section-lede" data-field="/pricing/description">${esc(doc.pricing.description)}</p>
               </div>
+              <div class="bro-invest__rule" aria-hidden="true"></div>
+              <a href="#reply" class="bro-invest__confirm">
+                <span>${esc(doc.ui.investCta)}</span>
+                <svg width="16" height="8" viewBox="0 0 16 8" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true"><path d="M0 4h15M12 1l3 3-3 3"/></svg>
+              </a>
             </div>
 
-            <!-- In-Place Swapped Banner (Shown ONLY when swapped to Option 2 VVIP via Side Touch) -->
-            <div class="bro-st-swapped-banner ${state.selectedOptIdx === 1 ? "is-visible" : ""}" id="bro-st-swapped-banner">
-              <span>${esc(doc.ui.st.swappedText)}</span>
-              <button type="button" class="bro-st-swapped-banner__return" id="bro-st-inline-return">${esc(doc.ui.st.swappedReturn)}</button>
-            </div>
+            <div class="bro-invest__figures" data-reveal="end" style="--d: 80ms;">
+              <!-- In-Place Swapped Banner (Shown ONLY when swapped to Option 2 VVIP via Side Touch) -->
+              <div class="bro-st-swapped-banner ${state.selectedOptIdx === 1 ? "is-visible" : ""}" id="bro-st-swapped-banner">
+                <span>${esc(doc.ui.st.swappedText)}</span>
+                <button type="button" class="bro-st-swapped-banner__return" id="bro-st-inline-return">${esc(doc.ui.st.swappedReturn)}</button>
+              </div>
 
-            <div class="quote-summary-grid">
-              <!-- Open Brochure Per-Person Ledger -> Journey Total -> Simple 2-Step Payment Schedule -->
-              <div class="quote-figure-card is-dark ${state.selectedOptIdx === 1 ? "is-vvip" : ""}" id="quote-figure-card" data-reveal="start" data-field="/pricing/options/${state.selectedOptIdx}">
+              <!-- Exact Brochure Ivory Paper Ledger Card (Per-Person -> Restrained Journey Total -> Simple Payment Schedule) -->
+              <div class="bro-invest__card ${state.selectedOptIdx === 1 ? "is-vvip" : ""}" id="quote-figure-card" data-field="/pricing/options/${state.selectedOptIdx}">
+                <span class="bro-invest__card-frame" aria-hidden="true"></span>
+                <img class="bro-invest__seal" src="./vietnam-safar-mockup-assets/vietnam-safar-seal.svg" alt="" aria-hidden="true" width="120" height="120" />
+
                 <div>
                   <div class="quote-figure-card__top">
                     <span class="eyebrow" id="price-level-label">${esc(opt.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
@@ -7159,12 +7186,12 @@
                     <tbody>
                       <tr>
                         <th scope="row">${esc(doc.ui.ledgerCols.adults)}</th>
-                        <td class="is-num" id="price-adult-val">${money(opt.perAdultMinor, opt.currency)}</td>
+                        <td class="is-num is-unit" id="price-adult-val">${money(opt.perAdultMinor, opt.currency)}</td>
                         <td class="is-num is-sub" id="price-adult-sub">${money(opt.perAdultMinor * doc.traveler.adults, opt.currency)}</td>
                       </tr>
                       <tr>
                         <th scope="row">${esc(doc.ui.ledgerCols.children)}</th>
-                        <td class="is-num" id="price-child-val">${money(opt.perChildMinor, opt.currency)}</td>
+                        <td class="is-num is-unit" id="price-child-val">${money(opt.perChildMinor, opt.currency)}</td>
                         <td class="is-num is-sub" id="price-child-sub">${money(opt.perChildMinor * doc.traveler.children, opt.currency)}</td>
                       </tr>
                     </tbody>
@@ -7194,46 +7221,13 @@
                   </div>
                 </div>
               </div>
-
-              <div class="quote-comp-panel" data-reveal="end" style="--d: 90ms;">
-                <table class="vs-table">
-                  <thead>
-                    <tr>
-                      <th scope="col" style="inline-size: 24%;"></th>
-                      <th scope="col" data-comp-col="0" class="${state.selectedOptIdx === 0 ? "is-active-col" : ""}" style="inline-size: 36%;">VIP</th>
-                      <th scope="col" data-comp-col="1" class="${state.selectedOptIdx === 1 ? "is-active-col" : ""}" style="inline-size: 40%;">VVIP</th>
-                    </tr>
-                  </thead>
-                  <tbody>
-                    ${doc.pricing.compRows.map((r) => `
-                      <tr>
-                        <th scope="row">${esc(r[0])}</th>
-                        <td data-comp-col="0" class="${state.selectedOptIdx === 0 ? "is-active-col" : ""}">${esc(r[1])}</td>
-                        <td data-comp-col="1" class="${state.selectedOptIdx === 1 ? "is-active-col" : ""}">${esc(r[2])}</td>
-                      </tr>
-                    `).join("")}
-                  </tbody>
-                </table>
-              </div>
             </div>
+          </div>
+        </section>
 
-            <!-- Optional Privileges Hairline Strip (Matches Brochure optionalEnhancements) -->
-            <div class="vs-enh-strip" data-reveal="up" data-field="/optionalEnhancements">
-              <div class="vs-enh-strip__head">
-                <p class="eyebrow">${esc(doc.ui.enhSub)}</p>
-                <h3 class="vs-enh-strip__title">${esc(doc.ui.enhTitle)}</h3>
-              </div>
-              <div class="vs-enh-strip__list">
-                ${doc.pricing.optionalEnhancements.map((e) => `
-                  <div class="vs-enh-row">
-                    <span>${esc(e.title)}</span>
-                    <span class="vs-enh-row__price"><bdi dir="ltr">${esc(e.price)}</bdi></span>
-                  </div>
-                `).join("")}
-              </div>
-            </div>
-
-            <!-- Architectural Editorial Ledger for Included & Quoted Separately (Zero Boxes, Zero Word Bullets) -->
+        <!-- BAND 7B: Included & Quoted Separately Architectural Ledger (#F8F4EA Paper) -->
+        <section id="inclusions" class="band band--paper">
+          <div class="wrap">
             <div class="covers-grid" data-field="/content/sections/inclusions_exclusions">
               <div class="covers-panel" data-reveal="up">
                 <div class="covers-panel__head">
@@ -7302,7 +7296,7 @@
           </div>
         </section>
 
-        <!-- BAND 9: "Reply with a hello" 2-Host Composer (#F8F4EA Paper) -->
+        <!-- BAND 9: Confirm or Revise · Quick Message or Voice Note Directly to Travel Advisor -->
         <section id="reply" class="band band--paper">
           <div class="wrap composer-grid">
             <div class="composer-left" data-reveal="start">
@@ -7314,17 +7308,25 @@
               </div>
 
               <div class="composer-group">
+                <span class="composer-group__label">${esc(doc.ui.labelIntent)}</span>
+                <div class="composer-opts" role="group" aria-label="Confirm or revise">
+                  <button type="button" class="composer-opt" data-reply-intent="confirm" aria-pressed="${state.replyIntent === "confirm"}">${esc(doc.ui.intentConfirm)}</button>
+                  <button type="button" class="composer-opt" data-reply-intent="revise" aria-pressed="${state.replyIntent === "revise"}">${esc(doc.ui.intentRevise)}</button>
+                </div>
+              </div>
+
+              <div class="composer-group">
                 <span class="composer-group__label">${esc(doc.ui.labelLevel)}</span>
-                <div class="composer-opts" role="group" aria-label="Preferred level">
+                <div class="composer-opts" role="group" aria-label="Selected edition">
                   ${doc.pricing.options.map((o, i) => `
                     <button type="button" class="composer-opt" data-opt-idx="${i}" aria-pressed="${i === state.selectedOptIdx}">${esc(o.label)}</button>
                   `).join("")}
                 </div>
               </div>
 
-              <div class="composer-group">
+              <div class="composer-group" id="composer-revise-group" style="opacity: ${isRevise ? "1" : "0.62"}; transition: opacity 200ms ease;">
                 <span class="composer-group__label">${esc(doc.ui.labelAdjust)}</span>
-                <div class="composer-opts" role="group" aria-label="Adjustments">
+                <div class="composer-opts" role="group" aria-label="Revision topics">
                   ${doc.ui.chips.map((c, i) => `
                     <button type="button" class="composer-opt" data-chip-idx="${i}" aria-pressed="${state.pickedChips.includes(i)}">${esc(c)}</button>
                   `).join("")}
@@ -7351,12 +7353,12 @@
                 </div>
                 <a href="${esc(waHref)}" id="wa-send-btn" target="_blank" rel="noopener" class="btn btn--gold" data-field="/designer/phone">
                   ${WA_SVG}
-                  <span id="wa-send-label">${esc(doc.ui.sendTo(activeHost.name))}</span>
+                  <span id="wa-send-label">${esc(isRevise ? doc.ui.sendReviseTo(activeHost.name) : doc.ui.sendConfirmTo(activeHost.name))}</span>
                 </a>
-                <button type="button" class="btn btn--outline-dark" data-open-dialog>
+                <a href="${esc(waVoiceHref)}" id="wa-voice-btn" target="_blank" rel="noopener" class="btn btn--outline-dark">
                   ${MIC_SVG}
-                  <span>${esc(doc.ui.voiceBtn)}</span>
-                </button>
+                  <span id="wa-voice-label">${esc(doc.ui.voiceBtn(activeHost.name))}</span>
+                </a>
                 <p class="concierge-card__foot">${esc(doc.ui.waReadyNote)}</p>
               </div>
             </div>
@@ -7370,20 +7372,10 @@
           </div>
         </footer>
 
-        <!-- Floating Glowing Voice FAB -->
+        <!-- Floating Direct Advisor Voice / Quick Message FAB -->
         <button type="button" class="voice-fab" data-open-dialog aria-label="${esc(doc.ui.dialogTitle)}" title="${esc(doc.ui.dialogTitle)}">
           ${MIC_SVG}
         </button>
-
-        <!-- Floating Autoplay Voice Letter Pill -->
-        <div class="voice-float-pill" id="voice-float-pill" role="region" aria-label="Voice letter playback">
-          <button type="button" class="voice-float-pill__btn" id="btn-float-voice-toggle" aria-label="Play or pause voice letter">
-            <span id="float-play-icon">▶</span>
-          </button>
-          <span class="voice-float-pill__eq" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="voice-float-pill__text" id="float-voice-text">${esc(doc.narrative.voiceLabel)}</span>
-          <button type="button" class="voice-float-pill__close" id="btn-float-voice-close" aria-label="Dismiss voice bar">✕</button>
-        </div>
 
         <!-- EXACT BROCHURE SIDE TOUCH ARCHITECTURAL FOLIO (Plan 135g: Edge Clasp + Flush Folio + Spatial Swap) -->
         <div class="bro-st-tuck-ghost" id="bro-st-tuck-ghost" aria-hidden="true"></div>
@@ -7412,45 +7404,9 @@
       renderDialog(doc, waMsg);
       wireHandlers(doc);
       setupRevealObserver();
-      setupSealObserver();
       initForaItineraryScroll(doc);
-      initStaysGallery();
       initSideTouchFolio(doc);
-      initVoiceLetter(doc);
       mountBrochureMap(doc);
-    }
-
-    /* Mobile Peek Sanctuary Gallery Depth Focus & Counter Sync */
-    function initStaysGallery() {
-      const grid = document.getElementById("stays-grid");
-      const counter = document.getElementById("stays-counter");
-      if (!grid) return;
-      const cards = Array.from(grid.querySelectorAll("[data-stay-idx]"));
-      const dots = Array.from(document.querySelectorAll("[data-stay-dot]"));
-      if (!cards.length) return;
-
-      let raf = 0;
-      const sync = () => {
-        raf = 0;
-        const gRect = grid.getBoundingClientRect();
-        const center = gRect.left + gRect.width * 0.46;
-        let bestIdx = 0;
-        let bestDist = Infinity;
-        cards.forEach((c, i) => {
-          const r = c.getBoundingClientRect();
-          const d = Math.abs((r.left + r.width * 0.5) - center);
-          if (d < bestDist) { bestDist = d; bestIdx = i; }
-        });
-        cards.forEach((c, i) => c.classList.toggle("is-stay-active", i === bestIdx));
-        dots.forEach((d, i) => d.classList.toggle("is-active", i === bestIdx));
-        if (counter) {
-          counter.textContent = `${String(bestIdx + 1).padStart(2, "0")} / ${String(cards.length).padStart(2, "0")}`;
-        }
-      };
-
-      grid.addEventListener("scroll", () => {
-        if (!raf) raf = requestAnimationFrame(sync);
-      }, { passive: true });
     }
 
     /* Exact Brochure Side Touch Architectural Folio Controller (Plan 135g) */
@@ -7866,178 +7822,6 @@
       sealObserver.observe(seal);
     }
 
-    /* Pre-Recorded Voice Letter Engine (Auto-plays on open + Seamless First-Gesture Fallback!) */
-    let letterAudio = null;
-    let voiceUnlockCleanup = null;
-    let voiceDismissed = false;
-
-    function fmtSec(sec) {
-      if (!Number.isFinite(sec) || sec < 0) return "0:00";
-      const m = Math.floor(sec / 60);
-      const s = Math.floor(sec % 60);
-      return `${m}:${String(s).padStart(2, "0")}`;
-    }
-
-    function initVoiceLetter(doc) {
-      if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
-      if (!letterAudio) {
-        letterAudio = new Audio();
-        letterAudio.preload = "auto";
-      }
-
-      const desiredSrc = doc.narrative.voiceAudioUrl;
-      const curAttr = letterAudio.getAttribute("data-src-key");
-      if (curAttr !== desiredSrc) {
-        letterAudio.pause();
-        letterAudio.src = desiredSrc;
-        letterAudio.setAttribute("data-src-key", desiredSrc);
-        letterAudio.currentTime = 0;
-      }
-
-      const bar = document.getElementById("letter-voice-bar");
-      const pill = document.getElementById("voice-float-pill");
-      const playIcon = document.getElementById("voice-play-icon");
-      const floatIcon = document.getElementById("float-play-icon");
-      const floatText = document.getElementById("float-voice-text");
-      const barLabel = document.getElementById("voice-bar-label");
-      const barTime = document.getElementById("voice-bar-time");
-      const muteIcon = document.getElementById("voice-mute-icon");
-      const wave = document.getElementById("voice-wave");
-      const waveBars = wave ? [...wave.querySelectorAll(".voice-wave__bar")] : [];
-
-      let waitingForUnlock = false;
-
-      function syncVoiceUi() {
-        const playing = !letterAudio.paused && !letterAudio.ended;
-        const dur = Number.isFinite(letterAudio.duration) ? letterAudio.duration : (doc.lang === "ar" ? 41.9 : 23.6);
-        const cur = letterAudio.currentTime || 0;
-        const ratio = dur > 0 ? Math.min(1, cur / dur) : 0;
-
-        bar?.classList.toggle("is-playing", playing);
-        pill?.classList.toggle("is-playing", playing);
-        if (playIcon) playIcon.textContent = playing ? "❚❚" : "▶";
-        if (floatIcon) floatIcon.textContent = playing ? "❚❚" : "▶";
-        if (muteIcon) muteIcon.innerHTML = letterAudio.muted
-          ? `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><line x1="23" y1="9" x2="17" y2="15"/><line x1="17" y1="9" x2="23" y2="15"/></svg>`
-          : `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>`;
-        if (barTime) barTime.innerHTML = `<bdi dir="ltr">${fmtSec(cur)} / ${fmtSec(dur)}</bdi>`;
-        if (barLabel) barLabel.textContent = playing ? doc.narrative.voicePlayingLabel : (waitingForUnlock ? doc.narrative.voiceUnlockLabel : doc.narrative.voiceLabel);
-        if (floatText) floatText.textContent = playing ? `${doc.narrative.voicePlayingLabel} · ${fmtSec(cur)}` : (waitingForUnlock ? doc.narrative.voiceUnlockLabel : doc.narrative.voiceLabel);
-
-        const activeCount = Math.round(ratio * waveBars.length);
-        waveBars.forEach((b, i) => b.classList.toggle("is-played", i < activeCount));
-        wave?.setAttribute("aria-valuenow", String(Math.round(ratio * 100)));
-
-        if (pill && !voiceDismissed) {
-          pill.classList.toggle("is-visible", playing || waitingForUnlock);
-        }
-      }
-
-      letterAudio.onloadedmetadata = () => syncVoiceUi();
-      letterAudio.ontimeupdate = () => syncVoiceUi();
-      letterAudio.onplay = () => {
-        waitingForUnlock = false;
-        if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
-        syncVoiceUi();
-      };
-      letterAudio.onpause = () => syncVoiceUi();
-      letterAudio.onended = () => {
-        waitingForUnlock = false;
-        letterAudio.currentTime = 0;
-        syncVoiceUi();
-        pill?.classList.remove("is-visible");
-      };
-
-      const togglePlay = () => {
-        voiceDismissed = false;
-        if (letterAudio.paused || letterAudio.ended) {
-          letterAudio.play().then(() => {
-            waitingForUnlock = false;
-            syncVoiceUi();
-          }).catch(() => {});
-        } else {
-          waitingForUnlock = false;
-          letterAudio.pause();
-        }
-      };
-
-      document.getElementById("btn-voice-toggle")?.addEventListener("click", (e) => { e.stopPropagation(); togglePlay(); });
-      document.getElementById("btn-float-voice-toggle")?.addEventListener("click", (e) => { e.stopPropagation(); togglePlay(); });
-      pill?.addEventListener("click", (e) => {
-        if (e.target?.closest?.("#btn-float-voice-close, #btn-float-voice-toggle")) return;
-        togglePlay();
-      });
-      document.getElementById("btn-voice-mute")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        letterAudio.muted = !letterAudio.muted;
-        syncVoiceUi();
-      });
-      document.getElementById("btn-float-voice-close")?.addEventListener("click", (e) => {
-        e.stopPropagation();
-        voiceDismissed = true;
-        waitingForUnlock = false;
-        letterAudio.pause();
-        pill?.classList.remove("is-visible");
-        if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
-      });
-
-      if (wave) {
-        wave.addEventListener("click", (e) => {
-          const rect = wave.getBoundingClientRect();
-          const ratio = Math.min(1, Math.max(0, (e.clientX - rect.left) / rect.width));
-          const dur = Number.isFinite(letterAudio.duration) ? letterAudio.duration : 24;
-          letterAudio.currentTime = (doc.lang === "ar" ? (1 - ratio) : ratio) * dur;
-          if (letterAudio.paused) letterAudio.play().catch(() => {});
-          syncVoiceUi();
-        });
-      }
-
-      // Attempt immediate unmuted autoplay on page load / refresh; if blocked by Chrome/Safari policy,
-      // keep the golden prompt visible and stay armed across real tap/click/key events until play() succeeds!
-      const armUnlock = () => {
-        waitingForUnlock = true;
-        syncVoiceUi();
-        const tryUnlock = (ev) => {
-          if (ev.target?.closest?.("#btn-float-voice-close, #btn-voice-mute, #btn-voice-toggle, #btn-float-voice-toggle")) return;
-          if (voiceDismissed || !letterAudio.paused) {
-            if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
-            return;
-          }
-          const p = letterAudio.play();
-          if (p && typeof p.then === "function") {
-            p.then(() => {
-              waitingForUnlock = false;
-              if (voiceUnlockCleanup) { voiceUnlockCleanup(); voiceUnlockCleanup = null; }
-              syncVoiceUi();
-            }).catch(() => {
-              // Gesture did not qualify as user activation (e.g. passive scroll swipe) -> keep armed!
-            });
-          }
-        };
-        const evts = ["click", "touchend", "pointerup", "keydown"];
-        evts.forEach((t) => window.addEventListener(t, tryUnlock, { passive: true, capture: true }));
-        voiceUnlockCleanup = () => {
-          evts.forEach((t) => window.removeEventListener(t, tryUnlock, { capture: true }));
-        };
-      };
-
-      if (!voiceDismissed) {
-        const playPromise = letterAudio.play();
-        if (playPromise && typeof playPromise.then === "function") {
-          playPromise.then(() => {
-            waitingForUnlock = false;
-            syncVoiceUi();
-          }).catch(() => {
-            armUnlock();
-          });
-        } else {
-          syncVoiceUi();
-        }
-      } else {
-        syncVoiceUi();
-      }
-    }
-
     function wireHandlers(doc) {
       root.querySelectorAll("[data-inline-lang]").forEach((btn) => {
         btn.addEventListener("click", () => setLang(btn.getAttribute("data-inline-lang")));
@@ -8089,12 +7873,23 @@
         });
       });
 
+      // Confirm vs Revise intent toggle + Revision topic chips
+      root.querySelectorAll("[data-reply-intent]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          state.replyIntent = btn.getAttribute("data-reply-intent") === "revise" ? "revise" : "confirm";
+          updateComposerLive();
+        });
+      });
+
       root.querySelectorAll("[data-chip-idx]").forEach((btn) => {
         btn.addEventListener("click", () => {
           const idx = Number(btn.getAttribute("data-chip-idx"));
           const pos = state.pickedChips.indexOf(idx);
           if (pos >= 0) state.pickedChips.splice(pos, 1);
-          else state.pickedChips.push(idx);
+          else {
+            state.pickedChips.push(idx);
+            state.replyIntent = "revise";
+          }
           updateComposerLive();
         });
       });
