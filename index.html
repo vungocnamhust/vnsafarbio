@@ -1129,90 +1129,54 @@
     }
 
     /* ==========================================================================
-       BAND 2: Royal Personal Letter + Pre-Recorded Voice Player + Stamped Seal
+       BAND 2: Ms. Safa Host Strip + Pre-Recorded Voice Greeting
        ========================================================================== */
+    .band--host {
+      padding-block: clamp(2.15rem, 4.2cqi, 3.25rem);
+    }
+
     .letter-grid {
       display: grid;
-      grid-template-columns: 16.5rem minmax(0, 1fr);
-      gap: clamp(1.75rem, 5cqi, 4.25rem);
-      align-items: start;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.95fr);
+      gap: clamp(1.5rem, 4cqi, 3.5rem);
+      align-items: center;
     }
 
     .host-column {
       display: flex;
-      flex-direction: column;
-      gap: 0.9rem;
+      flex-direction: row;
+      align-items: center;
+      gap: clamp(1rem, 2.2cqi, 1.5rem);
+      min-inline-size: 0;
     }
 
     .host-column__portrait {
-      inline-size: 100%;
-      max-inline-size: 16.5rem;
+      inline-size: clamp(6.25rem, 11cqi, 7.75rem);
+      flex: none;
     }
 
     .host-column__name {
-      font-size: 1.75rem;
+      font-size: clamp(1.5rem, 2.4cqi, 1.8rem);
       color: var(--forest);
+      line-height: 1.15;
     }
 
     .host-column__title {
       color: var(--ochre);
       font-size: 0.85rem;
       font-weight: 600;
-      margin-block-start: 0.12rem;
+      margin-block-start: 0.2rem;
     }
 
     .host-column__note {
       color: var(--muted);
       font-size: 0.91rem;
-      margin-block-start: 0.25rem;
+      margin-block-start: 0.35rem;
+      max-inline-size: 40ch;
     }
 
-    .letter-content {
-      display: flex;
-      flex-direction: column;
-      gap: 1.5rem;
+    .host-voice-wrap {
       min-inline-size: 0;
-    }
-
-    /* Royal Parchment Personal Letter Sheet (Compact on Mobile, Stamped with Official Seal) */
-    .vs-letter-sheet {
-      position: relative;
-      background: var(--card);
-      border: 1px solid var(--line);
-      padding: 6px;
-    }
-
-    .vs-letter-sheet__inner {
-      position: relative;
-      border: 1px solid rgba(198, 161, 91, 0.42);
-      padding: clamp(1.5rem, 3.6cqi, 2.85rem);
-      display: flex;
-      flex-direction: column;
-      gap: 1.15rem;
-    }
-
-    .vs-letter-sheet__salutation {
-      font-family: var(--font-h3);
-      font-style: italic;
-      font-size: 1.42rem;
-      color: var(--ochre);
-      line-height: 1.28;
-    }
-
-    .proposal-viewport[lang="ar"] .vs-letter-sheet__salutation {
-      font-style: normal;
-      font-size: 1.32rem;
-      line-height: 1.55;
-    }
-
-    .vs-letter-sheet__body {
-      display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      color: var(--ink);
-      font-size: 0.99rem;
-      line-height: 1.72;
-      max-inline-size: 58ch;
     }
 
     /* Embedded Royal Pre-Recorded Voice Letter Bar */
@@ -4937,12 +4901,8 @@
       }
 
       .host-column__portrait {
-        inline-size: 6.5rem;
+        inline-size: 6.25rem;
         flex: none;
-      }
-
-      .vs-letter-sheet__inner {
-        padding: 1.35rem 1.15rem 1.45rem;
       }
 
       .vs-seal-wrap {
@@ -6646,8 +6606,8 @@
           </div>
         </header>
 
-        <!-- BAND 2: Royal Personal Letter + Pre-Recorded Voice Note + Stamped Official Seal -->
-        <section id="letter" class="band band--paper">
+        <!-- BAND 2: Ms. Safa Host Introduction + Pre-Recorded Voice Greeting -->
+        <section id="letter" class="band band--paper band--host">
           <div class="wrap letter-grid">
             <aside class="host-column" data-reveal="curtain">
               <img class="host-column__portrait" src="${esc(doc.hosts[0].portrait)}" alt="${esc(doc.hosts[0].name)}" data-field="/designer/image" />
@@ -6658,60 +6618,27 @@
               </div>
             </aside>
 
-            <div class="letter-content">
-              <div class="section-head" data-reveal="up">
-                ${SHAMSA_DIVIDER_HTML}
-                <p class="eyebrow">${esc(doc.ui.expertEyebrow)}</p>
-                <h2 class="section-title" data-field="/narrative/journeyOverviewTitle">${splitHeadline(doc.narrative.journeyOverviewTitle)}</h2>
-              </div>
-
-              <article class="vs-letter-sheet" data-reveal="up" style="--d: 90ms;">
-                <span class="licence-corner licence-corner--tl">${KHATAM_CORNER_SVG}</span>
-                <span class="licence-corner licence-corner--tr">${KHATAM_CORNER_SVG}</span>
-                <span class="licence-corner licence-corner--bl">${KHATAM_CORNER_SVG}</span>
-                <span class="licence-corner licence-corner--br">${KHATAM_CORNER_SVG}</span>
-
-                <div class="vs-letter-sheet__inner">
-                  <p class="vs-letter-sheet__salutation">${esc(doc.narrative.letterSalutation)}</p>
-                  <div class="vs-letter-sheet__body" data-field="/narrative/letterBody1">
-                    ${doc.narrative.letterBody1.split(/\n\s*\n/).map((para) => `<p>${esc(para.trim())}</p>`).join("")}
+            <div class="host-voice-wrap" data-reveal="up" style="--d: 80ms;">
+              <!-- Pre-recorded Voice Note Player from Ms. Safa -->
+              <div class="letter-voice-bar" id="letter-voice-bar" data-field="/designer/voiceNoteUrl">
+                <button type="button" class="letter-voice-bar__play" id="btn-voice-toggle" aria-label="Play or pause Ms. Safa voice letter">
+                  <span id="voice-play-icon">▶</span>
+                </button>
+                <div class="letter-voice-bar__main">
+                  <div class="letter-voice-bar__meta">
+                    <span class="letter-voice-bar__label" id="voice-bar-label">${esc(doc.narrative.voiceLabel)}</span>
+                    <span class="letter-voice-bar__time" id="voice-bar-time"><bdi dir="ltr">0:00 / 0:24</bdi></span>
                   </div>
-
-                  <!-- Pre-recorded Voice Note Player synced to this exact letter (autoplays on open) -->
-                  <div class="letter-voice-bar" id="letter-voice-bar" data-field="/designer/voiceNoteUrl">
-                    <button type="button" class="letter-voice-bar__play" id="btn-voice-toggle" aria-label="Play or pause Ms. Safa voice letter">
-                      <span id="voice-play-icon">▶</span>
-                    </button>
-                    <div class="letter-voice-bar__main">
-                      <div class="letter-voice-bar__meta">
-                        <span class="letter-voice-bar__label" id="voice-bar-label">${esc(doc.narrative.voiceLabel)}</span>
-                        <span class="letter-voice-bar__time" id="voice-bar-time"><bdi dir="ltr">0:00 / 0:24</bdi></span>
-                      </div>
-                      <div class="voice-wave" id="voice-wave" role="slider" aria-label="Voice letter playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
-                        ${[34,62,48,84,56,96,70,42,88,64,78,46,92,58,74,40,86,52,68,36].map((h, idx) =>
-                          `<span class="voice-wave__bar" data-bar-idx="${idx}" style="--h:${h}%;--wd:${(idx % 5) * 110}ms;"></span>`
-                        ).join("")}
-                      </div>
-                    </div>
-                    <button type="button" class="letter-voice-bar__mute" id="btn-voice-mute" aria-label="Mute or unmute voice">
-                      <span id="voice-mute-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
-                    </button>
-                  </div>
-
-                  <!-- Signature & Animated Stamped Vietnam Safar Seal -->
-                  <div class="vs-letter-sig">
-                    <div class="vs-letter-sig__text">
-                      <span class="vs-letter-sig__warmly">${esc(doc.narrative.letterSignoff)}</span>
-                      <span class="vs-letter-sig__name">${esc(doc.hosts[0].name)}</span>
-                      <span class="vs-letter-sig__role">${esc(doc.hosts[0].role)}</span>
-                    </div>
-                    <span class="vs-seal-wrap" id="vs-letter-seal" aria-label="Official Vietnam Safar Seal">
-                      <span class="vs-seal-ink" aria-hidden="true"></span>
-                      <img class="vs-seal-svg" src="./vietnam-safar-mockup-assets/vietnam-safar-seal.svg" alt="" aria-hidden="true" width="220" height="220" />
-                    </span>
+                  <div class="voice-wave" id="voice-wave" role="slider" aria-label="Voice letter playback progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                    ${[34,62,48,84,56,96,70,42,88,64,78,46,92,58,74,40,86,52,68,36].map((h, idx) =>
+                      `<span class="voice-wave__bar" data-bar-idx="${idx}" style="--h:${h}%;--wd:${(idx % 5) * 110}ms;"></span>`
+                    ).join("")}
                   </div>
                 </div>
-              </article>
+                <button type="button" class="letter-voice-bar__mute" id="btn-voice-mute" aria-label="Mute or unmute voice">
+                  <span id="voice-mute-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg></span>
+                </button>
+              </div>
             </div>
           </div>
         </section>
