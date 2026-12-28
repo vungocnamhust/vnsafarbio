@@ -587,11 +587,6 @@
       28%, 100% { transform: translateX(260%) skewX(-22deg); }
     }
 
-    @keyframes mashrabiya-drift {
-      0%, 100% { opacity: 0.25; }
-      50% { opacity: 0.34; }
-    }
-
     .hero-anim {
       animation: hero-line-rise 880ms var(--ease-royal) var(--hd, 0ms) both;
     }
@@ -643,46 +638,6 @@
       position: relative;
       z-index: 2;
       min-inline-size: 0;
-    }
-
-    /* Authentic Arabian Ogee Lantern Mashrabiya + 8-Fold Shamsa Tessellation */
-    .mashrabiya-hero {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: url("./vietnam-safar-mockup-assets/arabian-khatam-mashrabiya.svg") 0 0 / 168px;
-      opacity: 0.28;
-      -webkit-mask-image: linear-gradient(112deg, transparent 22%, rgba(0, 0, 0, 0.78) 62%, #000 100%);
-      mask-image: linear-gradient(112deg, transparent 22%, rgba(0, 0, 0, 0.78) 62%, #000 100%);
-      animation: mashrabiya-drift 9s ease-in-out infinite;
-    }
-
-    .proposal-viewport[dir="rtl"] .mashrabiya-hero {
-      -webkit-mask-image: linear-gradient(248deg, transparent 22%, rgba(0, 0, 0, 0.78) 62%, #000 100%);
-      mask-image: linear-gradient(248deg, transparent 22%, rgba(0, 0, 0, 0.78) 62%, #000 100%);
-    }
-
-    .mashrabiya-edges {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: url("./vietnam-safar-mockup-assets/arabian-khatam-mashrabiya.svg") 0 0 / 164px;
-      opacity: 0.26;
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.72) 8%, transparent 23%, transparent 77%, rgba(0, 0, 0, 0.72) 92%, #000 100%);
-      mask-image: linear-gradient(90deg, #000 0%, rgba(0, 0, 0, 0.72) 8%, transparent 23%, transparent 77%, rgba(0, 0, 0, 0.72) 92%, #000 100%);
-    }
-
-    .mashrabiya-light {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      pointer-events: none;
-      background: url("./vietnam-safar-mockup-assets/arabian-khatam-light.svg") 0 0 / 172px;
-      opacity: 0.16;
-      -webkit-mask-image: linear-gradient(90deg, #000 0%, transparent 15%, transparent 85%, #000 100%);
-      mask-image: linear-gradient(90deg, #000 0%, transparent 15%, transparent 85%, #000 100%);
     }
 
     /* Editorial Gold Hairline Lead-in (Zero cliché AI star icons — pure architectural luxury) */
@@ -3693,16 +3648,6 @@
       transform: rotate(180deg) translate3d(5px, 0, 0);
     }
 
-    .quote-figure-card__mash {
-      position: absolute;
-      inset: 0;
-      background: url("./vietnam-safar-mockup-assets/arabian-khatam-mashrabiya.svg") 0 0 / 150px;
-      opacity: 0.16;
-      -webkit-mask-image: radial-gradient(circle at 90% 10%, #000 0%, transparent 66%);
-      mask-image: radial-gradient(circle at 90% 10%, #000 0%, transparent 66%);
-      pointer-events: none;
-    }
-
     .quote-figure-card > * {
       position: relative;
       z-index: 2;
@@ -4274,16 +4219,6 @@
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 0.75rem;
       border-block-end: 1px solid var(--line-dark);
-    }
-
-    .concierge-card__mash {
-      position: absolute;
-      inset: 0;
-      background: url("./vietnam-safar-mockup-assets/arabian-khatam-mashrabiya.svg") 0 0 / 136px;
-      opacity: 0.28;
-      -webkit-mask-image: linear-gradient(120deg, transparent 30%, #000 100%);
-      mask-image: linear-gradient(120deg, transparent 30%, #000 100%);
-      pointer-events: none;
     }
 
     .host-tab {
@@ -4910,12 +4845,6 @@
         background: linear-gradient(180deg, #093427 0%, #093427 65%, #062A20 100%);
       }
 
-      .band--cover .mashrabiya-hero {
-        opacity: 0.14;
-        -webkit-mask-image: linear-gradient(180deg, transparent 52%, #000 100%);
-        mask-image: linear-gradient(180deg, transparent 52%, #000 100%);
-      }
-
       .cover-nav {
         padding-block: 0.78rem;
         margin-block-end: 0;
@@ -5088,7 +5017,6 @@
       .hero-arch-wrap > img,
       .hero-arch-svg .arch-draw,
       .hero-arch-svg .spandrel-bloom,
-      .mashrabiya-hero,
       .btn--gold::after,
       .licence-frame::after,
       .hero-arch-sheen::after,
@@ -6636,9 +6564,8 @@
           </div>
         </div>
 
-        <!-- BAND 1: Royal Arrival Cover with Authentic Mashrabiya + Islimi Spandrel Ogee Arch -->
+        <!-- BAND 1: Royal Arrival Cover -->
         <header id="cover" class="band band--forest band--cover is-dark">
-          <div class="mashrabiya-hero" aria-hidden="true"></div>
           <div class="wrap">
             <nav class="cover-nav" aria-label="Proposal sections">
               <a href="#cover" class="wordmark" data-field="/brand/logo">
@@ -6721,7 +6648,6 @@
 
         <!-- BAND 2: Royal Personal Letter + Pre-Recorded Voice Note + Stamped Official Seal -->
         <section id="letter" class="band band--paper">
-          <div class="mashrabiya-light" aria-hidden="true"></div>
           <div class="wrap letter-grid">
             <aside class="host-column" data-reveal="curtain">
               <img class="host-column__portrait" src="${esc(doc.hosts[0].portrait)}" alt="${esc(doc.hosts[0].name)}" data-field="/designer/image" />
@@ -6854,7 +6780,6 @@
 
         <!-- BAND 4: Signature Trip Highlights Crafted for Gulf Families (#062A20) -->
         <section id="trip-highlights" class="band band--dark is-dark">
-          <div class="mashrabiya-edges" aria-hidden="true"></div>
           <div class="wrap">
             <div class="prayer-head">
               <div class="section-head" data-reveal="up">
@@ -6995,7 +6920,6 @@
 
         <!-- BAND 6: Royal Arched Sanctuary Showcase (#062A20 Night Emerald + Mobile Peek Gallery) -->
         <section id="stays" class="band band--dark is-dark">
-          <div class="mashrabiya-edges" aria-hidden="true"></div>
           <div class="wrap">
             <div class="stays-head">
               <div class="section-head" data-reveal="up">
@@ -7050,7 +6974,6 @@
             <div class="quote-summary-grid">
               <!-- Open Brochure Per-Person Ledger -> Journey Total -> Simple 2-Step Payment Schedule -->
               <div class="quote-figure-card is-dark ${state.selectedOptIdx === 1 ? "is-vvip" : ""}" id="quote-figure-card" data-reveal="start" data-field="/pricing/options/${state.selectedOptIdx}">
-                <div class="quote-figure-card__mash" aria-hidden="true"></div>
                 <div>
                   <div class="quote-figure-card__top">
                     <span class="eyebrow" id="price-level-label">${esc(opt.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
@@ -7213,7 +7136,6 @@
 
         <!-- BAND 9: "Reply with a hello" 2-Host Composer (#F8F4EA Paper) -->
         <section id="reply" class="band band--paper">
-          <div class="mashrabiya-light" aria-hidden="true"></div>
           <div class="wrap composer-grid">
             <div class="composer-left" data-reveal="start">
               <div class="section-head">
@@ -7244,7 +7166,6 @@
 
             <div class="concierge-card is-dark" data-reveal="end" style="--d: 100ms;">
               <div class="concierge-card__header">
-                <div class="concierge-card__mash" aria-hidden="true"></div>
                 ${doc.hosts.map((h, i) => `
                   <button type="button" class="host-tab" data-host-idx="${i}" aria-pressed="${i === state.selectedHostIdx}">
                     ${hostAvatarHtml(h, false)}
