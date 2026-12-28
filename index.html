@@ -2924,40 +2924,90 @@
     }
 
     /* ==========================================================================
-       BAND 8: Quotation + Animated Number Roll + Diplomatic Licence with Khatam Corners
+       BAND 8: Touch-Sized & Touch-Slideable Quotation + Animated Number Roll + Licence
        ========================================================================== */
     .quote-top {
       display: flex;
       flex-wrap: wrap;
       align-items: flex-end;
       justify-content: space-between;
-      gap: 1.5rem 3rem;
-      margin-block-end: 2.15rem;
+      gap: 1.5rem 2.5rem;
+      margin-block-end: 2rem;
     }
 
+    /* Touch-Sized Segmented Control (min 56px thumb height + sliding emerald indicator) */
     .level-tabs {
-      display: inline-flex;
-      gap: 2rem;
-      border-block-end: 1px solid var(--line);
+      --active-idx: 1;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      inline-size: min(100%, 24.5rem);
+      padding: 4px;
+      background: var(--card);
+      border: 1px solid rgba(198, 161, 91, 0.75);
+      isolation: isolate;
+      touch-action: manipulation;
+    }
+
+    .level-tabs__glider {
+      position: absolute;
+      inset-block: 4px;
+      inset-inline-start: 4px;
+      inline-size: calc(50% - 4px);
+      background: linear-gradient(135deg, var(--forest-glow) 0%, var(--forest) 65%, #072C21 100%);
+      border: 1px solid rgba(227, 203, 148, 0.55);
+      box-shadow: 0 8px 22px rgba(6, 42, 32, 0.18);
+      transform: translate3d(calc(var(--active-idx, 1) * 100% * var(--dir-sign, 1)), 0, 0);
+      transition: transform 380ms var(--ease-royal);
+      z-index: 0;
+      pointer-events: none;
     }
 
     .level-tab {
+      position: relative;
+      z-index: 1;
       appearance: none;
       background: transparent;
       border: 0;
-      border-block-end: 2px solid transparent;
-      padding: 0.5rem 0 0.72rem;
-      margin-block-end: -1px;
+      min-block-size: 3.45rem;
+      padding: 0.55rem 0.85rem;
       cursor: pointer;
-      font-size: 1rem;
-      font-weight: 600;
-      color: var(--muted);
-      transition: color 220ms ease, border-color 220ms ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.12rem;
+      color: var(--forest);
+      transition: color 260ms ease, transform 160ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .level-tab:active {
+      transform: scale(0.98);
+    }
+
+    .level-tab__name {
+      font-size: 0.96rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      line-height: 1.1;
+    }
+
+    .level-tab__price {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--ochre);
+      font-variant-numeric: tabular-nums;
+      transition: color 260ms ease;
     }
 
     .level-tab[aria-pressed="true"] {
-      color: var(--forest);
-      border-block-end-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .level-tab[aria-pressed="true"] .level-tab__price {
+      color: var(--on-dark-muted);
     }
 
     .quote-summary-grid {
@@ -2967,17 +3017,93 @@
       align-items: stretch;
     }
 
+    /* Touch-Slide Carousel Container (Single Active Card on Desktop | Native Snap Carousel on Mobile!) */
+    .quote-carousel-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      min-inline-size: 0;
+    }
+
+    .quote-carousel {
+      display: block;
+      position: relative;
+      block-size: 100%;
+    }
+
     .quote-figure-card {
       position: relative;
       overflow: hidden;
       background: radial-gradient(ellipse 90% 80% at 80% 15%, var(--forest-glow) 0%, var(--forest) 65%, #072C21 100%);
       color: var(--on-dark);
-      padding: clamp(1.75rem, 3.6cqi, 2.85rem);
+      padding: clamp(1.75rem, 3.6cqi, 2.75rem);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 1.7rem;
-      border: 1px solid rgba(227, 203, 148, 0.34);
+      gap: 1.65rem;
+      border: 1px solid rgba(227, 203, 148, 0.38);
+      block-size: 100%;
+      touch-action: pan-y;
+      transition: border-color 300ms ease, box-shadow 300ms ease;
+    }
+
+    .quote-figure-card--vvip {
+      background: radial-gradient(ellipse 90% 85% at 82% 14%, #1A5C46 0%, #093528 58%, #041D15 100%);
+      border-color: rgba(227, 203, 148, 0.62);
+    }
+
+    /* Desktop shows only the active tier card (with smooth number-roll on switch!) */
+    .quote-figure-card:not(.is-desktop-active) {
+      display: none;
+    }
+
+    .quote-carousel-dots {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .quote-dots-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.3rem;
+    }
+
+    .quote-dot-btn {
+      appearance: none;
+      border: 0;
+      background: transparent;
+      inline-size: 2.75rem;
+      block-size: 2.75rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .quote-dot-btn::before {
+      content: "";
+      inline-size: 0.5rem;
+      block-size: 0.5rem;
+      border-radius: 999px;
+      background: rgba(11, 61, 46, 0.28);
+      transition: inline-size 280ms var(--ease-royal), background-color 280ms ease;
+    }
+
+    .quote-dot-btn[aria-pressed="true"]::before {
+      inline-size: 1.65rem;
+      background: var(--forest);
+    }
+
+    .quote-swipe-hint {
+      font-size: 0.78rem;
+      color: var(--ochre);
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
     }
 
     .quote-figure-card__mash {
@@ -3005,7 +3131,7 @@
     .quote-figure-card__amount {
       font-family: var(--serif-en);
       font-weight: 500;
-      font-size: clamp(3rem, 6cqi, 5rem);
+      font-size: clamp(2.85rem, 6cqi, 4.9rem);
       line-height: 1;
       letter-spacing: -0.025em;
       color: var(--on-dark);
@@ -3034,10 +3160,10 @@
       font-variant-numeric: tabular-nums;
     }
 
+    /* Touch-Sized Disclosure Button (min 48px height, full-width bordered, rotating chevron!) */
     .quiet-details {
-      border-block-start: 1px solid var(--line-dark);
-      padding-block-start: 0.9rem;
-      font-size: 0.87rem;
+      margin-block-start: 1.15rem;
+      font-size: 0.88rem;
     }
 
     .quiet-details summary {
@@ -3045,20 +3171,47 @@
       cursor: pointer;
       color: var(--gold-light);
       font-weight: 500;
-      display: inline-flex;
+      min-block-size: 3.1rem;
+      padding: 0.72rem 1rem;
+      border: 1px solid rgba(227, 203, 148, 0.36);
+      background: rgba(4, 24, 18, 0.34);
+      display: flex;
       align-items: center;
-      gap: 0.4rem;
+      justify-content: space-between;
+      gap: 0.75rem;
+      transition: background-color 200ms ease, border-color 200ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .quiet-details summary:hover {
+      background: rgba(227, 203, 148, 0.12);
+      border-color: var(--gold-light);
     }
 
     .quiet-details summary::-webkit-details-marker {
       display: none;
     }
 
+    .touch-chev {
+      flex: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 260ms var(--ease-royal);
+    }
+
+    details[open] > summary .touch-chev {
+      transform: rotate(180deg);
+    }
+
     .quiet-details__body {
-      margin-block-start: 0.72rem;
+      margin-block-start: 0.85rem;
+      padding: 0.85rem 1rem;
+      border: 1px solid rgba(227, 203, 148, 0.2);
+      background: rgba(4, 24, 18, 0.25);
       display: flex;
       flex-direction: column;
-      gap: 0.4rem;
+      gap: 0.55rem;
       color: var(--on-dark-muted);
     }
 
@@ -3085,7 +3238,7 @@
 
     .vs-table th,
     .vs-table td {
-      padding: 0.76rem 0.58rem;
+      padding: 0.78rem 0.58rem;
       text-align: start;
       vertical-align: top;
       font-size: 0.89rem;
@@ -3094,11 +3247,16 @@
     }
 
     .vs-table thead th {
-      font-size: 0.77rem;
+      font-size: 0.78rem;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: var(--ochre);
       border-block-end: 1px solid var(--gold);
+    }
+
+    .vs-table thead th[data-opt-idx] {
+      cursor: pointer;
+      min-block-size: 2.75rem;
     }
 
     .vs-table tbody th {
@@ -3112,7 +3270,7 @@
     }
 
     .vs-table .is-active-col {
-      background: rgba(198, 161, 91, 0.13);
+      background: rgba(198, 161, 91, 0.15);
     }
 
     .covers-grid {
@@ -3153,8 +3311,8 @@
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
-      align-items: baseline;
-      gap: 0.75rem 2rem;
+      align-items: center;
+      gap: 0.95rem 2rem;
       font-size: 0.87rem;
       color: var(--muted);
     }
@@ -3162,8 +3320,23 @@
     .terms-strip summary {
       list-style: none;
       cursor: pointer;
-      color: var(--ochre);
+      color: var(--forest);
       font-weight: 600;
+      min-block-size: 3rem;
+      padding: 0.65rem 1.15rem;
+      border: 1px solid rgba(198, 161, 91, 0.75);
+      background: var(--card);
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.65rem;
+      transition: border-color 200ms ease, background-color 200ms ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .terms-strip summary:hover {
+      border-color: var(--forest);
+      background: #FFFDF8;
     }
 
     .terms-strip summary::-webkit-details-marker {
@@ -3682,6 +3855,45 @@
         scroll-snap-align: start;
       }
 
+      /* Mobile Touch-Slide Native Snap Carousel for VIP <-> VVIP Quote Cards! */
+      .level-tabs {
+        inline-size: 100%;
+      }
+
+      .quote-carousel {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        -webkit-overflow-scrolling: touch;
+        gap: 0.85rem;
+        margin-inline: calc(var(--gutter) * -1);
+        padding-inline: var(--gutter);
+        scroll-padding-inline: var(--gutter);
+        scrollbar-width: none;
+      }
+
+      .quote-carousel::-webkit-scrollbar {
+        display: none;
+      }
+
+      .quote-figure-card,
+      .quote-figure-card:not(.is-desktop-active) {
+        display: flex;
+        flex: 0 0 90%;
+        scroll-snap-align: start;
+        scroll-snap-stop: always;
+        touch-action: pan-x pan-y;
+      }
+
+      .quote-carousel-dots {
+        display: flex;
+      }
+
+      .terms-strip details,
+      .terms-strip summary {
+        inline-size: 100%;
+      }
+
       .fora-theater {
         grid-template-columns: minmax(0, 1fr);
       }
@@ -4074,8 +4286,13 @@
 
       .stay-card:hover,
       .voice-fab:hover,
-      .display-route-map-dot:hover {
+      .display-route-map-dot:hover,
+      .level-tab:active {
         transform: none;
+      }
+
+      .level-tabs__glider {
+        transition: none;
       }
     }
 
@@ -4489,6 +4706,7 @@
           depositPrefix: "To hold dates (30%)",
           breakdownLink: "Per-traveller breakdown & optional enhancements",
           termsLink: "Cancellation & change terms",
+          swipeHint: "Swipe card or tap to compare",
           replyEyebrow: "No forms · Direct WhatsApp",
           replyTitle: "Reply | with a hello",
           replySub: "Choose your preferred level and anything you would like adjusted. Your message writes itself.",
@@ -4695,6 +4913,7 @@
           depositPrefix: "لتثبيت المواعيد (30%)",
           breakdownLink: "تفصيل المسافرين والخيارات الإضافية",
           termsLink: "سياسة التعديل والإلغاء",
+          swipeHint: "اسحب البطاقة أو اضغط للمقارنة",
           replyEyebrow: "بلا نماذج · واتساب مباشر",
           replyTitle: "ابدؤوا | برسالة ترحيب",
           replySub: "اختاروا المستوى المناسب وأي تعديل تودّونه، وستُكتب رسالتكم تلقائياً.",
@@ -5297,7 +5516,7 @@
       document.getElementById("btn-close-dialog").addEventListener("click", closeConciergeDialog);
     }
 
-    function updatePricingAndComposerInPlace(prevOptIdx) {
+    function updatePricingAndComposerInPlace(prevOptIdx, fromCarousel = false) {
       const doc = DOCS[state.lang];
       const prevOpt = doc.pricing.options[prevOptIdx] || doc.pricing.options[1];
       const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[1];
@@ -5306,21 +5525,43 @@
       const prevBal = prevOpt.groupTotalAmountMinor - prevDep;
       const bal = opt.groupTotalAmountMinor - dep;
 
-      // Update tabs & buttons
+      // Update segmented glider & all tier buttons/dots
+      const tabsEl = document.getElementById("pricing-level-tabs");
+      if (tabsEl) tabsEl.style.setProperty("--active-idx", String(state.selectedOptIdx));
+
       root.querySelectorAll("[data-opt-idx]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(Number(btn.getAttribute("data-opt-idx")) === state.selectedOptIdx));
       });
-      // Animate number roll smoothly
-      animatePriceValue(document.getElementById("price-total-val"), prevOpt.groupTotalAmountMinor, opt.groupTotalAmountMinor, opt.currency);
-      animatePriceValue(document.getElementById("price-dep-val"), prevDep, dep, opt.currency);
-      animatePriceValue(document.getElementById("price-bal-val"), prevBal, bal, opt.currency);
 
-      const adultEl = document.getElementById("price-adult-val");
-      const childEl = document.getElementById("price-child-val");
-      const lblEl = document.getElementById("price-level-label");
-      if (adultEl) adultEl.innerHTML = money(opt.perAdultMinor, opt.currency);
-      if (childEl) childEl.innerHTML = money(opt.perChildMinor, opt.currency);
-      if (lblEl) lblEl.textContent = `${opt.label} · ${doc.ui.journeyTotalLabel}`;
+      // Toggle desktop active card & animate number roll on desktop
+      const cards = Array.from(root.querySelectorAll("[data-quote-card]"));
+      cards.forEach((card, idx) => {
+        card.classList.toggle("is-desktop-active", idx === state.selectedOptIdx);
+      });
+
+      const activeCard = cards[state.selectedOptIdx];
+      const isMobileCarousel = (window.innerWidth || 1440) <= 940 || document.body.classList.contains("is-mobile-frame");
+      if (activeCard && !isMobileCarousel) {
+        animatePriceValue(activeCard.querySelector("[data-price-total]"), prevOpt.groupTotalAmountMinor, opt.groupTotalAmountMinor, opt.currency);
+        animatePriceValue(activeCard.querySelector("[data-price-dep]"), prevDep, dep, opt.currency);
+        animatePriceValue(activeCard.querySelector("[data-price-bal]"), prevBal, bal, opt.currency);
+      }
+
+      // On mobile touch-slide carousel, glide smoothly to selected card (100% LTR + RTL safe)
+      const carousel = document.getElementById("quote-carousel");
+      if (carousel && activeCard && isMobileCarousel && !fromCarousel) {
+        const cRect = carousel.getBoundingClientRect();
+        const cardRect = activeCard.getBoundingClientRect();
+        const isRtl = getComputedStyle(carousel).direction === "rtl";
+        const pad = parseFloat(getComputedStyle(carousel).paddingInlineStart) || 0;
+        const delta = isRtl
+          ? (cardRect.right - (cRect.right - pad))
+          : (cardRect.left - (cRect.left + pad));
+        carousel.scrollBy({
+          left: delta,
+          behavior: prefersReducedMotion() ? "auto" : "smooth"
+        });
+      }
 
       // Highlight active comparison column
       root.querySelectorAll("[data-comp-col]").forEach((cell) => {
@@ -5816,7 +6057,7 @@
           </div>
         </section>
 
-        <!-- BAND 8: Quotation + Animated Number Roll + Diplomatic Licence with Khatam Corners -->
+        <!-- BAND 8: Touch-Sized & Touch-Slideable Quotation + Diplomatic Licence -->
         <section id="pricing" class="band band--sand">
           <div class="wrap">
             <div class="quote-top">
@@ -5827,46 +6068,79 @@
                 <p class="section-lede" data-field="/pricing/description">${esc(doc.pricing.description)}</p>
               </div>
 
-              <div class="level-tabs" role="group" aria-label="Journey level" data-reveal="end">
+              <!-- Touch-Sized Segmented Control (>= 56px tall, sliding royal emerald indicator) -->
+              <div class="level-tabs" id="pricing-level-tabs" style="--active-idx: ${state.selectedOptIdx};" role="group" aria-label="Journey level" data-reveal="end">
+                <span class="level-tabs__glider" aria-hidden="true"></span>
                 ${doc.pricing.options.map((o, i) => `
-                  <button type="button" class="level-tab" data-opt-idx="${i}" aria-pressed="${i === state.selectedOptIdx}">${esc(o.label)}</button>
+                  <button type="button" class="level-tab" data-opt-idx="${i}" aria-pressed="${i === state.selectedOptIdx}">
+                    <span class="level-tab__name">${esc(o.label)}</span>
+                    <span class="level-tab__price">${money(o.groupTotalAmountMinor, o.currency)}</span>
+                  </button>
                 `).join("")}
               </div>
             </div>
 
             <div class="quote-summary-grid">
-              <div class="quote-figure-card is-dark" data-reveal="start" data-field="/pricing/options/${state.selectedOptIdx}">
-                <div class="quote-figure-card__mash" aria-hidden="true"></div>
-                <div>
-                  <div class="quote-figure-card__top">
-                    <span class="eyebrow" id="price-level-label">${esc(opt.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
-                    <span class="eyebrow" data-field="/pricing/options/${state.selectedOptIdx}/currency">${esc(doc.ui.currencyTag)}</span>
-                  </div>
-                  <p class="quote-figure-card__amount" id="price-total-val" data-field="/pricing/options/${state.selectedOptIdx}/groupTotalAmountMinor">${money(opt.groupTotalAmountMinor, opt.currency)}</p>
+              <div class="quote-carousel-wrap" data-reveal="start">
+                <div class="quote-carousel" id="quote-carousel">
+                  ${doc.pricing.options.map((o, i) => {
+                    const oDep = Math.round(o.groupTotalAmountMinor * (doc.pricing.depositPercent / 100));
+                    const oBal = o.groupTotalAmountMinor - oDep;
+                    return `
+                      <div class="quote-figure-card is-dark ${i === 1 ? "quote-figure-card--vvip" : ""} ${i === state.selectedOptIdx ? "is-desktop-active" : ""}" data-quote-card="${i}" data-field="/pricing/options/${i}">
+                        <div class="quote-figure-card__mash" aria-hidden="true"></div>
+                        <div>
+                          <div class="quote-figure-card__top">
+                            <span class="eyebrow">${esc(o.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
+                            <span class="eyebrow" data-field="/pricing/options/${i}/currency">${esc(doc.ui.currencyTag)}</span>
+                          </div>
+                          <p class="quote-figure-card__amount" data-price-total data-field="/pricing/options/${i}/groupTotalAmountMinor">${money(o.groupTotalAmountMinor, o.currency)}</p>
+                        </div>
+
+                        <div>
+                          <div class="quote-schedule" data-field="/bookingTermNumbers">
+                            <div>
+                              <p class="quote-schedule__label">${esc(doc.ui.depositPrefix)}</p>
+                              <p class="quote-schedule__val" data-price-dep>${money(oDep, o.currency)}</p>
+                            </div>
+                            <div>
+                              <p class="quote-schedule__label">${esc(doc.pricing.balanceLabel)}</p>
+                              <p class="quote-schedule__val" data-price-bal>${money(oBal, o.currency)}</p>
+                            </div>
+                          </div>
+
+                          <details class="quiet-details" data-field="/optionalEnhancements">
+                            <summary>
+                              <span>${esc(doc.ui.breakdownLink)}</span>
+                              <span class="touch-chev" aria-hidden="true">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                              </span>
+                            </summary>
+                            <div class="quiet-details__body">
+                              <div class="quiet-details__row"><span>Adults ×3</span><span>${money(o.perAdultMinor, o.currency)}</span></div>
+                              <div class="quiet-details__row"><span>Children ×3</span><span>${money(o.perChildMinor, o.currency)}</span></div>
+                              ${doc.pricing.optionalEnhancements.map((e) => `
+                                <div class="quiet-details__row"><span>+ ${esc(e.title)}</span><span style="color: var(--gold-light);">${esc(e.price)}</span></div>
+                              `).join("")}
+                            </div>
+                          </details>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
                 </div>
 
-                <div>
-                  <div class="quote-schedule" data-field="/bookingTermNumbers">
-                    <div>
-                      <p class="quote-schedule__label">${esc(doc.ui.depositPrefix)}</p>
-                      <p class="quote-schedule__val" id="price-dep-val">${money(depMinor, opt.currency)}</p>
-                    </div>
-                    <div>
-                      <p class="quote-schedule__label">${esc(doc.pricing.balanceLabel)}</p>
-                      <p class="quote-schedule__val" id="price-bal-val">${money(balMinor, opt.currency)}</p>
-                    </div>
+                <!-- Touch-Slide Dots & Swipe Cue (visible on mobile touch carousel) -->
+                <div class="quote-carousel-dots">
+                  <div class="quote-dots-group" role="group" aria-label="Switch pricing card">
+                    ${doc.pricing.options.map((o, i) => `
+                      <button type="button" class="quote-dot-btn" data-opt-idx="${i}" aria-pressed="${i === state.selectedOptIdx}" aria-label="${esc(o.label)}"></button>
+                    `).join("")}
                   </div>
-
-                  <details class="quiet-details" data-field="/optionalEnhancements">
-                    <summary><span>${esc(doc.ui.breakdownLink)}</span><span aria-hidden="true">▾</span></summary>
-                    <div class="quiet-details__body">
-                      <div class="quiet-details__row"><span>Adults ×3</span><span id="price-adult-val">${money(opt.perAdultMinor, opt.currency)}</span></div>
-                      <div class="quiet-details__row"><span>Children ×3</span><span id="price-child-val">${money(opt.perChildMinor, opt.currency)}</span></div>
-                      ${doc.pricing.optionalEnhancements.map((e) => `
-                        <div class="quiet-details__row"><span>+ ${esc(e.title)}</span><span style="color: var(--gold-light);">${esc(e.price)}</span></div>
-                      `).join("")}
-                    </div>
-                  </details>
+                  <span class="quote-swipe-hint">
+                    <span>${esc(doc.ui.swipeHint)}</span>
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14m-4-4 4 4-4 4"/></svg>
+                  </span>
                 </div>
               </div>
 
@@ -5875,8 +6149,8 @@
                   <thead>
                     <tr>
                       <th scope="col" style="inline-size: 24%;"></th>
-                      <th scope="col" data-comp-col="0" class="${state.selectedOptIdx === 0 ? "is-active-col" : ""}" style="inline-size: 36%;">VIP</th>
-                      <th scope="col" data-comp-col="1" class="${state.selectedOptIdx === 1 ? "is-active-col" : ""}" style="inline-size: 40%;">VVIP</th>
+                      <th scope="col" data-comp-col="0" data-opt-idx="0" aria-pressed="${state.selectedOptIdx === 0}" class="${state.selectedOptIdx === 0 ? "is-active-col" : ""}" style="inline-size: 36%;">VIP</th>
+                      <th scope="col" data-comp-col="1" data-opt-idx="1" aria-pressed="${state.selectedOptIdx === 1}" class="${state.selectedOptIdx === 1 ? "is-active-col" : ""}" style="inline-size: 40%;">VVIP</th>
                     </tr>
                   </thead>
                   <tbody>
@@ -5906,7 +6180,12 @@
             <div class="terms-strip" data-field="/content/sections/booking_terms">
               <p>${esc(doc.pricing.termsShort)}</p>
               <details>
-                <summary>${esc(doc.ui.termsLink)} ▾</summary>
+                <summary>
+                  <span>${esc(doc.ui.termsLink)}</span>
+                  <span class="touch-chev" aria-hidden="true">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+                  </span>
+                </summary>
                 <div class="terms-strip__body">
                   ${doc.pricing.termsFull.map((t) => `<p>${esc(t)}</p>`).join("")}
                 </div>
@@ -6024,8 +6303,52 @@
       setupRevealObserver();
       setupSealObserver();
       initForaItineraryScroll(doc);
+      initPricingTouchSlide();
       initVoiceLetter(doc);
       mountBrochureMap(doc);
+    }
+
+    /* Touch-Slide Horizontal Snap Sync for VIP <-> VVIP Pricing Carousel */
+    function initPricingTouchSlide() {
+      const carousel = document.getElementById("quote-carousel");
+      if (!carousel) return;
+      const cards = Array.from(carousel.querySelectorAll("[data-quote-card]"));
+      if (cards.length < 2) return;
+
+      // Align initial mobile scroll position to currently selected tier (100% LTR + RTL safe)
+      const isMobileCarousel = (window.innerWidth || 1440) <= 940 || document.body.classList.contains("is-mobile-frame");
+      if (isMobileCarousel && cards[state.selectedOptIdx]) {
+        const activeCard = cards[state.selectedOptIdx];
+        const cRect = carousel.getBoundingClientRect();
+        const cardRect = activeCard.getBoundingClientRect();
+        const isRtl = getComputedStyle(carousel).direction === "rtl";
+        const pad = parseFloat(getComputedStyle(carousel).paddingInlineStart) || 0;
+        const delta = isRtl
+          ? (cardRect.right - (cRect.right - pad))
+          : (cardRect.left - (cRect.left + pad));
+        carousel.scrollBy({ left: delta, behavior: "instant" });
+      }
+
+      let syncTimer = 0;
+      carousel.addEventListener("scroll", () => {
+        if (syncTimer) clearTimeout(syncTimer);
+        syncTimer = setTimeout(() => {
+          const cRect = carousel.getBoundingClientRect();
+          const cCenter = cRect.left + cRect.width * 0.5;
+          let bestIdx = state.selectedOptIdx;
+          let bestDist = Infinity;
+          cards.forEach((card, idx) => {
+            const r = card.getBoundingClientRect();
+            const dist = Math.abs((r.left + r.width * 0.5) - cCenter);
+            if (dist < bestDist) { bestDist = dist; bestIdx = idx; }
+          });
+          if (bestIdx !== state.selectedOptIdx) {
+            const prev = state.selectedOptIdx;
+            state.selectedOptIdx = bestIdx;
+            updatePricingAndComposerInPlace(prev, true);
+          }
+        }, 70);
+      }, { passive: true });
     }
 
     /* Royal Gulf x Fora Cinematic Scroll Theater Engine (24k Gold Curtain Wipe + Dial Roll + Depth Parallax) */
