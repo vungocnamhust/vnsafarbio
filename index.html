@@ -2263,13 +2263,13 @@
       border-block-end: 1px solid var(--line);
     }
 
-    /* PINNED FULL-VIEWPORT-HEIGHT CINEMATIC PHOTO STAGE (Left 50% on Desktop) */
+    /* PINNED FULL-VIEWPORT-HEIGHT CINEMATIC PHOTO STAGE (Feathered Seamlessly Into Ivory Paper!) */
     .fora-stage {
       position: sticky;
       inset-block-start: 3.35rem;
       block-size: calc(100vh - 3.35rem);
       block-size: calc(100dvh - 3.35rem);
-      background: var(--dark);
+      background: var(--paper);
       overflow: hidden;
       z-index: 20;
     }
@@ -2279,7 +2279,7 @@
       inline-size: 100%;
       block-size: 100%;
       overflow: hidden;
-      background: var(--dark-deep);
+      background: var(--paper);
     }
 
     /* Individual Layered Slides Driven by Scroll-Scrubbed Golden Curtain Wipe */
@@ -2329,56 +2329,43 @@
       will-change: top, opacity;
     }
 
-    /* Subtle Royal Architectural Hairline & Engraved Corner L-Brackets over Stage */
+    /* Desktop Organic Side-Mist Feather — Melts Photo Softly Into Warm Ivory Text Column (Zero Hard Edge!) */
     .fora-stage__ornament {
       position: absolute;
-      inset: 1rem;
-      border: 1px solid rgba(246, 230, 189, 0.34);
+      inset-block: 0;
+      inset-inline-end: 0;
+      inline-size: 32%;
+      background: linear-gradient(
+        90deg,
+        rgba(248, 244, 234, 0) 0%,
+        rgba(248, 244, 234, 0.18) 38%,
+        rgba(248, 244, 234, 0.72) 76%,
+        #F8F4EA 100%
+      );
       z-index: 12;
       pointer-events: none;
     }
 
-    .fora-stage__ornament::before,
-    .fora-stage__ornament::after {
-      content: "";
-      position: absolute;
-      inline-size: 1.15rem;
-      block-size: 1.15rem;
-      border-color: var(--gold-bright);
-      border-style: solid;
-      opacity: 0.85;
+    .proposal-viewport[dir="rtl"] .fora-stage__ornament {
+      background: linear-gradient(
+        270deg,
+        rgba(248, 244, 234, 0) 0%,
+        rgba(248, 244, 234, 0.18) 38%,
+        rgba(248, 244, 234, 0.72) 76%,
+        #F8F4EA 100%
+      );
     }
 
-    .fora-stage__ornament::before {
-      inset-block-start: -1px;
-      inset-inline-start: -1px;
-      border-width: 2px 0 0 2px;
-    }
-
-    .fora-stage__ornament::after {
-      inset-block-start: -1px;
-      inset-inline-end: -1px;
-      border-width: 2px 2px 0 0;
-    }
-
-    .proposal-viewport[dir="rtl"] .fora-stage__ornament::before {
-      border-width: 2px 2px 0 0;
-    }
-
-    .proposal-viewport[dir="rtl"] .fora-stage__ornament::after {
-      border-width: 2px 0 0 2px;
-    }
-
-    /* Cinematic Bottom Velvet Scrim + Swiss Watch-Dial Chapter HUD */
+    /* Cinematic Bottom Velvet Scrim (Desktop) + Swiss Watch-Dial Chapter HUD */
     .fora-stage__scrim {
       position: absolute;
       inset: 0;
       background: linear-gradient(
         180deg,
-        rgba(6, 42, 32, 0.14) 0%,
-        transparent 32%,
-        rgba(6, 42, 32, 0.18) 60%,
-        rgba(4, 24, 18, 0.88) 100%
+        rgba(6, 42, 32, 0.08) 0%,
+        transparent 38%,
+        rgba(6, 42, 32, 0.12) 66%,
+        rgba(4, 24, 18, 0.72) 100%
       );
       z-index: 10;
       pointer-events: none;
@@ -2386,7 +2373,7 @@
 
     .fora-stage__hud {
       position: absolute;
-      inset-inline: 2.15rem;
+      inset-inline: 2.15rem 4.25rem;
       inset-block-end: 2.25rem;
       z-index: 14;
       display: flex;
@@ -2409,8 +2396,8 @@
       overflow: hidden;
       position: relative;
       display: inline-block;
-      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
-      mask-image: linear-gradient(180deg, transparent 0%, #000 18%, #000 82%, transparent 100%);
+      -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
+      mask-image: linear-gradient(180deg, transparent 0%, #000 10%, #000 90%, transparent 100%);
     }
 
     .fora-dial__strip {
@@ -2425,9 +2412,10 @@
       block-size: 3.85rem;
       line-height: 3.85rem;
       font-family: var(--serif-en);
-      font-size: 3.6rem;
+      font-size: 3.5rem;
       font-weight: 500;
-      letter-spacing: -0.03em;
+      font-variant-numeric: lining-nums tabular-nums;
+      letter-spacing: -0.02em;
       background: linear-gradient(180deg, #FFF5D4 0%, #E3CB94 55%, #B89146 100%);
       -webkit-background-clip: text;
       background-clip: text;
@@ -2479,16 +2467,18 @@
 
     .fora-stage__illus {
       position: absolute;
-      inset-block-start: 1.65rem;
-      inset-inline-end: 1.65rem;
+      inset-block-start: 1.15rem;
+      inset-inline-start: 1.15rem;
       z-index: 14;
-      background: rgba(6, 42, 32, 0.72);
-      border: 1px solid rgba(227, 203, 148, 0.35);
-      color: var(--gold-light);
-      font-size: 0.68rem;
-      padding: 0.22rem 0.6rem;
+      background: rgba(6, 42, 32, 0.44);
+      border: 1px solid rgba(246, 230, 189, 0.28);
+      border-radius: 999px;
+      color: var(--on-dark);
+      font-size: 0.64rem;
+      padding: 0.22rem 0.65rem;
       letter-spacing: 0.04em;
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
       opacity: 0;
       transition: opacity 280ms ease;
     }
@@ -2497,7 +2487,7 @@
       opacity: 1;
     }
 
-    /* SCROLLING EDITORIAL TEXT CHAPTERS (Right 50% on Desktop) */
+    /* SCROLLING EDITORIAL TEXT CHAPTERS (Right 50% on Desktop — Seamless Warm Ivory) */
     .fora-chapters {
       position: relative;
       display: flex;
@@ -2513,27 +2503,27 @@
       display: flex;
       align-items: center;
       padding: clamp(3rem, 5.5cqi, 4.75rem) clamp(1.75rem, 5cqi, 4.75rem);
-      border-block-end: 1px solid var(--line);
+      border-block-end: 1px solid rgba(220, 207, 178, 0.52);
       scroll-margin-block-start: 4.5rem;
       overflow: hidden;
-      background: linear-gradient(180deg, var(--paper) 0%, #FDFBF5 50%, var(--paper) 100%);
+      background: var(--paper);
     }
 
     .fora-chapter:last-child {
       border-block-end: 0;
     }
 
-    /* Glowing Gold Spine Rail Along Active Chapter Edge */
+    /* Delicate Hairline Gold Filament (Soft, Never Boxy!) */
     .fora-chapter::before {
       content: "";
       position: absolute;
-      inset-inline-start: 0;
-      inset-block: 12%;
-      inline-size: 3px;
-      background: linear-gradient(180deg, transparent 0%, #D9B670 30%, #F6E6BD 50%, #D9B670 70%, transparent 100%);
+      inset-inline-start: 0.25rem;
+      inset-block: 22%;
+      inline-size: 1.5px;
+      background: linear-gradient(180deg, transparent 0%, rgba(198, 161, 91, 0.65) 50%, transparent 100%);
       transform-origin: center;
       transform: scaleY(var(--focus, 0));
-      opacity: var(--focus, 0);
+      opacity: calc(var(--focus, 0) * 0.72);
       pointer-events: none;
       will-change: transform, opacity;
     }
@@ -4392,14 +4382,34 @@
         grid-template-columns: minmax(0, 1fr);
       }
 
-      /* Mobile Sticky Full-Bleed Cinema Stage Pinned Directly Under Royal Ribbon! */
+      /* Mobile Sticky Full-Bleed Cinema Stage — Velvet Ivory Paper-Mist Dissolve (ZERO Hard Boxy Seam!) */
       .fora-stage {
         position: sticky;
         inset-block-start: 3.1rem;
         block-size: clamp(14.5rem, 37svh, 19.5rem);
         inline-size: 100%;
         z-index: 35;
-        box-shadow: 0 14px 36px rgba(4, 24, 18, 0.24);
+        overflow: visible;
+        box-shadow: none;
+        background: var(--paper);
+      }
+
+      /* Soft Feathered Ivory Mist Apron Below Stage so Scrolling Text Dissolves Gently Instead of Being Sliced! */
+      .fora-stage::after {
+        content: "";
+        position: absolute;
+        inset-inline: 0;
+        inset-block-start: calc(100% - 2px);
+        block-size: 3.5rem;
+        background: linear-gradient(
+          180deg,
+          #F8F4EA 0%,
+          rgba(248, 244, 234, 0.9) 28%,
+          rgba(248, 244, 234, 0.42) 66%,
+          rgba(248, 244, 234, 0) 100%
+        );
+        pointer-events: none;
+        z-index: 15;
       }
 
       .fora-ribbon__inner {
@@ -4411,12 +4421,24 @@
       }
 
       .fora-stage__ornament {
-        inset: 0.65rem;
+        display: none;
+      }
+
+      /* Melt Bottom of Photo Seamlessly Into Warm Ivory #F8F4EA */
+      .fora-stage__scrim {
+        background: linear-gradient(
+          180deg,
+          rgba(6, 42, 32, 0.08) 0%,
+          transparent 36%,
+          rgba(248, 244, 234, 0.24) 64%,
+          rgba(248, 244, 234, 0.84) 85%,
+          #F8F4EA 100%
+        );
       }
 
       .fora-stage__hud {
-        inset-inline: 1.15rem;
-        inset-block-end: 0.95rem;
+        inset-inline: var(--gutter) 2.85rem;
+        inset-block-end: 0.2rem;
       }
 
       .fora-dial {
@@ -4431,18 +4453,33 @@
         block-size: 2.75rem;
         line-height: 2.75rem;
         font-size: 2.55rem;
+        background: linear-gradient(180deg, #0B3D2E 0%, #6D501F 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+      }
+
+      .fora-stage__slash {
+        color: rgba(128, 96, 42, 0.72);
+      }
+
+      .fora-stage__date {
+        color: var(--ochre);
+        margin-block-end: 0.35rem;
       }
 
       .fora-stage__stay {
-        font-size: 0.94rem;
-        max-inline-size: 21ch;
-        white-space: nowrap;
+        display: none;
       }
 
       .fora-chapter {
         min-block-size: clamp(23rem, 52svh, 29rem);
-        padding: 2rem var(--gutter) 2.35rem;
+        padding: 2.5rem var(--gutter) 2.5rem;
         scroll-margin-block-start: calc(3.1rem + clamp(14.5rem, 37svh, 19.5rem));
+      }
+
+      .fora-chapter::before {
+        display: none;
       }
 
       .fora-chapter__watermark {
