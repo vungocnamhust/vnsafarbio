@@ -6668,7 +6668,7 @@
           dialogWrite: "Quick text",
           dialogCall: "Call",
           msgYes: (hostName, lv) => `${hostName}, we are ready to confirm the ${lv} Vietnam family proposal (25 March – 3 April 2027). Please send the confirmation details to hold our suites and villas.`,
-          msgEdit: (hostName, lv, list) => `${hostName}, we reviewed the ${lv} proposal (25 March – 3 April 2027) and would like to revise: ${list.join(", ").toLowerCase()}.`
+          msgEdit: (hostName, lv) => `${hostName}, we reviewed the ${lv} proposal (25 March – 3 April 2027) and would like to adjust a few details before confirming.`
         }
       },
 
@@ -7025,7 +7025,7 @@
           dialogWrite: "رسالة سريعة",
           dialogCall: "اتصال",
           msgYes: (hostName, lv) => `${hostName}، نحن جاهزون لتأكيد عرض رحلة ${lv} للعائلة (25 مارس – 3 أبريل 2027). يرجى إرسال تفاصيل التثبيت لحجز الأجنحة والفلل.`,
-          msgEdit: (hostName, lv, list) => `${hostName}، راجعنا عرض ${lv} (25 مارس – 3 أبريل 2027) ونودّ تعديل: ${list.join("، ")}.`
+          msgEdit: (hostName, lv) => `${hostName}، راجعنا عرض ${lv} (25 مارس – 3 أبريل 2027) ونودّ تعديل بعض التفاصيل قبل التأكيد.`
         }
       }
     };
@@ -7960,12 +7960,11 @@
       const doc = DOCS[state.lang];
       const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[0];
       const activeHost = doc.hosts[0];
-      const picked = doc.ui.chips.filter((_, i) => state.pickedChips.includes(i));
       const isRevise = state.replyIntent === "revise";
       const waMsg = customMsg !== null
         ? customMsg
         : (isRevise
-            ? doc.ui.msgEdit(activeHost.name, opt.label, picked.length ? picked : [doc.ui.chips[0]])
+            ? doc.ui.msgEdit(activeHost.name, opt.label)
             : doc.ui.msgYes(activeHost.name, opt.label));
       const phoneNum = activeHost.phone.replace(/[^\d]/g, "");
       const waHref = `https://wa.me/${phoneNum}?text=${encodeURIComponent(waMsg)}`;
@@ -7974,12 +7973,6 @@
       root.querySelectorAll("[data-reply-intent]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(btn.getAttribute("data-reply-intent") === state.replyIntent));
       });
-      root.querySelectorAll("[data-chip-idx]").forEach((btn) => {
-        btn.setAttribute("aria-pressed", String(state.pickedChips.includes(Number(btn.getAttribute("data-chip-idx")))));
-      });
-
-      const reviseWrap = document.getElementById("composer-revise-group");
-      if (reviseWrap) reviseWrap.dataset.active = String(isRevise);
 
       const bubble = document.getElementById("wa-live-bubble");
       if (bubble && customMsg === null) {
@@ -8013,10 +8006,9 @@
       const balMinor = opt.groupTotalAmountMinor - depMinor;
 
       const activeHost = doc.hosts[0];
-      const picked = doc.ui.chips.filter((_, i) => state.pickedChips.includes(i));
       const isRevise = state.replyIntent === "revise";
       const waMsg = isRevise
-        ? doc.ui.msgEdit(activeHost.name, opt.label, picked.length ? picked : [doc.ui.chips[0]])
+        ? doc.ui.msgEdit(activeHost.name, opt.label)
         : doc.ui.msgYes(activeHost.name, opt.label);
       const activePhone = activeHost.phone.replace(/[^\d]/g, "");
       const waHref = `https://wa.me/${activePhone}?text=${encodeURIComponent(waMsg)}`;
@@ -8497,29 +8489,22 @@
                 <p class="section-lede" data-field="/designer/quote">${esc(doc.ui.replySub)}</p>
               </div>
 
+              ${doc.pricing.options.length >= 2 ? `
+                <div class="composer-group">
+                  <span class="composer-group__label">${esc(doc.ui.labelLevel)}</span>
+                  <div class="composer-opts" role="group" aria-label="Selected edition">
+                    ${doc.pricing.options.map((o, i) => `
+                      <button type="button" class="composer-opt" data-opt-idx="${i}" aria-pressed="${i === state.selectedOptIdx}">${esc(o.label)}</button>
+                    `).join("")}
+                  </div>
+                </div>
+              ` : ""}
+
               <div class="composer-group">
                 <span class="composer-group__label">${esc(doc.ui.labelIntent)}</span>
                 <div class="composer-opts" role="group" aria-label="Confirm or revise">
                   <button type="button" class="composer-opt" data-reply-intent="confirm" aria-pressed="${state.replyIntent === "confirm"}">${esc(doc.ui.intentConfirm)}</button>
                   <button type="button" class="composer-opt" data-reply-intent="revise" aria-pressed="${state.replyIntent === "revise"}">${esc(doc.ui.intentRevise)}</button>
-                </div>
-              </div>
-
-              <div class="composer-group">
-                <span class="composer-group__label">${esc(doc.ui.labelLevel)}</span>
-                <div class="composer-opts" role="group" aria-label="Selected edition">
-                  ${doc.pricing.options.map((o, i) => `
-                    <button type="button" class="composer-opt" data-opt-idx="${i}" aria-pressed="${i === state.selectedOptIdx}">${esc(o.label)}</button>
-                  `).join("")}
-                </div>
-              </div>
-
-              <div class="composer-group" id="composer-revise-group" data-active="${isRevise}">
-                <span class="composer-group__label">${esc(doc.ui.labelAdjust)}</span>
-                <div class="composer-opts" role="group" aria-label="Revision topics">
-                  ${doc.ui.chips.map((c, i) => `
-                    <button type="button" class="composer-opt" data-chip-idx="${i}" aria-pressed="${state.pickedChips.includes(i)}">${esc(c)}</button>
-                  `).join("")}
                 </div>
               </div>
             </div>
@@ -9124,23 +9109,10 @@
         });
       }
 
-      // Confirm vs Revise intent toggle + Revision topic chips
+      // Confirm vs Revise intent toggle
       root.querySelectorAll("[data-reply-intent]").forEach((btn) => {
         btn.addEventListener("click", () => {
           state.replyIntent = btn.getAttribute("data-reply-intent") === "revise" ? "revise" : "confirm";
-          updateComposerLive();
-        });
-      });
-
-      root.querySelectorAll("[data-chip-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-chip-idx"));
-          const pos = state.pickedChips.indexOf(idx);
-          if (pos >= 0) state.pickedChips.splice(pos, 1);
-          else {
-            state.pickedChips.push(idx);
-            state.replyIntent = "revise";
-          }
           updateComposerLive();
         });
       });
