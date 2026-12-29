@@ -2722,7 +2722,7 @@
 
     .bro-stays__band {
       position: relative;
-      background: var(--forest);
+      background: #0B3D2E;
       color: var(--on-dark);
       padding-block: clamp(3.75rem, 7cqi, 6.25rem) clamp(3rem, 5.5cqi, 4.75rem);
     }
@@ -3656,7 +3656,7 @@
        ========================================================================== */
     .bro-invest {
       position: relative;
-      background: var(--forest);
+      background: #0B3D2E;
       color: var(--on-dark);
       padding-block: clamp(3.75rem, 7cqi, 6.25rem);
     }
@@ -5170,7 +5170,7 @@
     }
 
     .pdf-sheet--dark {
-      background: #041E16;
+      background: #0B3D2E;
       color: #FBF8F1;
     }
 
@@ -5714,54 +5714,44 @@
       color: #33433D;
     }
 
-    /* ── PAGES 04–08: DIRECTION 4 — SPLIT-TINT PORCELAIN & SAND + GALLERY MAT FRAME (Four Seasons Jet) ── */
+    /* ── PAGES 04–08: BRIGHT UNIFORM LUMINOUS PAPER (#FDFCFA) + GALLERY MAT FRAME (2 Days / Page, Even Spacing) ── */
     .pdf-itin-sheet {
       display: flex;
       flex-direction: column;
+      justify-content: flex-start;
       height: 297mm;
+      padding: 19mm 14.5mm 16mm;
+      gap: 15mm;
+      background: #FDFCFA;
+    }
+
+    .pdf-itin-sheet--opener {
+      padding: 16.5mm 14.5mm 15mm;
+      gap: 9.5mm;
     }
 
     .pdf-itin-zone {
       position: relative;
       width: 100%;
       box-sizing: border-box;
-      padding-inline: 14.5mm;
+      padding: 0;
+      background: transparent;
     }
 
-    .pdf-itin-zone--top {
-      background: #FAF8F3;
-      height: 149mm;
-      padding-block: 19.5mm 8mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .pdf-itin-zone--bottom {
-      background: #EFE8D8;
-      height: 148mm;
-      padding-block: 9mm 16.5mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
-    }
-
-    .pdf-itin-zone--top-with-head {
-      background: #FAF8F3;
-      height: 162mm;
-      padding-block: 16mm 5.5mm;
+    .pdf-itin-zone--top,
+    .pdf-itin-zone--bottom,
+    .pdf-itin-zone--top-with-head,
+    .pdf-itin-zone--bottom-after-head {
+      height: auto;
+      padding-block: 0;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+      background: transparent;
     }
 
-    .pdf-itin-zone--bottom-after-head {
-      background: #EFE8D8;
-      height: 135mm;
-      padding-block: 6.5mm 15mm;
-      display: flex;
-      flex-direction: column;
-      justify-content: center;
+    .pdf-itin-zone--top-with-head {
+      gap: 8mm;
     }
 
     .pdf-itin__head {
@@ -5769,8 +5759,8 @@
       grid-template-columns: 1.18fr 0.82fr;
       gap: 7mm;
       align-items: start;
-      padding-bottom: 1.5mm;
-      margin-bottom: 5.5mm;
+      padding-bottom: 0;
+      margin-bottom: 0;
     }
 
     .pdf-itin__head-intro {
@@ -5821,28 +5811,21 @@
 
     .pdf-day4__img {
       width: 100%;
-      height: 81mm;
+      height: 94mm;
       object-fit: cover;
       display: block;
       background: #EAE1CE;
     }
 
-    .pdf-itin-zone--top-with-head .pdf-day4 {
-      grid-template-columns: 76mm minmax(0, 1fr);
-      gap: 7.5mm;
-    }
-
-    .pdf-itin-zone--top-with-head .pdf-day4__img {
-      height: 60mm;
-    }
-
+    .pdf-itin-zone--top-with-head .pdf-day4,
     .pdf-itin-zone--bottom-after-head .pdf-day4 {
-      grid-template-columns: 76mm minmax(0, 1fr);
+      grid-template-columns: 78mm minmax(0, 1fr);
       gap: 7.5mm;
     }
 
+    .pdf-itin-zone--top-with-head .pdf-day4__img,
     .pdf-itin-zone--bottom-after-head .pdf-day4__img {
-      height: 68mm;
+      height: 75mm;
     }
 
     .pdf-day4__cap {
@@ -5963,7 +5946,7 @@
 
     /* ── PAGE 09: SELECTED HOTELS & VILLAS (1 Cohesive Page: Emerald Band + 4 Side-by-Side Rows) ── */
     .pdf-stays__band {
-      background: #041E16;
+      background: #0B3D2E;
       color: #FBF8F1;
       padding: 17.5mm 14.5mm 7.5mm;
     }
@@ -6595,7 +6578,7 @@
       position: relative;
       margin-top: 7mm;
       padding: 6.5mm 7.5mm;
-      background: #041E16;
+      background: #0B3D2E;
       color: #FBF8F1;
       border-radius: 2px;
     }
@@ -6652,7 +6635,7 @@
       inset-inline: 0;
       inset-block-end: 0;
       height: 46mm;
-      background: #041E16;
+      background: #0B3D2E;
       color: #FBF8F1;
       padding: 9mm 14.5mm 14mm;
       display: grid;
@@ -6695,12 +6678,12 @@
 
       html,
       body {
-        width: 210mm !important;
-        max-width: 210mm !important;
-        min-width: 210mm !important;
+        width: 100% !important;
+        max-width: none !important;
+        min-width: 0 !important;
         margin: 0 !important;
         padding: 0 !important;
-        background: #FAF8F3 !important;
+        background: #FDFCFA !important;
         overflow: visible !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
@@ -6709,13 +6692,22 @@
       .pdf-folio {
         position: static !important;
         inset: auto !important;
-        width: 210mm !important;
+        width: 100% !important;
         height: auto !important;
         overflow: visible !important;
         opacity: 1 !important;
         pointer-events: auto !important;
         z-index: auto !important;
         display: block !important;
+      }
+
+      .pdf-sheet {
+        width: 100% !important;
+      }
+
+      .pdf-route__canvas,
+      .pdf-route__leaflet {
+        width: 100% !important;
       }
     }
   </style>
@@ -9552,7 +9544,7 @@
         const isFirst = pairIdx === 0;
         const baseIdx = pairIdx * 2;
         pagesHtml.push(`
-          <section class="pdf-sheet pdf-itin-sheet">
+          <section class="pdf-sheet pdf-itin-sheet ${isFirst ? "pdf-itin-sheet--opener" : ""}">
             ${chromeHead(doc.itinerary.ledgerTitle)}
             <div class="pdf-itin-zone ${isFirst ? "pdf-itin-zone--top-with-head" : "pdf-itin-zone--top"}">
               ${isFirst ? `
