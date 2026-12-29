@@ -2198,89 +2198,116 @@
     }
 
     /* ==========================================================================
-       BAND 4: Signature Trip Highlights for Gulf Families (#062A20)
-       ========================================================================== */
-    .prayer-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 1rem 3rem;
-      margin-block-end: 2.75rem;
-    }
-
-    .prayer-moments {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 1.35rem;
-    }
-
-    .prayer-card {
-      display: flex;
-      flex-direction: column;
-      gap: 0.82rem;
-      min-inline-size: 0;
-    }
-
-    .prayer-card__arch {
-      aspect-ratio: 4 / 5;
-    }
-
-    .prayer-card__kicker {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--gold);
-      margin-block-end: 0.15rem;
-    }
-
-    .proposal-viewport[lang="ar"] .prayer-card__kicker {
-      font-size: 0.78rem;
-      letter-spacing: 0;
-      text-transform: none;
-    }
-
-    .prayer-card__title {
-      font-size: 1.42rem;
-      color: var(--gold-light);
-      line-height: 1.18;
-    }
-
-    .prayer-card__txt {
-      color: var(--on-dark-muted);
-      font-size: 0.9rem;
-      line-height: 1.58;
-    }
-
-    /* ==========================================================================
-       BAND 5: Royal Gulf x Fora Cinematic Split Theater (Sticky Stage + 24k Gold Curtain Wipe!)
+       BAND 4 & 5: EXACT Brochure Full-Width Itinerary Opener (itinerary.css lines 10-108)
+       + Sticky Cinema Split Theater (Zero 5-photo Highlights overhead for Sales!)
        ========================================================================== */
     .band--fora {
-      padding-block-end: 0;
+      padding-block: 0;
     }
 
-    .fora-top {
+    .bro-itin__opener {
+      position: relative;
       display: flex;
-      flex-wrap: wrap;
       align-items: flex-end;
-      justify-content: space-between;
-      gap: 1.25rem 2.5rem;
-      margin-block-end: 2rem;
+      min-block-size: clamp(32rem, 68svh, 42rem);
+      background: var(--dark);
+      color: var(--on-dark);
+      overflow: hidden;
     }
 
-    .fora-count-meta {
-      font-family: var(--serif-en);
-      font-size: 1.18rem;
-      font-style: italic;
-      color: var(--ochre);
-      white-space: nowrap;
+    .bro-itin__opener-image {
+      position: absolute;
+      inset: 0;
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      object-position: center 42%;
+      z-index: 0;
+      pointer-events: none;
     }
 
-    .proposal-viewport[lang="ar"] .fora-count-meta {
-      font-family: var(--serif-ar);
-      font-style: normal;
-      font-size: 1.05rem;
+    .bro-itin__opener-veil {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      background: linear-gradient(
+        0deg,
+        rgba(6, 42, 32, 0.96) 0%,
+        rgba(6, 42, 32, 0.76) 44%,
+        rgba(6, 42, 32, 0.16) 100%
+      );
+    }
+
+    .bro-itin__head {
+      position: relative;
+      z-index: 2;
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      align-items: end;
+      gap: 2rem clamp(2rem, 5cqi, 4.5rem);
+      padding-block: clamp(7rem, 14cqi, 11rem) clamp(2.75rem, 5.5cqi, 4.5rem);
+    }
+
+    .bro-itin__heading .eyebrow {
+      color: var(--gold-light);
+    }
+
+    .bro-itin__heading .section-title {
+      color: var(--on-dark);
+    }
+
+    .bro-itin__heading .accent-phrase {
+      color: var(--gold-light);
+    }
+
+    .bro-itin__intro {
+      margin-block-start: 0.95rem;
+      max-inline-size: 46ch;
+      color: rgba(248, 244, 234, 0.88);
+      font-size: 0.98rem;
+      line-height: 1.66;
+    }
+
+    .bro-itin__facts {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.72rem;
+      border-inline-start: 1px solid rgba(227, 203, 148, 0.34);
+      padding-inline-start: clamp(1.25rem, 2.5cqi, 2rem);
+    }
+
+    .bro-itin__facts-kicker {
+      font-size: 0.69rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-block-end: 0.18rem;
+    }
+
+    .proposal-viewport[lang="ar"] .bro-itin__facts-kicker {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.82rem;
+    }
+
+    .bro-itin__fact-item {
+      display: grid;
+      grid-template-columns: 0.9rem minmax(0, 1fr);
+      gap: 0.65rem;
+      align-items: baseline;
+      color: var(--on-dark);
+      font-size: 0.94rem;
+      line-height: 1.48;
+    }
+
+    .bro-itin__fact-item svg {
+      color: var(--gold-light);
+      transform: translateY(-1px);
     }
 
     /* THE CINEMATIC 50/50 SPLIT THEATER (Zero Sticky Header Ribbon — Pure Uninterrupted Frame!) */
@@ -2290,7 +2317,6 @@
       align-items: start;
       background: var(--paper);
       position: relative;
-      border-block-start: 1px solid var(--line);
       border-block-end: 1px solid var(--line);
     }
 
@@ -4713,25 +4739,21 @@
         max-inline-size: 23rem;
       }
 
-      .prayer-moments {
-        display: flex;
-        overflow-x: auto;
-        scroll-snap-type: x mandatory;
-        gap: 1.15rem;
-        margin-inline: calc(var(--gutter) * -1);
-        padding-inline: var(--gutter);
-        padding-block-end: 0.5rem;
-        scroll-padding-inline: var(--gutter);
-        scrollbar-width: none;
+      .bro-itin__opener {
+        min-block-size: 29rem;
       }
 
-      .prayer-moments::-webkit-scrollbar {
-        display: none;
+      .bro-itin__head {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 1.5rem;
+        padding-block: 8.5rem 2.5rem;
       }
 
-      .prayer-card {
-        flex: 0 0 15.5rem;
-        scroll-snap-align: start;
+      .bro-itin__facts {
+        border-inline-start: 0;
+        padding-inline-start: 0;
+        border-block-start: 1px solid rgba(227, 203, 148, 0.28);
+        padding-block-start: 1.25rem;
       }
 
       .overnight-ledger {
@@ -7249,47 +7271,31 @@
           </div>
         </section>
 
-        <!-- BAND 4: Signature Trip Highlights Crafted for Gulf Families (#062A20) -->
-        <section id="trip-highlights" class="band band--dark is-dark">
-          <div class="wrap">
-            <div class="prayer-head">
-              <div class="section-head" data-reveal="up">
-                ${SHAMSA_DIVIDER_HTML}
-                <p class="eyebrow">${esc(doc.itinerary.highlightsEyebrow)}</p>
-                <h2 class="section-title" data-field="/itinerary/title">${splitHeadline(doc.itinerary.highlightsTitle)}</h2>
-              </div>
-              <p class="section-lede" data-reveal="end" style="--d: 100ms;" data-field="/itinerary/description">${esc(doc.itinerary.highlightsLead)}</p>
-            </div>
-
-            <div class="prayer-moments" data-field="/route/staySegments">
-              ${doc.itinerary.highlights.map((h, i) => `
-                <article class="prayer-card" data-reveal="up" style="--d: ${i * 80}ms;">
-                  <div class="pill-arch prayer-card__arch">
-                    <img src="${esc(h.img)}" alt="${esc(h.alt)}" loading="lazy" />
-                  </div>
-                  <div>
-                    <p class="prayer-card__kicker">${esc(h.place)}</p>
-                    <h3 class="prayer-card__title">${esc(h.title)}</h3>
-                  </div>
-                  <p class="prayer-card__txt">${esc(h.txt)}</p>
-                </article>
-              `).join("")}
-            </div>
-          </div>
-        </section>
-
-        <!-- BAND 5: Royal Gulf x Fora Cinematic Split Theater (Sticky Full-Height Photo Stage + 24k Gold Curtain Wipe) -->
+        <!-- BAND 4 & 5: EXACT Brochure Full-Width Itinerary Opener (Reusing Trip Photo, 0 Extra Sale Media) + Cinematic Split Theater -->
         <section id="day-by-day" class="band band--paper band--fora">
-          <div class="wrap">
-            <div class="fora-top">
-              <div class="section-head" data-reveal="up">
-                ${SHAMSA_DIVIDER_HTML}
-                <h2 class="section-title">${splitHeadline(doc.itinerary.ledgerTitle)}</h2>
-                <p class="section-lede">${esc(doc.itinerary.ledgerLead)}</p>
+          <header class="bro-itin__opener is-dark">
+            <img class="bro-itin__opener-image" src="./vietnam-safar-mockup-assets/stop-halong.webp" alt="${esc(doc.itinerary.highlights[1]?.alt || doc.trip.title)}" loading="lazy" />
+            <div class="bro-itin__opener-veil" aria-hidden="true"></div>
+            <div class="wrap bro-itin__head">
+              <div class="bro-itin__heading" data-reveal="up">
+                <div class="section-head">
+                  <p class="eyebrow">${esc(doc.trip.durationText)}</p>
+                  <h2 class="section-title" data-field="/itinerary/title">${splitHeadline(doc.itinerary.ledgerTitle)}</h2>
+                </div>
+                <p class="bro-itin__intro" data-field="/itinerary/description">${esc(doc.itinerary.ledgerLead)}</p>
               </div>
-              <p class="fora-count-meta" data-reveal="end">${esc(doc.trip.durationText)}</p>
+
+              <div class="bro-itin__facts" data-reveal="end" style="--d: 90ms;">
+                <p class="bro-itin__facts-kicker">${esc(doc.itinerary.highlightsEyebrow)}</p>
+                ${doc.itinerary.highlights.slice(0, 4).map((h) => `
+                  <div class="bro-itin__fact-item">
+                    <svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>
+                    <span>${esc(h.title)}</span>
+                  </div>
+                `).join("")}
+              </div>
             </div>
-          </div>
+          </header>
 
           <!-- CINEMATIC SPLIT THEATER (Zero Sticky Header Bar — Pure Uninterrupted Scroll Animation!) -->
           <div class="fora-theater" id="fora-theater">
