@@ -1,0 +1,962 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vietnam Safar — 4 Luxury A4 PDF Layouts (2 Days / Page)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Figtree:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <style>
+    :root {
+      --forest: #083225;
+      --dark: #041E16;
+      --ink: #111C18;
+      --muted: #3A4B44;
+      --paper: #FAF8F3;
+      --sand: #EFE8D8;
+      --gold: #B88B38;
+      --gold-light: #E6CE97;
+      --ochre: #6B4B16;
+      --line: #CFC09E;
+      --serif: "Cormorant Garamond", Georgia, serif;
+      --sans: "Figtree", -apple-system, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: #1B2420;
+      font-family: var(--sans);
+      color: var(--ink);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .studio-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #041E16;
+      color: #FBF8F1;
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(230, 206, 151, 0.25);
+    }
+
+    .studio-header h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-size: 20px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .studio-header p {
+      margin: 2px 0 0;
+      font-size: 12.5px;
+      color: #C2D0C8;
+    }
+
+    .studio-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .studio-nav a {
+      text-decoration: none;
+      color: #E6CE97;
+      border: 1px solid rgba(230, 206, 151, 0.35);
+      padding: 6px 12px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .studio-nav a:hover {
+      background: rgba(230, 206, 151, 0.14);
+    }
+
+    .deck {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 34px;
+      padding: 32px 16px 64px;
+    }
+
+    .option-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .option-banner {
+      width: 210mm;
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      color: #FBF8F1;
+    }
+
+    .option-banner__title {
+      font-family: var(--serif);
+      font-size: 22px;
+      font-weight: 600;
+      color: #E6CE97;
+    }
+
+    .option-banner__sub {
+      font-size: 13px;
+      color: #C2D0C8;
+    }
+
+    /* Exact A4 Print Sheet */
+    .a4 {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      background: var(--paper);
+      overflow: hidden;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.45);
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .a4:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .chrome {
+      position: absolute;
+      inset-inline: 14.5mm;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.2pt;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .chrome--head {
+      top: 0;
+      height: 13mm;
+      border-bottom: 0.5pt solid rgba(184, 139, 56, 0.36);
+    }
+
+    .chrome--foot {
+      bottom: 0;
+      height: 12mm;
+      border-top: 0.5pt solid rgba(184, 139, 56, 0.36);
+      color: #4A5A53;
+    }
+
+    .chrome__num {
+      color: var(--forest);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .loz {
+      color: var(--gold);
+      flex: none;
+    }
+
+    /* ========================================================================
+       OPTION 1: FULL-HEIGHT VERTICAL PORTRAIT PLATE (Aman / Fora Monograph)
+       Zero empty space beneath photo — photo height === 100% text height!
+       ======================================================================== */
+    .opt1-body {
+      position: absolute;
+      inset: 18mm 14.5mm 16mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .opt1-day {
+      display: grid;
+      grid-template-columns: 78mm minmax(0, 1fr);
+      gap: 9mm;
+      align-items: stretch;
+      height: 121mm;
+    }
+
+    .opt1-photo {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      border-radius: 1.5px;
+      position: relative;
+    }
+
+    .opt1-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .opt1-copy {
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      padding-block: 1mm;
+    }
+
+    .opt1-top {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      padding-bottom: 2.5mm;
+      border-bottom: 0.6pt solid var(--line);
+    }
+
+    .opt1-num {
+      font-family: var(--serif);
+      font-size: 26pt;
+      font-weight: 500;
+      line-height: 0.9;
+      color: var(--ochre);
+      letter-spacing: -0.02em;
+    }
+
+    .opt1-daytag {
+      font-size: 7.4pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--forest);
+    }
+
+    .opt1-title {
+      margin: 4mm 0 0;
+      font-family: var(--serif);
+      font-size: 20pt;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--forest);
+    }
+
+    .opt1-para {
+      margin: 3.2mm 0 0;
+      font-size: 9.4pt;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .opt1-hl {
+      margin: 4.5mm 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.6mm 4mm;
+      font-size: 8.4pt;
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .opt1-hl li {
+      display: inline-flex;
+      align-items: center;
+      gap: 1.8mm;
+    }
+
+    .opt1-foot {
+      margin-top: auto;
+      padding-top: 3mm;
+      border-top: 0.6pt solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 1mm;
+      font-size: 8.2pt;
+      color: var(--muted);
+    }
+
+    .opt1-foot strong {
+      font-size: 6.8pt;
+      letter-spacing: 0.13em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      margin-inline-end: 2mm;
+    }
+
+    .opt1-rule {
+      border: 0;
+      height: 0.6pt;
+      background: var(--line);
+      margin: 0;
+    }
+
+    /* ========================================================================
+       OPTION 2: CINEMATIC FULL-WIDTH HORIZON (Belmond / Condé Nast Magazine)
+       Wide panoramic photo above asymmetric 2-column magazine editorial grid!
+       ======================================================================== */
+    .opt2-body {
+      position: absolute;
+      inset: 17.5mm 14.5mm 15.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .opt2-day {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .opt2-photo {
+      width: 100%;
+      height: 55mm;
+      overflow: hidden;
+      border-radius: 1.5px;
+    }
+
+    .opt2-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .opt2-grid {
+      display: grid;
+      grid-template-columns: 1.38fr 0.62fr;
+      gap: 8mm;
+      margin-top: 4.5mm;
+      align-items: start;
+    }
+
+    .opt2-kicker {
+      font-size: 7.4pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+    }
+
+    .opt2-title {
+      margin: 1.6mm 0 0;
+      font-family: var(--serif);
+      font-size: 19pt;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--forest);
+    }
+
+    .opt2-para {
+      margin: 2.6mm 0 0;
+      font-size: 9.2pt;
+      line-height: 1.58;
+      color: var(--ink);
+    }
+
+    .opt2-aside {
+      padding-inline-start: 6mm;
+      border-inline-start: 0.6pt solid var(--line);
+      display: flex;
+      flex-direction: column;
+      gap: 3.5mm;
+    }
+
+    .opt2-aside-k {
+      font-size: 6.6pt;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      display: block;
+      margin-bottom: 1.2mm;
+    }
+
+    .opt2-aside ul {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.2mm;
+      font-size: 8.3pt;
+      line-height: 1.38;
+      color: var(--ink);
+    }
+
+    .opt2-aside li {
+      display: grid;
+      grid-template-columns: 2.8mm 1fr;
+      gap: 1.5mm;
+      align-items: baseline;
+    }
+
+    .opt2-meta-v {
+      font-size: 8.3pt;
+      line-height: 1.4;
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .opt2-rule {
+      border: 0;
+      height: 0.7pt;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--line) 45%, transparent 100%);
+      margin: 0;
+    }
+
+    /* ========================================================================
+       OPTION 3: EDGE-BLEED PHOTO + EMERALD CHAPTER TAB (Royal Gulf Collector's)
+       Photo bleeds straight to left 0mm paper edge + deep emerald jewel tab!
+       ======================================================================== */
+    .opt3-body {
+      position: absolute;
+      inset: 19mm 14.5mm 16mm 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .opt3-day {
+      display: grid;
+      grid-template-columns: 96mm minmax(0, 1fr);
+      gap: 9mm;
+      align-items: stretch;
+      height: 121mm;
+    }
+
+    .opt3-media {
+      position: relative;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .opt3-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .opt3-tab {
+      position: absolute;
+      top: 0;
+      right: 0;
+      background: #041E16;
+      color: #FBF8F1;
+      padding: 3.5mm 5mm;
+      text-align: center;
+      min-width: 24mm;
+    }
+
+    .opt3-tab__num {
+      display: block;
+      font-family: var(--serif);
+      font-size: 22pt;
+      font-weight: 600;
+      line-height: 0.92;
+      color: #E6CE97;
+    }
+
+    .opt3-tab__date {
+      display: block;
+      margin-top: 1.2mm;
+      font-size: 6.6pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E0E8E3;
+    }
+
+    .opt3-copy {
+      display: flex;
+      flex-direction: column;
+      padding-block: 2mm 1mm;
+    }
+
+    .opt3-kicker {
+      font-size: 7.2pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .opt3-title {
+      margin: 2.2mm 0 0;
+      font-family: var(--serif);
+      font-size: 20.5pt;
+      font-weight: 600;
+      line-height: 1.12;
+      color: var(--forest);
+    }
+
+    .opt3-goldbar {
+      width: 14mm;
+      height: 1.2pt;
+      background: var(--gold);
+      margin: 4mm 0 0;
+    }
+
+    .opt3-para {
+      margin: 3.4mm 0 0;
+      font-size: 9.4pt;
+      line-height: 1.62;
+      color: var(--ink);
+    }
+
+    .opt3-hl {
+      margin: 4.5mm 0 0;
+      padding: 0;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4mm;
+      font-size: 8.4pt;
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .opt3-hl li {
+      display: grid;
+      grid-template-columns: 3mm 1fr;
+      gap: 1.8mm;
+      align-items: baseline;
+    }
+
+    .opt3-foot {
+      margin-top: auto;
+      padding-top: 3mm;
+      border-top: 0.6pt solid var(--line);
+      font-size: 8.1pt;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .opt3-foot span {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    /* ========================================================================
+       OPTION 4: SPLIT-TINT PAPER & SAND + GALLERY MAT FRAME (Four Seasons Jet)
+       Top half Porcelain #FAF8F3 | Bottom half Warm Sand #EFE8D8 (0 divider needed!)
+       ======================================================================== */
+    .opt4-half {
+      position: absolute;
+      inset-inline: 0;
+      padding: 18mm 14.5mm 10mm;
+      display: grid;
+      grid-template-columns: 84mm minmax(0, 1fr);
+      gap: 9mm;
+      align-items: center;
+    }
+
+    .opt4-half--top {
+      top: 0;
+      height: 149mm;
+      background: #FAF8F3;
+      padding-top: 21mm;
+      padding-bottom: 10mm;
+    }
+
+    .opt4-half--bottom {
+      bottom: 0;
+      height: 148mm;
+      background: #EFE8D8;
+      padding-top: 11mm;
+      padding-bottom: 18mm;
+    }
+
+    .opt4-frame {
+      background: #FFFFFF;
+      padding: 3.2mm;
+      border: 0.6pt solid rgba(184, 139, 56, 0.45);
+      box-shadow: 0 4px 16px rgba(4, 30, 22, 0.06);
+    }
+
+    .opt4-frame img {
+      width: 100%;
+      height: 82mm;
+      object-fit: cover;
+      display: block;
+    }
+
+    .opt4-frame__cap {
+      margin: 2.2mm 0 0;
+      font-size: 7pt;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ochre);
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .opt4-eyebrow {
+      font-size: 7.4pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--ochre);
+    }
+
+    .opt4-title {
+      margin: 2mm 0 0;
+      font-family: var(--serif);
+      font-size: 19.5pt;
+      font-weight: 600;
+      line-height: 1.13;
+      color: var(--forest);
+    }
+
+    .opt4-para {
+      margin: 3mm 0 0;
+      font-size: 9.3pt;
+      line-height: 1.6;
+      color: var(--ink);
+    }
+
+    .opt4-hl {
+      margin: 4mm 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.4mm 4mm;
+      font-size: 8.2pt;
+      color: var(--forest);
+      font-weight: 500;
+    }
+
+    .opt4-hl li {
+      display: grid;
+      grid-template-columns: 2.6mm 1fr;
+      gap: 1.4mm;
+      align-items: baseline;
+    }
+
+    .opt4-foot {
+      margin-top: 4.5mm;
+      padding-top: 3mm;
+      border-top: 0.6pt solid rgba(11, 50, 37, 0.2);
+      font-size: 8pt;
+      line-height: 1.5;
+      color: var(--muted);
+    }
+
+    .opt4-foot strong {
+      color: var(--forest);
+      font-weight: 600;
+    }
+
+    @page {
+      size: A4 portrait;
+      margin: 0;
+    }
+
+    @media print {
+      body { background: #FAF8F3; }
+      .studio-header, .option-banner { display: none !important; }
+      .deck { padding: 0; gap: 0; }
+      .option-wrap { gap: 0; }
+      .a4 { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="studio-header">
+    <div>
+      <h1>Vietnam Safar — 4 Luxury Layouts for 2 Days / 1 A4 PDF Page</h1>
+      <p>Sample data: Day 3 (Ha Long Bay) &amp; Day 4 (Da Nang Beachfront Villa) · Zero zigzag · EN LTR &amp; AR RTL ready</p>
+    </div>
+    <nav class="studio-nav">
+      <a href="#opt-1">1 · Vertical Portrait Plate</a>
+      <a href="#opt-2">2 · Cinematic Horizon</a>
+      <a href="#opt-3">3 · Edge-Bleed &amp; Emerald Tab</a>
+      <a href="#opt-4">4 · Split-Tint &amp; Gallery Mat</a>
+    </nav>
+  </header>
+
+  <main class="deck">
+    <!-- ================================================================ -->
+    <!-- OPTION 1: FULL-HEIGHT VERTICAL PORTRAIT PLATE                    -->
+    <!-- ================================================================ -->
+    <div class="option-wrap" id="opt-1">
+      <div class="option-banner">
+        <span class="option-banner__title">Direction 1 — Full-Height Vertical Portrait Plate (Aman / Fora Print)</span>
+        <span class="option-banner__sub">Photo stretches 100% height of copy (zero dead void) · Sculptural numeral · Aligned baseline</span>
+      </div>
+      <section class="a4">
+        <div class="chrome chrome--head"><span>VIETNAM SAFAR</span><span>THE ITINERARY, DAY BY DAY</span></div>
+        <div class="opt1-body">
+          <article class="opt1-day">
+            <div class="opt1-photo">
+              <img src="./vietnam-safar-mockup-assets/stop-halong.webp" alt="Ha Long Bay" />
+            </div>
+            <div class="opt1-copy">
+              <div class="opt1-top">
+                <span class="opt1-num">03</span>
+                <span class="opt1-daytag">DAY 3 · 27 MAR</span>
+              </div>
+              <h2 class="opt1-title">Hanoi to Ha Long Bay Cruise</h2>
+              <p class="opt1-para">Travel east to the coast via the private expressway and board your Ha Long Bay vessel directly through the private lounge while luggage is delivered to your cabins.</p>
+              <p class="opt1-para">Cruise south among the limestone islands and sheltered coves through the afternoon, with dinner served at your private table on board.</p>
+              <ul class="opt1-hl">
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Overnight cruise on Ha Long Bay</li>
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Limestone cave &amp; sheltered cove</li>
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Private balcony &amp; upper deck</li>
+              </ul>
+              <div class="opt1-foot">
+                <div><strong>Overnight</strong> Ambassador Signature Cruise</div>
+                <div><strong>Meals</strong> Breakfast, Lunch, Dinner · Dedicated onboard chef, separate cookware</div>
+              </div>
+            </div>
+          </article>
+
+          <hr class="opt1-rule" />
+
+          <article class="opt1-day">
+            <div class="opt1-photo">
+              <img src="./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg" alt="Da Nang Beachfront" />
+            </div>
+            <div class="opt1-copy">
+              <div class="opt1-top">
+                <span class="opt1-num">04</span>
+                <span class="opt1-daytag">DAY 4 · 28 MAR</span>
+              </div>
+              <h2 class="opt1-title">Ha Long Bay to Da Nang Beachfront Villa</h2>
+              <p class="opt1-para">Enjoy early morning views across the bay before disembarking late morning and transferring directly to Hanoi airport for the short flight to Da Nang.</p>
+              <p class="opt1-para">Your coastal driver meets you at Da Nang arrivals for a twenty-minute drive to your three-bedroom beachfront pool villa, leaving the evening free by the sea.</p>
+              <ul class="opt1-hl">
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Morning return cruise on Ha Long Bay</li>
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Direct domestic flight to Da Nang</li>
+              </ul>
+              <div class="opt1-foot">
+                <div><strong>Overnight</strong> Hyatt Regency Danang · 3BR Pool Villa</div>
+                <div><strong>Meals</strong> Breakfast, Dinner · Verified halal grill</div>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="chrome chrome--foot"><span>TEN PRIVATE DAYS ACROSS VIETNAM · THE AL MANSOURI FAMILY</span><span class="chrome__num">05 / 13</span></div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- OPTION 2: CINEMATIC FULL-WIDTH HORIZON                           -->
+    <!-- ================================================================ -->
+    <div class="option-wrap" id="opt-2">
+      <div class="option-banner">
+        <span class="option-banner__title">Direction 2 — Cinematic Full-Width Horizon (Belmond / Condé Nast)</span>
+        <span class="option-banner__sub">Wide landscape photo across full width · Asymmetric editorial copy + right marginalia column</span>
+      </div>
+      <section class="a4">
+        <div class="chrome chrome--head"><span>VIETNAM SAFAR</span><span>THE ITINERARY, DAY BY DAY</span></div>
+        <div class="opt2-body">
+          <article class="opt2-day">
+            <div class="opt2-photo">
+              <img src="./vietnam-safar-mockup-assets/stop-halong.webp" alt="Ha Long Bay" />
+            </div>
+            <div class="opt2-grid">
+              <div>
+                <div class="opt2-kicker"><span>DAY 03</span><span>·</span><span>27 MAR</span></div>
+                <h2 class="opt2-title">Hanoi to Ha Long Bay Cruise</h2>
+                <p class="opt2-para">Travel east to the coast via the private expressway and board your Ha Long Bay vessel directly through the private lounge while luggage is delivered to your cabins.</p>
+                <p class="opt2-para">Cruise south among the limestone islands and sheltered coves through the afternoon, with dinner served at your private table on board.</p>
+              </div>
+              <aside class="opt2-aside">
+                <div>
+                  <span class="opt2-aside-k">Highlights</span>
+                  <ul>
+                    <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg><span>Overnight cruise on Ha Long Bay</span></li>
+                    <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg><span>Limestone cave &amp; sheltered cove</span></li>
+                    <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg><span>Private balcony &amp; upper deck</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="opt2-aside-k">Overnight</span>
+                  <div class="opt2-meta-v">Ambassador Signature Cruise</div>
+                </div>
+                <div>
+                  <span class="opt2-aside-k">Meals</span>
+                  <div class="opt2-meta-v">B, L, D · Dedicated chef, separate cookware</div>
+                </div>
+              </aside>
+            </div>
+          </article>
+
+          <hr class="opt2-rule" />
+
+          <article class="opt2-day">
+            <div class="opt2-photo">
+              <img src="./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg" alt="Da Nang Beachfront" />
+            </div>
+            <div class="opt2-grid">
+              <div>
+                <div class="opt2-kicker"><span>DAY 04</span><span>·</span><span>28 MAR</span></div>
+                <h2 class="opt2-title">Ha Long Bay to Da Nang Beachfront Villa</h2>
+                <p class="opt2-para">Enjoy early morning views across the bay before disembarking late morning and transferring directly to Hanoi airport for the short flight to Da Nang.</p>
+                <p class="opt2-para">Your coastal driver meets you at Da Nang arrivals for a twenty-minute drive to your three-bedroom beachfront pool villa, leaving the evening free by the sea.</p>
+              </div>
+              <aside class="opt2-aside">
+                <div>
+                  <span class="opt2-aside-k">Highlights</span>
+                  <ul>
+                    <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg><span>Morning cruise on Ha Long Bay</span></li>
+                    <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg><span>Direct flight to Da Nang</span></li>
+                  </ul>
+                </div>
+                <div>
+                  <span class="opt2-aside-k">Overnight</span>
+                  <div class="opt2-meta-v">Hyatt Regency Danang · 3BR Pool Villa</div>
+                </div>
+                <div>
+                  <span class="opt2-aside-k">Meals</span>
+                  <div class="opt2-meta-v">Breakfast, Dinner · Verified halal grill</div>
+                </div>
+              </aside>
+            </div>
+          </article>
+        </div>
+        <div class="chrome chrome--foot"><span>TEN PRIVATE DAYS ACROSS VIETNAM · THE AL MANSOURI FAMILY</span><span class="chrome__num">05 / 13</span></div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- OPTION 3: EDGE-BLEED PHOTO + EMERALD JEWEL CHAPTER TAB           -->
+    <!-- ================================================================ -->
+    <div class="option-wrap" id="opt-3">
+      <div class="option-banner">
+        <span class="option-banner__title">Direction 3 — Edge-Bleed Folio &amp; Emerald Chapter Tab (Royal Gulf Collector)</span>
+        <span class="option-banner__sub">True 0mm paper edge bleed · Deep emerald #041E16 day tab with gold numeral · High-contrast GCC prestige</span>
+      </div>
+      <section class="a4">
+        <div class="chrome chrome--head"><span>VIETNAM SAFAR</span><span>THE ITINERARY, DAY BY DAY</span></div>
+        <div class="opt3-body">
+          <article class="opt3-day">
+            <div class="opt3-media">
+              <img src="./vietnam-safar-mockup-assets/stop-halong.webp" alt="Ha Long Bay" />
+              <div class="opt3-tab">
+                <span class="opt3-tab__num">03</span>
+                <span class="opt3-tab__date">27 MAR</span>
+              </div>
+            </div>
+            <div class="opt3-copy">
+              <span class="opt3-kicker">HA LONG BAY · OVERNIGHT CRUISE</span>
+              <h2 class="opt3-title">Hanoi to Ha Long Bay Cruise</h2>
+              <div class="opt3-goldbar"></div>
+              <p class="opt3-para">Travel east to the coast via the private expressway and board your Ha Long Bay vessel directly through the private lounge while luggage is delivered to your cabins.</p>
+              <p class="opt3-para">Cruise south among the limestone islands and sheltered coves through the afternoon, with dinner served at your private table on board.</p>
+              <ul class="opt3-hl">
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Overnight cruise on Ha Long Bay</li>
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Limestone cave &amp; sheltered cove visit</li>
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Private balcony &amp; upper-deck views</li>
+              </ul>
+              <div class="opt3-foot">
+                Overnight: <span>Ambassador Signature Cruise</span><br />
+                Meals: <span>Breakfast, Lunch, Dinner · Dedicated onboard chef</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="opt3-day">
+            <div class="opt3-media">
+              <img src="./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg" alt="Da Nang Beachfront" />
+              <div class="opt3-tab">
+                <span class="opt3-tab__num">04</span>
+                <span class="opt3-tab__date">28 MAR</span>
+              </div>
+            </div>
+            <div class="opt3-copy">
+              <span class="opt3-kicker">DA NANG · BEACHFRONT POOL VILLA</span>
+              <h2 class="opt3-title">Ha Long Bay to Da Nang Beachfront Villa</h2>
+              <div class="opt3-goldbar"></div>
+              <p class="opt3-para">Enjoy early morning views across the bay before disembarking late morning and transferring directly to Hanoi airport for the short flight to Da Nang.</p>
+              <p class="opt3-para">Your coastal driver meets you at Da Nang arrivals for a twenty-minute drive to your three-bedroom beachfront pool villa, leaving the evening free by the sea.</p>
+              <ul class="opt3-hl">
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Morning return cruise on Ha Long Bay</li>
+                <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Direct domestic flight to Da Nang</li>
+              </ul>
+              <div class="opt3-foot">
+                Overnight: <span>Hyatt Regency Danang · 3BR Pool Villa</span><br />
+                Meals: <span>Breakfast, Dinner · Verified halal grill</span>
+              </div>
+            </div>
+          </article>
+        </div>
+        <div class="chrome chrome--foot"><span>TEN PRIVATE DAYS ACROSS VIETNAM · THE AL MANSOURI FAMILY</span><span class="chrome__num">05 / 13</span></div>
+      </section>
+    </div>
+
+    <!-- ================================================================ -->
+    <!-- OPTION 4: SPLIT-TINT PAPER & SAND + GALLERY MAT FRAME            -->
+    <!-- ================================================================ -->
+    <div class="option-wrap" id="opt-4">
+      <div class="option-banner">
+        <span class="option-banner__title">Direction 4 — Split-Tint Porcelain &amp; Sand + Gallery Mat Frame (Four Seasons Jet)</span>
+        <span class="option-banner__sub">Surface contrast separates the two days (zero divider line) · Museum white photo mat frame</span>
+      </div>
+      <section class="a4">
+        <div class="chrome chrome--head"><span>VIETNAM SAFAR</span><span>THE ITINERARY, DAY BY DAY</span></div>
+
+        <article class="opt4-half opt4-half--top">
+          <figure class="opt4-frame" style="margin: 0;">
+            <img src="./vietnam-safar-mockup-assets/stop-halong.webp" alt="Ha Long Bay" />
+            <figcaption class="opt4-frame__cap"><span>HA LONG BAY</span><span>DAY 03</span></figcaption>
+          </figure>
+          <div>
+            <span class="opt4-eyebrow">DAY 3 · 27 MAR</span>
+            <h2 class="opt4-title">Hanoi to Ha Long Bay Cruise</h2>
+            <p class="opt4-para">Travel east to the coast via the private expressway and board your Ha Long Bay vessel directly through the private lounge while luggage is delivered to your cabins.</p>
+            <p class="opt4-para">Cruise south among the limestone islands and sheltered coves through the afternoon, with dinner served at your private table on board.</p>
+            <ul class="opt4-hl">
+              <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Overnight bay cruise</li>
+              <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Limestone cave visit</li>
+              <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Private balcony deck</li>
+            </ul>
+            <div class="opt4-foot">
+              Overnight: <strong>Ambassador Signature Cruise</strong><br />
+              Meals: <strong>Breakfast, Lunch, Dinner · Dedicated onboard chef</strong>
+            </div>
+          </div>
+        </article>
+
+        <article class="opt4-half opt4-half--bottom">
+          <figure class="opt4-frame" style="margin: 0;">
+            <img src="./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg" alt="Da Nang Beachfront" />
+            <figcaption class="opt4-frame__cap"><span>DA NANG</span><span>DAY 04</span></figcaption>
+          </figure>
+          <div>
+            <span class="opt4-eyebrow">DAY 4 · 28 MAR</span>
+            <h2 class="opt4-title">Ha Long Bay to Da Nang Beachfront Villa</h2>
+            <p class="opt4-para">Enjoy early morning views across the bay before disembarking late morning and transferring directly to Hanoi airport for the short flight to Da Nang.</p>
+            <p class="opt4-para">Your coastal driver meets you at Da Nang arrivals for a twenty-minute drive to your three-bedroom beachfront pool villa, leaving the evening free by the sea.</p>
+            <ul class="opt4-hl">
+              <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Morning bay cruise</li>
+              <li><svg class="loz" width="6" height="6" viewBox="0 0 8 8"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>Direct flight to Da Nang</li>
+            </ul>
+            <div class="opt4-foot">
+              Overnight: <strong>Hyatt Regency Danang · 3BR Pool Villa</strong><br />
+              Meals: <strong>Breakfast, Dinner · Verified halal grill</strong>
+            </div>
+          </div>
+        </article>
+
+        <div class="chrome chrome--foot"><span>TEN PRIVATE DAYS ACROSS VIETNAM · THE AL MANSOURI FAMILY</span><span class="chrome__num">05 / 13</span></div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
