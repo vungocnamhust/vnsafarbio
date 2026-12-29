@@ -1,0 +1,821 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vietnam Safar — 3 Luxury Button Directions Comparison</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Plus+Jakarta+Sans:wght@400;500;600&family=Amiri:wght@400;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --forest: #093427;
+      --dark: #062A20;
+      --paper: #F8F4EA;
+      --card: #FDFBF5;
+      --ink: #17241E;
+      --muted: #56635C;
+      --line: #DCCFB2;
+      --gold: #C6A15B;
+      --gold-light: #E3CB94;
+      --gold-bright: #F6E6BD;
+      --gold-deep: #A67E38;
+      --on-dark: #F8F4EA;
+      --serif-en: "Cormorant Garamond", Georgia, serif;
+      --sans-en: "Plus Jakarta Sans", -apple-system, sans-serif;
+      --serif-ar: "Amiri", Georgia, serif;
+      --sans-ar: "IBM Plex Sans Arabic", sans-serif;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: #101916;
+      color: var(--on-dark);
+      font-family: var(--sans-en);
+      line-height: 1.5;
+      padding: 1.5rem clamp(1rem, 3vw, 2.5rem) 4rem;
+    }
+
+    body[dir="rtl"] {
+      font-family: var(--sans-ar);
+    }
+
+    .topbar {
+      max-width: 1360px;
+      margin: 0 auto 2rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid rgba(227, 203, 148, 0.22);
+    }
+
+    .topbar h1 {
+      font-family: var(--serif-en);
+      font-weight: 500;
+      font-size: clamp(1.6rem, 3vw, 2.25rem);
+      color: var(--on-dark);
+    }
+
+    .topbar p {
+      color: rgba(248, 244, 234, 0.72);
+      font-size: 0.9rem;
+      margin-top: 0.2rem;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(227, 203, 148, 0.28);
+    }
+
+    .lang-toggle button {
+      border: 0;
+      background: transparent;
+      color: var(--on-dark);
+      padding: 0.42rem 0.95rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 200ms ease, color 200ms ease;
+    }
+
+    .lang-toggle button[aria-pressed="true"] {
+      background: var(--gold-light);
+      color: var(--dark);
+    }
+
+    .grid {
+      max-width: 1360px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.75rem;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1080px) {
+      .grid { grid-template-columns: 1fr; max-width: 460px; }
+    }
+
+    .col {
+      background: #0B1411;
+      border: 1px solid rgba(227, 203, 148, 0.24);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .col__head {
+      padding: 1.25rem 1.35rem;
+      border-bottom: 1px solid rgba(227, 203, 148, 0.16);
+      background: rgba(9, 52, 39, 0.42);
+    }
+
+    .col__tag {
+      display: inline-block;
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold-light);
+      margin-bottom: 0.3rem;
+    }
+
+    .col__title {
+      font-family: var(--serif-en);
+      font-size: 1.45rem;
+      font-weight: 500;
+      color: var(--on-dark);
+      line-height: 1.15;
+    }
+
+    .col__desc {
+      margin-top: 0.4rem;
+      font-size: 0.83rem;
+      color: rgba(248, 244, 234, 0.72);
+    }
+
+    /* Specimen 1: Bright Ocean Header Context */
+    .spec-header {
+      position: relative;
+      padding: 1.15rem 1.25rem 1.4rem;
+      background: url("./vietnam-safar-mockup-assets/cover-phu-quoc.webp") center 18% / cover no-repeat;
+      overflow: hidden;
+    }
+
+    .spec-header::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(6, 42, 32, 0.48) 0%, rgba(6, 42, 32, 0.14) 100%);
+    }
+
+    .spec-label {
+      position: relative;
+      z-index: 2;
+      font-size: 0.64rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(248, 244, 234, 0.78);
+      margin-bottom: 0.8rem;
+      display: block;
+    }
+
+    .mock-nav {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.6rem;
+    }
+
+    .mock-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      color: var(--on-dark);
+      font-family: var(--serif-en);
+      font-size: 1.15rem;
+      font-weight: 500;
+    }
+
+    .mock-brand img {
+      width: 28px;
+      height: 28px;
+      object-fit: contain;
+    }
+
+    .mock-nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    /* Specimen 2: Deep Emerald Hero CTA Context */
+    .spec-hero {
+      padding: 1.45rem 1.25rem 1.65rem;
+      background: linear-gradient(180deg, #093427 0%, #062A20 100%);
+      border-top: 1px solid rgba(227, 203, 148, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+    }
+
+    /* Specimen 3: Ivory Confirm / Revise Context */
+    .spec-ivory {
+      padding: 1.4rem 1.25rem 1.6rem;
+      background: var(--paper);
+      color: var(--ink);
+      display: flex;
+      flex-direction: column;
+      gap: 0.95rem;
+      flex: 1;
+    }
+
+    .spec-ivory .spec-label {
+      color: var(--muted);
+    }
+
+    .chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .card-dark-mini {
+      background: var(--forest);
+      padding: 1rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    /* ========================================================================
+       DIRECTION 1 — "Satin Gold Pill & Smoked Glass" (Emirates First / Four Seasons)
+       ======================================================================== */
+    .d1 .lang-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 999px;
+      background: rgba(6, 42, 32, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(235, 212, 159, 0.36);
+      box-shadow: 0 4px 16px rgba(4, 22, 16, 0.28);
+    }
+
+    .d1 .lang-pill button {
+      border: 0;
+      background: transparent;
+      color: rgba(248, 244, 234, 0.88);
+      padding: 0.32rem 0.72rem;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 220ms var(--ease);
+    }
+
+    .d1 .lang-pill button.is-on {
+      background: linear-gradient(135deg, #F1DDB0 0%, #CFA960 65%, #B88E44 100%);
+      color: #062A20;
+      font-weight: 600;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.55), 0 2px 8px rgba(4, 22, 16, 0.3);
+    }
+
+    .d1 .pdf-btn {
+      width: 2.3rem;
+      height: 2.3rem;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 212, 159, 0.38);
+      background: rgba(6, 42, 32, 0.58);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 16px rgba(4, 22, 16, 0.25);
+      transition: transform 220ms var(--ease), border-color 220ms ease;
+    }
+
+    .d1 .pdf-btn:hover { transform: translateY(-1px); border-color: var(--gold-bright); }
+
+    .d1 .cta-primary {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      width: 100%;
+      min-height: 3.15rem;
+      padding: 0 1.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 244, 214, 0.45);
+      background: linear-gradient(135deg, #F3E0B5 0%, #D1AC63 52%, #B58A40 100%);
+      color: #062A20;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.62),
+        0 10px 26px rgba(3, 18, 13, 0.42);
+      transition: transform 240ms var(--ease), box-shadow 240ms ease;
+    }
+
+    .d1 .cta-primary::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.42) 50%, transparent 70%);
+      transform: translateX(-120%);
+      transition: transform 650ms var(--ease);
+    }
+
+    .d1 .cta-primary:hover { transform: translateY(-1.5px); box-shadow: inset 0 1px 0 rgba(255,255,255,0.7), 0 14px 32px rgba(3, 18, 13, 0.55); }
+    .d1 .cta-primary:hover::after { transform: translateX(120%); }
+
+    .d1 .cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      min-height: 2.9rem;
+      padding: 0 1.25rem;
+      border-radius: 999px;
+      border: 1px solid rgba(227, 203, 148, 0.42);
+      background: rgba(255, 255, 255, 0.05);
+      color: var(--gold-bright);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: background 200ms ease, border-color 200ms ease;
+    }
+
+    .d1 .cta-ghost:hover { background: rgba(227, 203, 148, 0.14); border-color: var(--gold-bright); }
+
+    .d1 .cta-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid rgba(227, 203, 148, 0.45);
+    }
+
+    .d1 .opt-chip {
+      border-radius: 999px;
+      padding: 0.5rem 1.05rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .d1 .opt-chip.is-on {
+      background: linear-gradient(135deg, #0D4433, #062A20);
+      border-color: #062A20;
+      color: var(--gold-bright);
+      box-shadow: 0 4px 12px rgba(6, 42, 32, 0.2);
+    }
+
+    .d1 .card-dark-mini { border-radius: 14px; }
+
+    /* ========================================================================
+       DIRECTION 2 — "Jewelled Double-Frame & Borderless Header" (Cartier / Bvlgari)
+       ======================================================================== */
+    .d2 .lang-editorial {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      padding: 0.35rem 0.8rem;
+      border-radius: 2px;
+      background: rgba(6, 42, 32, 0.42);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+
+    .d2 .lang-editorial button {
+      border: 0;
+      background: transparent;
+      color: rgba(248, 244, 234, 0.68);
+      font-size: 0.8rem;
+      font-weight: 500;
+      cursor: pointer;
+      padding-bottom: 2px;
+      border-bottom: 1.5px solid transparent;
+      transition: color 200ms ease, border-color 200ms ease;
+    }
+
+    .d2 .lang-editorial button.is-on {
+      color: var(--gold-bright);
+      font-weight: 600;
+      border-bottom-color: var(--gold-light);
+    }
+
+    .d2 .lang-editorial .sep {
+      color: rgba(227, 203, 148, 0.45);
+      font-size: 0.72rem;
+    }
+
+    .d2 .pdf-btn {
+      width: 2.2rem;
+      height: 2.2rem;
+      border-radius: 50%;
+      border: 1px solid rgba(227, 203, 148, 0.48);
+      background: rgba(6, 42, 32, 0.45);
+      backdrop-filter: blur(8px);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .d2 .cta-primary {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.75rem;
+      width: 100%;
+      min-height: 3.3rem;
+      padding: 0 1.5rem;
+      border: 1px solid rgba(227, 203, 148, 0.85);
+      background: rgba(6, 42, 32, 0.72);
+      color: var(--gold-bright);
+      font-size: 0.83rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background 240ms ease, color 240ms ease;
+    }
+
+    .d2 .cta-primary::before {
+      content: "";
+      position: absolute;
+      inset: 3px;
+      border: 1px solid rgba(227, 203, 148, 0.34);
+      pointer-events: none;
+      transition: border-color 240ms ease;
+    }
+
+    .d2 .cta-primary:hover {
+      background: linear-gradient(135deg, #EED8A8, #C6A15B);
+      color: #062A20;
+    }
+
+    .d2 .cta-primary:hover::before { border-color: rgba(6, 42, 32, 0.35); }
+
+    .d2 .cta-primary--gold {
+      background: linear-gradient(135deg, #EED8A8 0%, #C6A15B 100%);
+      color: #062A20;
+      border-color: #F6E6BD;
+    }
+
+    .d2 .cta-primary--gold::before {
+      border-color: rgba(6, 42, 32, 0.26);
+    }
+
+    .d2 .cta-ghost {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.6rem;
+      width: 100%;
+      min-height: 2.95rem;
+      border: 1px solid rgba(227, 203, 148, 0.45);
+      background: transparent;
+      color: var(--on-dark);
+      font-size: 0.82rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+    }
+
+    .d2 .cta-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--on-dark);
+      font-size: 0.86rem;
+      text-decoration: none;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid var(--gold);
+    }
+
+    .d2 .opt-chip {
+      position: relative;
+      padding: 0.52rem 1rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .d2 .opt-chip.is-on {
+      background: var(--forest);
+      border-color: var(--gold);
+      color: var(--gold-bright);
+    }
+
+    .d2 .opt-chip.is-on::before {
+      content: "";
+      position: absolute;
+      inset: 2px;
+      border: 1px solid rgba(227, 203, 148, 0.35);
+      pointer-events: none;
+    }
+
+    .d2 .card-dark-mini { border: 1px solid rgba(227, 203, 148, 0.38); }
+
+    /* ========================================================================
+       DIRECTION 3 — "Soft Architectural (6px) + Solid Champagne CTA" (Balanced)
+       ======================================================================== */
+    .d3 .lang-box {
+      display: inline-flex;
+      align-items: center;
+      gap: 2px;
+      padding: 3px;
+      border-radius: 7px;
+      background: rgba(6, 42, 32, 0.56);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(227, 203, 148, 0.36);
+    }
+
+    .d3 .lang-box button {
+      border: 0;
+      background: transparent;
+      color: rgba(248, 244, 234, 0.86);
+      padding: 0.3rem 0.68rem;
+      border-radius: 4px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .d3 .lang-box button.is-on {
+      background: #E8D29D;
+      color: #062A20;
+      font-weight: 600;
+    }
+
+    .d3 .pdf-btn {
+      width: 2.25rem;
+      height: 2.25rem;
+      border-radius: 7px;
+      border: 1px solid rgba(227, 203, 148, 0.38);
+      background: rgba(6, 42, 32, 0.56);
+      backdrop-filter: blur(12px);
+      color: var(--gold-bright);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .d3 .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.65rem;
+      width: 100%;
+      min-height: 3.15rem;
+      padding: 0 1.4rem;
+      border-radius: 6px;
+      border: 1px solid #F1DDB0;
+      background: linear-gradient(180deg, #ECD7A5 0%, #CCA55B 100%);
+      color: #062A20;
+      font-size: 0.86rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 20px rgba(3, 18, 13, 0.35);
+      transition: transform 200ms var(--ease), filter 200ms ease;
+    }
+
+    .d3 .cta-primary:hover { transform: translateY(-1px); filter: brightness(1.04); }
+
+    .d3 .cta-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      width: 100%;
+      min-height: 2.9rem;
+      border-radius: 6px;
+      border: 1px solid rgba(227, 203, 148, 0.42);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--gold-light);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .d3 .cta-link {
+      align-self: flex-start;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      color: var(--gold-light);
+      font-size: 0.88rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding-bottom: 0.25rem;
+      border-bottom: 1px solid rgba(227, 203, 148, 0.45);
+    }
+
+    .d3 .opt-chip {
+      border-radius: 6px;
+      padding: 0.5rem 1rem;
+      border: 1px solid var(--line);
+      background: var(--card);
+      color: var(--ink);
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+    }
+
+    .d3 .opt-chip.is-on {
+      background: var(--forest);
+      border-color: var(--forest);
+      color: var(--paper);
+    }
+
+    .d3 .card-dark-mini { border-radius: 8px; }
+
+    body[dir="rtl"] .cta-primary,
+    body[dir="rtl"] .d2 .cta-primary {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 0.94rem;
+    }
+
+    body[dir="rtl"] .arrow-svg { transform: scaleX(-1); }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1>Vietnam Safar — 3 Luxury Button Directions</h1>
+      <p>So sánh trực tiếp trên 3 bối cảnh thật: Header nền biển sáng · Hero xanh ngọc · Khối Confirm / Revise</p>
+    </div>
+    <div class="lang-toggle" role="group" aria-label="Preview language">
+      <button type="button" id="t-en" aria-pressed="true">English (LTR)</button>
+      <button type="button" id="t-ar" aria-pressed="false">العربية (RTL)</button>
+    </div>
+  </header>
+
+  <main class="grid" id="mount"></main>
+
+  <script>
+    const DOWNLOAD_SVG = `<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2"/></svg>`;
+    const ARROW_DOWN_SVG = `<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5v11M3.5 9 8 13.5 12.5 9"/></svg>`;
+    const WA_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 11.7a8.5 8.5 0 0 1-12.6 7.4L3.5 20.5l1.4-4.3A8.5 8.5 0 1 1 20.5 11.7Z"/></svg>`;
+    const MIC_SVG = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="2" width="6" height="11" rx="3"/><path d="M5 10a7 7 0 0 0 14 0"/><path d="M12 17v4"/><path d="M9 21h6"/></svg>`;
+
+    const COPY = {
+      en: {
+        brand: "Vietnam Safar",
+        read: "Read your journey",
+        quote: "Go to your quotation",
+        confirm: "Confirm & hold dates",
+        revise: "Request a revision",
+        wa: "Confirm with Ms. Safa on WhatsApp",
+        voice: "Voice note to Ms. Safa on WhatsApp",
+        l1: "1 · Header on Bright Ocean Photo",
+        l2: "2 · Hero Primary CTA on Deep Emerald",
+        l3: "3 · Confirm / Revise & WhatsApp Card"
+      },
+      ar: {
+        brand: "فيتنام سفر",
+        read: "تصفحوا رحلتكم",
+        quote: "الانتقال إلى عرض السعر",
+        confirm: "تأكيد وتثبيت المواعيد",
+        revise: "طلب تعديل على العرض",
+        wa: "تأكيد الرحلة مع الأستاذة صفا عبر واتساب",
+        voice: "رسالة صوتية إلى الأستاذة صفا عبر واتساب",
+        l1: "1 · الشريط العلوي فوق صورة البحر",
+        l2: "2 · الزر الرئيسي في الغلاف الأخضر",
+        l3: "3 · أزرار التأكيد والتعديل وواتساب"
+      }
+    };
+
+    const DIRECTIONS = [
+      {
+        cls: "d1",
+        tag: "Hướng 1 · Khuyên dùng cho GCC",
+        title: "Satin Gold Pill & Smoked Glass",
+        desc: "Bo tròn mềm (999px), kính mờ xanh ngọc trên nền biển sáng, nút chính vàng champagne ánh lụa có vệt sáng lướt nhẹ. Đầm tay, chuẩn Emirates First / Four Seasons Dubai.",
+        headerCtrl: (isAr) => `
+          <div class="lang-pill">
+            <button type="button" class="${!isAr ? "is-on" : ""}">EN</button>
+            <button type="button" class="${isAr ? "is-on" : ""}">العربية</button>
+          </div>
+          <button type="button" class="pdf-btn" aria-label="PDF">${DOWNLOAD_SVG}</button>
+        `,
+        waCls: "cta-primary"
+      },
+      {
+        cls: "d2",
+        tag: "Hướng 2 · Haute Joaillerie / Majlis",
+        title: "Jewelled Double-Frame",
+        desc: "Header bỏ khung hộp (chữ EN / العربية gạch vàng mảnh), CTA giữ dáng kiến trúc với viền vàng kép (Double Hairline) như thiệp mời khắc kim loại kiểu Cartier / Bvlgari.",
+        headerCtrl: (isAr) => `
+          <div class="lang-editorial">
+            <button type="button" class="${!isAr ? "is-on" : ""}">EN</button>
+            <span class="sep">/</span>
+            <button type="button" class="${isAr ? "is-on" : ""}">العربية</button>
+          </div>
+          <button type="button" class="pdf-btn" aria-label="PDF">${DOWNLOAD_SVG}</button>
+        `,
+        waCls: "cta-primary cta-primary--gold"
+      },
+      {
+        cls: "d3",
+        tag: "Hướng 3 · Cân bằng Brochure & Gulf",
+        title: "Soft Architectural (6px)",
+        desc: "Bo góc rất nhẹ 6px (không quá tròn như app tech, không sắc 90° như wireframe), kính mờ đậm có đệm 3px trên Header và nút chính vàng champagne đặc.",
+        headerCtrl: (isAr) => `
+          <div class="lang-box">
+            <button type="button" class="${!isAr ? "is-on" : ""}">EN</button>
+            <button type="button" class="${isAr ? "is-on" : ""}">العربية</button>
+          </div>
+          <button type="button" class="pdf-btn" aria-label="PDF">${DOWNLOAD_SVG}</button>
+        `,
+        waCls: "cta-primary"
+      }
+    ];
+
+    let lang = "en";
+
+    function render() {
+      const c = COPY[lang];
+      const isAr = lang === "ar";
+      document.body.setAttribute("dir", isAr ? "rtl" : "ltr");
+      document.getElementById("t-en").setAttribute("aria-pressed", String(!isAr));
+      document.getElementById("t-ar").setAttribute("aria-pressed", String(isAr));
+
+      document.getElementById("mount").innerHTML = DIRECTIONS.map((d) => `
+        <section class="col ${d.cls}">
+          <div class="col__head">
+            <span class="col__tag">${d.tag}</span>
+            <h2 class="col__title">${d.title}</h2>
+            <p class="col__desc">${d.desc}</p>
+          </div>
+
+          <div class="spec-header">
+            <span class="spec-label">${c.l1}</span>
+            <div class="mock-nav">
+              <span class="mock-brand">
+                <img src="./vietnam-safar-mockup-assets/logo-dark.webp" alt="" />
+                <span>${c.brand}</span>
+              </span>
+              <div class="mock-nav-actions">${d.headerCtrl(isAr)}</div>
+            </div>
+          </div>
+
+          <div class="spec-hero">
+            <span class="spec-label">${c.l2}</span>
+            <button type="button" class="cta-primary">
+              <span>${c.read}</span>
+              ${ARROW_DOWN_SVG}
+            </button>
+            <a href="#compare" class="cta-link" onclick="return false;">${c.quote}</a>
+          </div>
+
+          <div class="spec-ivory">
+            <span class="spec-label">${c.l3}</span>
+            <div class="chip-row">
+              <button type="button" class="opt-chip is-on">${c.confirm}</button>
+              <button type="button" class="opt-chip">${c.revise}</button>
+            </div>
+            <div class="card-dark-mini">
+              <button type="button" class="${d.waCls}">${WA_SVG}<span>${c.wa}</span></button>
+              <button type="button" class="cta-ghost">${MIC_SVG}<span>${c.voice}</span></button>
+            </div>
+          </div>
+        </section>
+      `).join("");
+    }
+
+    document.getElementById("t-en").addEventListener("click", () => { lang = "en"; render(); });
+    document.getElementById("t-ar").addEventListener("click", () => { lang = "ar"; render(); });
+    render();
+  </script>
+</body>
+</html>
