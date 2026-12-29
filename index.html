@@ -30,8 +30,8 @@
       --dark-deep: #02140E;
       --ink: #111C18;
       --muted: #33433D;
-      --paper: #F6F1E6;
-      --sand: #ECE4D3;
+      --paper: #FAF8F3;
+      --sand: #EAE1CE;
       --card: #FFFFFF;
       --gold: #B88B38;
       --gold-light: #E6CE97;
@@ -754,26 +754,15 @@
     }
 
     .btn--gold {
-      background: linear-gradient(180deg, #ECD7A5 0%, #CCA55B 100%);
+      background: #DFC286;
       color: var(--dark);
-      border-color: #F1DDB0;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.52), 0 8px 20px rgba(3, 18, 13, 0.32);
-    }
-
-    .btn--gold::after {
-      content: "";
-      position: absolute;
-      inset-block: -20%;
-      inline-size: 42%;
-      inset-inline-start: 0;
-      background: linear-gradient(90deg, transparent, rgba(255, 248, 224, 0.55), transparent);
-      pointer-events: none;
-      animation: gold-sheen-pass 6.2s ease-in-out infinite;
+      border-color: #D2B272;
+      box-shadow: none;
     }
 
     .btn--gold:hover {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
+      background: #E7CC95;
+      border-color: #DEC082;
     }
 
     .btn--outline-dark {
@@ -1160,25 +1149,24 @@
       display: inline-flex;
       align-items: center;
       gap: 0.65rem;
-      min-block-size: 3.15rem;
-      padding: 0 1.65rem;
+      min-block-size: 3.1rem;
+      padding: 0 1.6rem;
       border-radius: 6px;
-      border: 1px solid #F1DDB0;
-      background: linear-gradient(180deg, #ECD7A5 0%, #CCA55B 100%);
+      border: 1px solid #D2B272;
+      background: #DFC286;
       color: var(--dark);
       text-decoration: none;
-      font-size: 0.86rem;
+      font-size: 0.84rem;
       font-weight: 600;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.07em;
       text-transform: uppercase;
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.5), 0 8px 20px rgba(3, 18, 13, 0.35);
-      transition: filter 200ms ease, transform 220ms var(--ease-royal), box-shadow 220ms ease;
+      box-shadow: none;
+      transition: background-color 180ms ease, border-color 180ms ease;
     }
 
     .bro-hero__cta:hover {
-      filter: brightness(1.04);
-      transform: translateY(-1px);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.6), 0 12px 26px rgba(3, 18, 13, 0.44);
+      background: #E7CC95;
+      border-color: #E7CC95;
     }
 
     .proposal-viewport[lang="ar"] .bro-hero__cta {
@@ -2326,6 +2314,10 @@
       will-change: top, opacity;
     }
 
+    .fora-slide__beam {
+      display: none;
+    }
+
     /* Crisp Edge Feather (10% — keeps 90% of photography vivid & razor-sharp!) */
     .fora-stage__ornament {
       position: absolute;
@@ -2334,9 +2326,9 @@
       inline-size: 10%;
       background: linear-gradient(
         90deg,
-        rgba(246, 241, 230, 0) 0%,
-        rgba(246, 241, 230, 0.38) 52%,
-        #F6F1E6 100%
+        rgba(250, 248, 243, 0) 0%,
+        rgba(250, 248, 243, 0.42) 54%,
+        #FAF8F3 100%
       );
       z-index: 12;
       pointer-events: none;
@@ -2345,9 +2337,9 @@
     .proposal-viewport[dir="rtl"] .fora-stage__ornament {
       background: linear-gradient(
         270deg,
-        rgba(246, 241, 230, 0) 0%,
-        rgba(246, 241, 230, 0.38) 52%,
-        #F6F1E6 100%
+        rgba(250, 248, 243, 0) 0%,
+        rgba(250, 248, 243, 0.42) 54%,
+        #FAF8F3 100%
       );
     }
 
@@ -2411,10 +2403,7 @@
       font-weight: 500;
       font-variant-numeric: lining-nums tabular-nums;
       letter-spacing: -0.02em;
-      background: linear-gradient(180deg, #FFF5D4 0%, #E3CB94 55%, #B89146 100%);
-      -webkit-background-clip: text;
-      background-clip: text;
-      color: transparent;
+      color: var(--on-dark);
     }
 
     .fora-stage__slash {
@@ -2546,11 +2535,11 @@
     .fora-chapter__badge {
       display: inline-flex;
       align-items: center;
-      padding: 0.24rem 0.68rem;
-      background: var(--forest);
-      color: var(--gold-bright);
-      border: 1px solid rgba(198, 161, 91, 0.55);
-      font-size: 0.7rem;
+      padding: 0;
+      background: transparent;
+      color: var(--forest);
+      border: 0;
+      font-size: 0.75rem;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -2559,27 +2548,15 @@
     .proposal-viewport[lang="ar"] .fora-chapter__badge {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 0.8rem;
+      font-size: 0.86rem;
+      font-weight: 700;
     }
 
     .fora-chapter__rule {
       position: relative;
-      inline-size: 2.6rem;
+      inline-size: 1.75rem;
       block-size: 1px;
-      background: rgba(198, 161, 91, 0.45);
-      overflow: hidden;
-    }
-
-    .fora-chapter__rule::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(90deg, transparent, var(--gold), var(--gold-bright), transparent);
-      transform: translateX(-100%);
-    }
-
-    .fora-chapter.is-active .fora-chapter__rule::after {
-      animation: gold-rule-glint 1.3s var(--ease-royal) 80ms both;
+      background: var(--line);
     }
 
     @keyframes gold-rule-glint {
@@ -3964,25 +3941,27 @@
     }
 
     .covers-panel {
-      background: var(--card);
-      border: 1px solid rgba(184, 139, 56, 0.42);
-      border-radius: 6px;
-      padding: 1.65rem 1.85rem;
-      box-shadow: 0 12px 30px rgba(4, 30, 22, 0.055);
+      background: transparent;
+      border: 0;
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
+      gap: 0.6rem;
     }
 
     .covers-panel__head {
-      padding-block-end: 0.75rem;
-      border-block-end: 1.5px solid var(--gold);
+      padding-block: 1rem 0.65rem;
+      border-block-start: 1.5px solid var(--forest);
+      border-block-end: 1px solid var(--line);
       display: flex;
       align-items: baseline;
       justify-content: space-between;
     }
 
     .covers-panel--muted .covers-panel__head {
+      border-block-start-color: var(--gold);
       border-block-end-color: var(--line);
     }
 
@@ -4101,31 +4080,26 @@
 
     .vs-cancel-table {
       inline-size: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
-      background: var(--card);
-      border: 1px solid rgba(184, 139, 56, 0.42);
-      border-radius: 6px;
-      padding: 0.35rem 1.65rem;
-      box-shadow: 0 10px 26px rgba(4, 30, 22, 0.05);
+      border-collapse: collapse;
+      background: transparent;
+      border: 0;
+      border-block-start: 1.5px solid var(--forest);
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
     }
 
     .vs-cancel-table th,
     .vs-cancel-table td {
       padding: 0.95rem 0;
-      font-size: 0.94rem;
-      border-block-end: 1px solid rgba(184, 139, 56, 0.28);
+      font-size: 0.95rem;
+      border-block-end: 1px solid rgba(11, 50, 37, 0.16);
       text-align: start;
     }
 
     .vs-cancel-table tr:first-child th,
     .vs-cancel-table tr:first-child td {
       border-block-start: 0;
-    }
-
-    .vs-cancel-table tr:last-child th,
-    .vs-cancel-table tr:last-child td {
-      border-block-end: 0;
     }
 
     .vs-cancel-table th {
@@ -4145,23 +4119,20 @@
     .policy-notes {
       display: flex;
       flex-direction: column;
-      background: var(--card);
-      border: 1px solid rgba(184, 139, 56, 0.42);
-      border-radius: 6px;
-      padding: 0.35rem 1.65rem;
-      box-shadow: 0 10px 26px rgba(4, 30, 22, 0.05);
+      background: transparent;
+      border: 0;
+      border-block-start: 1.5px solid var(--gold);
+      border-radius: 0;
+      padding: 0;
+      box-shadow: none;
     }
 
     .policy-note {
       padding-block: 0.92rem;
-      border-block-end: 1px solid rgba(184, 139, 56, 0.28);
+      border-block-end: 1px solid rgba(11, 50, 37, 0.16);
       display: flex;
       flex-direction: column;
       gap: 0.22rem;
-    }
-
-    .policy-note:last-child {
-      border-block-end: 0;
     }
 
     .policy-note__kicker {
@@ -4772,18 +4743,18 @@
         background: var(--paper);
       }
 
-      /* Soft Feathered Ivory Mist Apron Below Stage so Scrolling Text Dissolves Gently Instead of Being Sliced! */
+      /* Soft Feathered Porcelain Apron Below Stage */
       .fora-stage::after {
         content: "";
         position: absolute;
         inset-inline: 0;
         inset-block-start: calc(100% - 2px);
-        block-size: 2.5rem;
+        block-size: 2.25rem;
         background: linear-gradient(
           180deg,
-          #F6F1E6 0%,
-          rgba(246, 241, 230, 0.85) 35%,
-          rgba(246, 241, 230, 0) 100%
+          #FAF8F3 0%,
+          rgba(250, 248, 243, 0.85) 35%,
+          rgba(250, 248, 243, 0) 100%
         );
         pointer-events: none;
         z-index: 15;
@@ -4793,15 +4764,15 @@
         display: none;
       }
 
-      /* Melt Bottom of Photo Seamlessly Into Warm Sandstone #F6F1E6 */
+      /* Melt Bottom of Photo Seamlessly Into Porcelain #FAF8F3 */
       .fora-stage__scrim {
         background: linear-gradient(
           180deg,
           rgba(4, 30, 22, 0.06) 0%,
           transparent 48%,
-          rgba(246, 241, 230, 0.30) 76%,
-          rgba(246, 241, 230, 0.90) 92%,
-          #F6F1E6 100%
+          rgba(250, 248, 243, 0.30) 76%,
+          rgba(250, 248, 243, 0.90) 92%,
+          #FAF8F3 100%
         );
       }
 
@@ -4822,10 +4793,8 @@
         block-size: 2.75rem;
         line-height: 2.75rem;
         font-size: 2.55rem;
-        background: linear-gradient(180deg, #0B3D2E 0%, #6D501F 100%);
-        -webkit-background-clip: text;
-        background-clip: text;
-        color: transparent;
+        background: none;
+        color: var(--forest);
       }
 
       .fora-stage__slash {
@@ -5776,8 +5745,8 @@
       }
 
       .fora-chapter__badge {
-        font-size: 6.6pt !important;
-        padding: 0.9mm 2.4mm !important;
+        font-size: 7pt !important;
+        padding: 0 !important;
       }
 
       .fora-chapter__date {
@@ -6001,8 +5970,8 @@
       }
 
       #inclusions.band--paper {
-        padding: 11mm 0 11mm !important;
-        background: #F6F1E6 !important;
+        padding: 12mm 0 12mm !important;
+        background: #FAF8F3 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -6010,14 +5979,18 @@
       #inclusions .covers-grid {
         display: grid !important;
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 7mm !important;
+        gap: 10mm !important;
       }
 
       #inclusions .covers-panel {
-        padding: 6mm 6.5mm !important;
+        padding: 0 !important;
         box-shadow: none !important;
-        background: #FFFFFF !important;
-        border: 0.65pt solid rgba(184, 139, 56, 0.48) !important;
+        background: transparent !important;
+        border: 0 !important;
+      }
+
+      #inclusions .covers-panel__head {
+        padding-block: 3mm 2mm !important;
       }
 
       #inclusions .covers-panel__head h3 {
@@ -6036,48 +6009,53 @@
         page-break-before: always !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
-        padding: 12mm 0 11mm !important;
-        background: #ECE4D3 !important;
+        padding: 13mm 0 12mm !important;
+        background: #EAE1CE !important;
       }
 
       #policy .section-title {
         font-size: 22pt !important;
-        margin-bottom: 5mm !important;
+        margin-bottom: 5.5mm !important;
       }
 
       #policy .policy-grid {
         display: grid !important;
         grid-template-columns: 1.15fr 0.85fr !important;
-        gap: 7mm !important;
-        align-items: stretch !important;
+        gap: 10mm !important;
+        align-items: start !important;
       }
 
       #policy .vs-cancel-table,
       #policy .policy-notes {
-        background: #FFFFFF !important;
-        border: 0.65pt solid rgba(184, 139, 56, 0.48) !important;
+        background: transparent !important;
+        border: 0 !important;
+        border-block-start: 1.2pt solid #083225 !important;
         box-shadow: none !important;
-        padding: 1.5mm 6mm !important;
+        padding: 0 !important;
+      }
+
+      #policy .policy-notes {
+        border-block-start-color: #B88B38 !important;
       }
 
       #policy .vs-cancel-table th,
       #policy .vs-cancel-table td {
-        padding-block: 3.1mm !important;
+        padding-block: 3.2mm !important;
         font-size: 9pt !important;
       }
 
       #policy .policy-note {
-        padding-block: 2.5mm !important;
+        padding-block: 2.6mm !important;
       }
 
       #policy .policy-note__text {
-        font-size: 8.5pt !important;
+        font-size: 8.6pt !important;
         line-height: 1.44 !important;
       }
 
       #reply.band--paper {
-        padding: 11mm 0 11mm !important;
-        background: #F6F1E6 !important;
+        padding: 12mm 0 12mm !important;
+        background: #FAF8F3 !important;
         break-inside: avoid !important;
         page-break-inside: avoid !important;
       }
@@ -6262,10 +6240,7 @@
     /* ==========================================================================
        Restrained Architectural Hairline & Classical Engraving Corner Brackets
        ========================================================================== */
-    const SHAMSA_DIVIDER_HTML = `
-      <div class="shamsa-divider" data-reveal="up" aria-hidden="true">
-        <span class="shamsa-divider__rule"></span>
-      </div>`;
+    const SHAMSA_DIVIDER_HTML = "";
 
     const KHATAM_CORNER_SVG = `
       <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.1" aria-hidden="true">
@@ -6293,8 +6268,8 @@
         },
         traveler: { customerName: "The Al Mansouri Family", adults: 3, children: 3 },
         trip: {
-          title: "You came to rest, | not to manage a holiday.",
-          lede: "Private, unhurried, and clear about every meal and every prayer — shaped around how your family travels.",
+          title: "Ten Private Days Across Vietnam",
+          lede: "From Hanoi’s old boulevards and Ha Long Bay to walled beachfront villas in Da Nang and Phu Quoc, arranged privately for six guests.",
           routeChain: "Hanoi → Ha Long Bay → Da Nang & Hoi An → Phu Quoc",
           travelDates: "25 March – 3 April 2027",
           durationText: "9 nights · 4 places",
@@ -6318,11 +6293,11 @@
           footerText: "Vietnam Safar, DIAS Travel Group · Licence 48-243/2023/TCDL-GP LHQT"
         },
         route: {
-          eyebrow: "Journey at a glance",
-          title: "Your route | across Vietnam",
+          eyebrow: "Route overview",
+          title: "Your Route Across Vietnam",
           overnightTitle: "Overnight plan",
           overnightChain: "2 × Hanoi · 1 × Ha Long Bay yacht · 3 × Da Nang & Hoi An · 3 × Phu Quoc",
-          description: "North to south, city first and sea last, so the pace softens naturally day by day.",
+          description: "Two nights in the capital, one night on the bay, and six nights by the sea across two private pool villas.",
           replayLabel: "Replay route",
           referenceCities: [
             { name: "Huế", coords: [16.4637, 107.5909] },
@@ -6380,120 +6355,119 @@
                 { date: "31 Mar", brief: "Direct island flight & private villa sunset" },
                 { date: "1 Apr", brief: "Hon Thom over-sea cable car & Kiss Bridge" },
                 { date: "2 Apr", brief: "Vinpearl Safari by electric buggy & villa seafood" },
-                { date: "3 Apr", brief: "Unhurried farewell & escorted departure" }
+                { date: "3 Apr", brief: "Late check-out & escorted airport departure" }
               ]
             }
           ]
         },
         itinerary: {
-          highlightsEyebrow: "Signature highlights · Crafted for Gulf families",
-          highlightsTitle: "Moments chosen | for your family",
-          highlightsLead: "Five highlights at the heart of this journey — complete privacy where it matters, effortless joy across three generations.",
+          highlightsEyebrow: "Key arrangements for this route",
+          highlightsTitle: "Moments chosen for your family",
+          highlightsLead: "Private villas, direct flights, and pre-checked dining across all four stops.",
           highlights: [
-            { place: "Da Nang & Phu Quoc", title: "Walled Beachfront Pool Villas", txt: "Complete privacy for swimming with zero onlookers, plus a quiet ground-floor suite ready for grandmother.", img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", alt: "Secluded beachfront villa palm coastline" },
-            { place: "Ha Long Bay", title: "A Yacht on Calm Emerald Water", txt: "Wake to limestone peaks from private balcony suites — or charter the entire yacht — with a dedicated halal galley.", img: "./vietnam-safar-mockup-assets/stop-halong.webp", alt: "Emerald waters and limestone karst in Ha Long Bay" },
-            { place: "Ba Na & Phu Quoc", title: "Above the Clouds & Coral Sea", txt: "Private-cabin cable cars to the cool Golden Bridge and turquoise Hon Thom, plus golden-hour portraits at Kiss Bridge.", img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", alt: "Turquoise Phu Quoc bay from above" },
-            { place: "Phu Quoc & Hoi An", title: "Safari by Buggy & Dusk Lanterns", txt: "Giraffe feeding in a private electric buggy with zero long walks in the sun, and serene lantern-lit streets after Maghrib.", img: "./assets/quang-nam/hoian2.jpg", alt: "Lanterns glowing along Hoi An river at dusk" },
-            { place: "Every City", title: "Halal & Prayer, Ready Ahead", txt: "Friday prayer at Hanoi’s Al-Noor Mosque, prayer mats and qibla set in every suite, and alcohol-free verified kitchens.", img: "./assets/ha-noi/hanoi1.jpg", alt: "Golden sunrise light over Hoan Kiem Lake in Hanoi" }
+            { place: "Da Nang & Phu Quoc", title: "Walled three-bedroom beachfront pool villas", txt: "Full swimming privacy behind garden walls, with a ground-floor bedroom reserved for grandmother.", img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", alt: "Secluded beachfront villa palm coastline" },
+            { place: "Ha Long Bay", title: "Overnight bay cruise with dedicated galley", txt: "Private balcony suites (or full yacht charter in VVIP) with separate halal cookware on board.", img: "./vietnam-safar-mockup-assets/stop-halong.webp", alt: "Emerald waters and limestone karst in Ha Long Bay" },
+            { place: "Ba Na & Phu Quoc", title: "Private-cabin cable cars at Ba Na & Hon Thom", txt: "Early morning ascent to the Golden Bridge and sunset family portraits at Kiss Bridge.", img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", alt: "Turquoise Phu Quoc bay from above" },
+            { place: "Phu Quoc & Hoi An", title: "Vinpearl Safari by private buggy & Hoi An evening", txt: "Shaded electric buggy throughout the wildlife reserve and lantern-lit streets after Maghrib.", img: "./assets/quang-nam/hoian2.jpg", alt: "Lanterns glowing along Hoi An river at dusk" }
           ],
-          ledgerTitle: "Day-by-day | itinerary",
-          ledgerLead: "Scroll gently through each day’s rhythm, private stay, and verified halal table — every timing still bends around your family.",
+          ledgerTitle: "The Itinerary, Day by Day",
+          ledgerLead: "Departure times, prayer stops, and dining arrangements remain flexible each day with your private driver and Arabic-speaking guide.",
           days: [
             {
-              day: "Day 1", date: "25 Mar", title: "Hanoi, on arrival", overnight: "Pullman Hanoi",
+              day: "Day 1", date: "25 Mar", title: "Arrival in Hanoi", overnight: "Pullman Hanoi",
               description: [
-                "You land in Hanoi to a personal welcome at the arrival gate, with luggage collected and loaded into your waiting private car while the city slows to your pace.",
-                "The rest of the afternoon is left entirely open to settle into your connecting suites, rest after the flight, and let Hanoi begin quietly."
+                "Our airport host greets your family at the arrival gate in Hanoi and handles luggage transfer directly to your waiting vehicle.",
+                "The remainder of the afternoon is kept clear to check into your connecting suites and rest after the international flight."
               ],
               activities: [],
               halal: "Dinner · Private family room or in-suite",
               img: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false
             },
             {
-              day: "Day 2", date: "26 Mar", title: "The Old Quarter, Al-Noor Mosque and water puppets", overnight: "Pullman Hanoi",
+              day: "Day 2", date: "26 Mar", title: "The Old Quarter, Al-Noor Mosque & Water Puppets", overnight: "Pullman Hanoi",
               description: [
-                "Slip through the shaded lanes of the Old Quarter by private cyclo while the morning air is still cool, taking in century-old guild streets without long stretches on foot. Midday brings you to Al-Noor Mosque for Friday prayer.",
-                "After a quiet afternoon pause back at the hotel for Asr and rest, the early evening opens with Hanoi’s traditional water puppet theatre before a gentle stroll along West Lake."
+                "Tour the shaded guild streets of Hanoi’s Old Quarter by private cyclo during the cooler morning hours without long walks, followed by Friday prayer at Al-Noor Mosque.",
+                "After an afternoon break at the hotel for Asr and rest, attend a traditional water puppet performance and take a short early-evening walk by West Lake."
               ],
-              activities: ["Private Old Quarter cyclo ride", "Friday prayer at Al-Noor Mosque", "Traditional water puppet theatre", "Evening walk along West Lake"],
+              activities: ["Private Old Quarter cyclo tour", "Friday prayer at Al-Noor Mosque", "Traditional water puppet theatre", "Early-evening walk by West Lake"],
               halal: "Breakfast, Lunch, Dinner · Halal-arranged, alcohol-free",
               img: "./vietnam-safar-mockup-assets/stop-hanoi.webp", illus: false
             },
             {
-              day: "Day 3", date: "27 Mar", title: "East to Ha Long Bay, and onto the water", overnight: "Ambassador Signature Cruise",
+              day: "Day 3", date: "27 Mar", title: "Hanoi to Ha Long Bay Cruise", overnight: "Ambassador Signature Cruise",
               description: [
-                "Leave Hanoi behind on a smooth private motorway drive to the coast, stepping straight through the private boarding lounge onto your limestone-bay cruise as luggage follows aboard.",
-                "The afternoon drifts past quiet karst islands and hidden coves, with private balcony views and an unhurried family evening on deck as dusk settles over the water."
+                "Travel east to the coast via the private expressway and board your Ha Long Bay vessel directly through the private lounge while luggage is delivered to your cabins.",
+                "Cruise south among the limestone islands and sheltered coves through the afternoon, with dinner served at your family’s table on board."
               ],
-              activities: ["Overnight cruise through Ha Long Bay", "Limestone cave & quiet cove visit", "Sunset on the private deck"],
+              activities: ["Overnight cruise on Ha Long Bay", "Limestone cave & sheltered cove visit", "Private balcony & upper-deck views"],
               halal: "Breakfast, Lunch, Dinner · Dedicated onboard chef, separate cookware",
               img: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false
             },
             {
-              day: "Day 4", date: "28 Mar", title: "Morning light on the bay, then south to the coast", overnight: "Hyatt Regency Danang · 3BR Pool Villa",
+              day: "Day 4", date: "28 Mar", title: "Ha Long Bay to Da Nang Beachfront Villa", overnight: "Hyatt Regency Danang · 3BR Pool Villa",
               description: [
-                "Wake to pale morning light over calm water before gliding back to shore and transferring directly to Hanoi airport for the short flight south to Da Nang.",
-                "From the terminal, a coastal drive brings you straight to your walled beachfront pool villa, leaving the evening free for the sea breeze and the first quiet swim."
+                "Enjoy early morning views across the bay before disembarking late morning and transferring directly to Hanoi airport for the short flight to Da Nang.",
+                "Your coastal driver meets you at Da Nang arrivals for a twenty-minute drive to your three-bedroom beachfront pool villa, leaving the evening free by the sea."
               ],
-              activities: ["Final morning cruise on Ha Long Bay"],
+              activities: ["Morning return cruise on Ha Long Bay", "Direct domestic flight to Da Nang"],
               halal: "Breakfast, Dinner · Verified halal grill",
               img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", illus: false
             },
             {
-              day: "Day 5", date: "29 Mar", title: "Cool mountain air at the Golden Bridge", overnight: "Hyatt Regency Danang · 3BR Pool Villa",
+              day: "Day 5", date: "29 Mar", title: "Ba Na Hills & the Golden Bridge", overnight: "Hyatt Regency Danang · 3BR Pool Villa",
               description: [
-                "Ascend early in a private cable-car cabin into the cool mist of Ba Na Hills, walking the curved span of the Golden Bridge before the midday crowds arrive.",
-                "You descend before the afternoon heat builds, returning to the stillness of your walled garden pool for Dhuhr, unhurried family time, and a slow evening by the ocean."
+                "Depart early to ascend Ba Na Hills in a private cable-car cabin and walk across the Golden Bridge in the cool mountain air before peak visitor hours.",
+                "Return down to the coast before midday heat builds, keeping the afternoon free at your private garden pool."
               ],
-              activities: ["Private-cabin Ba Na Hills cable car", "Early walk across the Golden Bridge"],
+              activities: ["Private-cabin Ba Na Hills cable car", "Morning walk across the Golden Bridge"],
               halal: "Breakfast, Lunch, Dinner · Pre-arranged halal dining",
               img: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: true
             },
             {
-              day: "Day 6", date: "30 Mar", title: "A free beach morning, then Hoi An by lantern light", overnight: "Hyatt Regency Danang · 3BR Pool Villa",
+              day: "Day 6", date: "30 Mar", title: "Beach Morning & Hoi An Ancient Town", overnight: "Hyatt Regency Danang · 3BR Pool Villa",
               description: [
-                "Nothing is scheduled before late afternoon — the morning belongs to the white sand, your private pool, and an unhurried pace inside the villa.",
-                "Once the sun softens, a short coastal drive brings you into Hoi An’s heritage quarter as silk lanterns light the riverfront after Maghrib."
+                "No morning departures are scheduled today so the family can enjoy the beach and enclosed villa pool at leisure.",
+                "In the late afternoon, drive thirty minutes south to Hoi An to walk the pedestrian heritage streets as silk lanterns light the riverfront after Maghrib."
               ],
-              activities: ["Evening walk through Hoi An Ancient Town", "Lantern-lit riverside after Maghrib"],
-              halal: "Breakfast, Dinner · Reserved quiet family table in Hoi An",
+              activities: ["Free morning at the beachfront villa", "Evening walk through Hoi An Ancient Town"],
+              halal: "Breakfast, Dinner · Reserved private family table in Hoi An",
               img: "./assets/quang-nam/hoian2.jpg", illus: false
             },
             {
-              day: "Day 7", date: "31 Mar", title: "South to Phu Quoc’s quiet shore", overnight: "Phu Quoc Oceanfront 3BR Pool Villa",
+              day: "Day 7", date: "31 Mar", title: "Flight to Phu Quoc Island", overnight: "Phu Quoc Oceanfront 3BR Pool Villa",
               description: [
-                "A direct morning flight carries you from Da Nang to Phu Quoc island, where your private driver waits at arrivals for the short transfer to your oceanfront sanctuary.",
-                "Spend the afternoon swimming in complete privacy behind garden walls, watching the horizon turn gold from your terrace."
+                "Fly direct from Da Nang to Phu Quoc island, where your island driver meets your family at arrivals for the transfer to your three-bedroom beachfront pool villa.",
+                "The afternoon is kept open for swimming behind your garden walls and dinner prepared at the villa."
               ],
-              activities: ["Private beachfront & garden pool afternoon"],
+              activities: ["Direct flight from Da Nang to Phu Quoc", "Afternoon at your private beachfront villa"],
               halal: "Breakfast, Dinner · Fresh island seafood served in-villa",
               img: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", illus: false
             },
             {
-              day: "Day 8", date: "1 Apr", title: "Over turquoise water to Hon Thom and Kiss Bridge", overnight: "Phu Quoc Oceanfront 3BR Pool Villa",
+              day: "Day 8", date: "1 Apr", title: "Hon Thom Sea Cable Car & Kiss Bridge", overnight: "Phu Quoc Oceanfront 3BR Pool Villa",
               description: [
-                "Glide high above fishing boats and coral reefs on the world’s longest over-sea cable car to Hon Thom, spending a lively morning by the waterpark and sheltered beach.",
-                "Return to the villa through midday for Dhuhr, Asr, and rest, heading back out at golden hour for calm sunset photographs along Kiss Bridge."
+                "Ride the over-sea cable car across the southern islands to Hon Thom for a morning at Aquatopia waterpark and the palm-lined bay.",
+                "Return to your villa through midday for Dhuhr, Asr, and rest, then head out before sunset for family photographs at Kiss Bridge."
               ],
-              activities: ["Hon Thom over-sea cable car", "Aquatopia waterpark & beach morning", "Golden-hour walk at Kiss Bridge"],
+              activities: ["Hon Thom over-sea cable car", "Aquatopia waterpark & beach morning", "Sunset visit to Kiss Bridge"],
               halal: "Breakfast, Lunch, Dinner · Fresh seafood & halal-arranged dining",
               img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", illus: false
             },
             {
-              day: "Day 9", date: "2 Apr", title: "Vinpearl Safari by private buggy and a final evening by the sea", overnight: "Phu Quoc Oceanfront 3BR Pool Villa",
+              day: "Day 9", date: "2 Apr", title: "Vinpearl Safari by Private Buggy", overnight: "Phu Quoc Oceanfront 3BR Pool Villa",
               description: [
-                "Explore Vinpearl Safari in a private electric buggy — feeding giraffes up close and moving through the reserve shaded from the sun without long walks.",
-                "Your last afternoon stays unscheduled between the sea and your pool, closing the journey with a quiet family evening back at the villa."
+                "Visit Vinpearl Safari aboard a private shaded electric buggy, stopping for giraffe feeding and open-zoo viewing without long walks in the sun.",
+                "Return to the villa for a free final afternoon by the sea and a private farewell seafood dinner."
               ],
-              activities: ["Vinpearl Safari by private electric buggy", "Giraffe feeding experience"],
-              halal: "Breakfast, Dinner · Private farewell seafood feast in-villa",
+              activities: ["Vinpearl Safari by private electric buggy", "Giraffe feeding stop"],
+              halal: "Breakfast, Dinner · Private farewell seafood dinner in-villa",
               img: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true
             },
             {
-              day: "Day 10", date: "3 Apr", title: "Slow morning, and the flight home", overnight: "Departure · Phu Quoc Airport",
+              day: "Day 10", date: "3 Apr", title: "Departure from Phu Quoc", overnight: "Departure · Phu Quoc Airport",
               description: [
-                "The final morning stays unhurried at the villa, with late check-out arranged around your departure time so bags are packed without rush.",
-                "Your private driver and host escort you to Phu Quoc airport and stay with your family through check-in."
+                "Late check-out is arranged at the villa according to your flight schedule so your family can pack and rest comfortably through the morning.",
+                "Your driver and island host escort you to Phu Quoc International Airport and assist through check-in."
               ],
               activities: [],
               halal: "Breakfast · Served privately in-villa",
@@ -6502,14 +6476,14 @@
           ]
         },
         stays: {
-          eyebrow: "Along the route · Inspected in person",
-          title: "Where your family | will rest",
-          subtitle: "Four sanctuaries chosen for connecting space, walled privacy, and calm proximity to every stop.",
+          eyebrow: "Accommodations · 9 nights",
+          title: "Selected Hotels & Private Villas",
+          subtitle: "Connecting suites in Hanoi, balcony cabins on Ha Long Bay, and three-bedroom walled pool villas on the coast.",
           hotels: [
-            { city: "Hanoi", dates: "25–27 Mar", nights: "2 nights", eyebrow: "Hanoi · 2 nights", name: "Pullman Hanoi", roomType: "Two Connecting Executive Suites", intro: "Quiet connecting suites ten minutes from Hoan Kiem and Al-Noor Mosque, with prayer mats and qibla set before arrival.", image: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", roomImage: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false },
-            { city: "Ha Long Bay", dates: "27–28 Mar", nights: "1 night", eyebrow: "Ha Long Bay · 1 night", name: "Ambassador Signature Cruise", roomType: "Balcony Suites · VVIP: Full Private Yacht", intro: "Private limestone views and a dedicated galley cooking with separate pans for your family’s deck table.", image: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", roomImage: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false },
-            { city: "Da Nang & Hoi An", dates: "28–31 Mar", nights: "3 nights", eyebrow: "Da Nang & Hoi An · 3 nights", name: "Hyatt Regency Danang Resort & Spa", roomType: "3-Bedroom Walled Pool Villa", intro: "Direct beachfront privacy with a ground-floor bedroom for grandmother and an enclosed pool for the children.", image: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", roomImage: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: false },
-            { city: "Phu Quoc", dates: "31 Mar–3 Apr", nights: "3 nights", eyebrow: "Phu Quoc · 3 nights", name: "Phu Quoc Oceanfront Sanctuary", roomType: "3-Bedroom Beachfront Pool Villa", intro: "Complete seaside stillness where fresh island seafood is cooked and served inside your own villa.", image: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", roomImage: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true }
+            { city: "Hanoi", dates: "25–27 Mar", nights: "2 nights", eyebrow: "Hanoi · 2 nights", name: "Pullman Hanoi", roomType: "Two Connecting Executive Suites", intro: "Connecting suites ten minutes from Hoan Kiem Lake and Al-Noor Mosque, with prayer mats and qibla direction set prior to check-in.", image: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", roomImage: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false },
+            { city: "Ha Long Bay", dates: "27–28 Mar", nights: "1 night", eyebrow: "Ha Long Bay · 1 night", name: "Ambassador Signature Cruise", roomType: "Balcony Suites · VVIP: Full Private Yacht", intro: "Upper-deck cabins with private balconies and an onboard chef preparing meals with separate cookware for your table.", image: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", roomImage: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false },
+            { city: "Da Nang & Hoi An", dates: "28–31 Mar", nights: "3 nights", eyebrow: "Da Nang & Hoi An · 3 nights", name: "Hyatt Regency Danang Resort & Spa", roomType: "3-Bedroom Walled Pool Villa", intro: "Direct beach access, an enclosed private garden pool for the children, and a step-free ground-floor suite for grandmother.", image: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", roomImage: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: false },
+            { city: "Phu Quoc", dates: "31 Mar–3 Apr", nights: "3 nights", eyebrow: "Phu Quoc · 3 nights", name: "Phu Quoc Oceanfront Pool Villa", roomType: "3-Bedroom Beachfront Pool Villa", intro: "Walled beachfront residence on Phu Quoc’s southwest coast with in-villa breakfast and evening seafood service.", image: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", roomImage: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true }
           ],
           careEyebrow: "Quiet preparation",
           careTitle: "Someone is already thinking about | the details before you arrive.",
@@ -6532,9 +6506,9 @@
           ]
         },
         pricing: {
-          eyebrow: "Your quotation · Official USD",
-          title: "One figure | for the whole family",
-          description: "Compare VIP and VVIP calmly. Nothing is added later without your word.",
+          eyebrow: "Quotation summary · Official USD",
+          title: "Quotation for Six Guests",
+          description: "Includes accommodation, domestic flights, private vehicles, Arabic-speaking guide, and entrance fees listed below.",
           options: [
             { id: "vip", label: "VIP", currency: "USD", groupTotalAmountMinor: 1860000, perAdultMinor: 390000, perChildMinor: 230000 },
             { id: "vvip", label: "VVIP", currency: "USD", groupTotalAmountMinor: 2640000, perAdultMinor: 560000, perChildMinor: 320000 }
@@ -6573,7 +6547,7 @@
           ]
         },
         hosts: [
-          { id: "safa", name: "Ms. Safa", role: "Director, Vietnam Safar · Arabic and English", langs: "Arabic and English", note: "Prepares every family’s route personally and answers directly on WhatsApp.", phone: "+84911538738", portrait: "./vietnam-safar-mockup-assets/ms-safa-arch.webp" },
+          { id: "safa", name: "Ms. Safa", role: "Director, Vietnam Safar · Arabic and English", langs: "Arabic and English", note: "Plans your family’s route in Vietnam personally and remains reachable directly on WhatsApp.", phone: "+84911538738", portrait: "./vietnam-safar-mockup-assets/ms-safa-arch.webp" },
           { id: "faris", name: "Mr. Faris", role: "CEO, DIAS Travel Group · English", langs: "English", note: "Looks after private delegations, extended families, and executive journeys.", phone: "+84985359868", portrait: null }
         ],
         ui: {
@@ -6604,7 +6578,7 @@
           balanceShort: "70% Balance",
           balanceSub: "Before 25 Feb 2027",
           policyEyebrow: "Booking & cancellation policy",
-          policyTitle: "Clear terms, | before you decide",
+          policyTitle: "Booking & Cancellation Terms",
           policyNotes: [
             { k: "Validity", t: "This proposal remains valid for 14 days in Official USD." },
             { k: "Short-notice bookings", t: "Journeys confirmed within 30 days of arrival settle 100% upon confirmation." },
@@ -6649,9 +6623,9 @@
           nightSingular: "night",
           nightPlural: "nights",
           investCta: "Confirm or request a revision",
-          replyEyebrow: "Next step · Direct advisor",
-          replyTitle: "Confirm this journey, | or refine any detail",
-          replySub: "Ready to hold your suites and villas, or want to adjust dates, hotels, or pacing? Send a quick message or voice note directly to your travel advisor.",
+          replyEyebrow: "Direct contact",
+          replyTitle: "Confirm Dates or Request Changes",
+          replySub: "Write or send a voice note directly to Ms. Safa on WhatsApp to hold the suites and villas or adjust any part of the route.",
           labelIntent: "How would you like to proceed?",
           intentConfirm: "Confirm & hold dates",
           intentRevise: "Request a revision",
@@ -6688,8 +6662,8 @@
         },
         traveler: { customerName: "عائلة المنصوري", adults: 3, children: 3 },
         trip: {
-          title: "جئتم لترتاحوا، | لا لتديروا رحلة.",
-          lede: "فيتنام كما تحبّ عائلتكم أن تسافر: خصوصية وراحة ووضوح في كل وجبة وكل صلاة.",
+          title: "عشرة أيام خاصة في ربوع فيتنام",
+          lede: "من جادات هانوي وخليج ها لونغ إلى الفلل الشاطئية المسوّرة في دا نانغ وفو كوك، بترتيب خاص لعائلتكم من ستة أفراد.",
           routeChain: "هانوي ← خليج ها لونغ ← دا نانغ وهوي آن ← فو كوك",
           travelDates: "25 مارس – 3 أبريل 2027",
           durationText: "9 ليالٍ · 4 وجهات",
@@ -6713,11 +6687,11 @@
           footerText: "فيتنام سفر، مجموعة DIAS Travel Group · ترخيص 48-243/2023/TCDL-GP LHQT"
         },
         route: {
-          eyebrow: "نظرة شاملة على المسار",
-          title: "مسار رحلتكم | في فيتنام",
+          eyebrow: "ملخص المسار",
+          title: "مسار رحلتكم في فيتنام",
           overnightTitle: "توزيع الليالي",
           overnightChain: "2 × هانوي · 1 × يخت خليج ها لونغ · 3 × دا نانغ وهوي آن · 3 × فو كوك",
-          description: "من الشمال إلى الجنوب، نبدأ بالمدينة وننتهي بالبحر فتهدأ الرحلة يوماً بعد يوم.",
+          description: "ليلتان في العاصمة، وليلة في عرض الخليج، وست ليالٍ على البحر في فيلتين خاصتين بمسبح.",
           replayLabel: "إعادة عرض المسار",
           referenceCities: [
             { name: "هوي", coords: [16.4637, 107.5909] },
@@ -6737,24 +6711,23 @@
               briefDays: [{ date: "28 مارس", brief: "رحلة إلى دا نانغ والوصول إلى فيلا المسبح" }, { date: "29 مارس", brief: "تلفريك با نا ونزهة مبكرة على الجسر الذهبي" }, { date: "30 مارس", brief: "صباح بحري هادئ وفوانيس هوي آن بعد المغرب" }]
             },
             {
-              sequence: "04", displayName: "فو كوك", daysLabel: "الأيام 7–10", datesLabel: "31 مارس–3 أبريل", hotelName: "ملاذ فلل فو كوك الشاطئية", arrivalMode: "flight", coords: [10.2899, 103.9840],
-              briefDays: [{ date: "31 مارس", brief: "طيران مباشر إلى الجزيرة وغروب في الفيلا" }, { date: "1 أبريل", brief: "تلفريك فوق البحر ونزهة عند كيس بريدج" }, { date: "2 أبريل", brief: "سفاري بعربة كهربائية وعشاء بحري في الفيلا" }, { date: "3 أبريل", brief: "وداع هادئ ومرافقة كاملة للمطار" }]
+              sequence: "04", displayName: "فو كوك", daysLabel: "الأيام 7–10", datesLabel: "31 مارس–3 أبريل", hotelName: "فيلا فو كوك الشاطئية الخاصة", arrivalMode: "flight", coords: [10.2899, 103.9840],
+              briefDays: [{ date: "31 مارس", brief: "طيران مباشر إلى الجزيرة والوصول للفيلا" }, { date: "1 أبريل", brief: "تلفريك هون ثوم وزيارة «كيس بريدج»" }, { date: "2 أبريل", brief: "سفاري فينبيرل بعربة خاصة وعشاء بحري" }, { date: "3 أبريل", brief: "مغادرة متأخرة ومرافقة كاملة للمطار" }]
             }
           ]
         },
         itinerary: {
-          highlightsEyebrow: "أبرز محطات رحلتكم · مصممة لعائلات الخليج",
-          highlightsTitle: "لحظات مختارة | لعائلتكم",
-          highlightsLead: "خمس تجارب مميزة في قلب هذه الرحلة — خصوصية تامة حيث تهمكم، وبهجة مريحة لثلاثة أجيال.",
+          highlightsEyebrow: "الترتيبات الأساسية في هذا المسار",
+          highlightsTitle: "محطات الرحلة لعائلتكم",
+          highlightsLead: "فلل خاصة وطيران مباشر ومطاعم مرتّبة مسبقاً في الوجهات الأربع.",
           highlights: [
-            { place: "دا نانغ وفو كوك", title: "فلل شاطئية مسوّرة بمسبح خاص", txt: "خصوصية كاملة للسباحة بعيداً عن الأنظار، مع جناح أرضي مريح ومجهّز للوالدة.", img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", alt: "شاطئ هادئ وفلل شاطئية خاصة" },
-            { place: "خليج ها لونغ", title: "يخت خاص فوق المياه الزمردية", txt: "إطلالة هادئة على الجزر الكلسية من أجنحة بشرفات أو يخت كامل لعائلتكم، مع مطبخ حلال مخصص.", img: "./vietnam-safar-mockup-assets/stop-halong.webp", alt: "مياه خليج ها لونغ الزمردية الهادئة" },
-            { place: "با نا وفو كوك", title: "فوق الغيوم وفوق البحر الفيروزي", txt: "تلفريك خاص إلى الجسر الذهبي البارد وجزيرة هون ثوم، وصور غروب عائلية عند كيس بريدج.", img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", alt: "مشهد خليج فو كوك الفيروزي من الأعلى" },
-            { place: "فو كوك وهوي آن", title: "سفاري بعربة خاصة وفوانيس المساء", txt: "إطعام الزرافات بعربة كهربائية مريحة دون مشي في الحر، وأمسية فوانيس هادئة بعد المغرب.", img: "./assets/quang-nam/hoian2.jpg", alt: "فوانيس هوي آن الدافئة على ضفاف النهر" },
-            { place: "في كل وجهة", title: "الحلال والصلاة مرتّبان مسبقاً", txt: "صلاة الجمعة في مسجد النور بهانوي، وسجاد الصلاة والقبلة في كل جناح، ومطابخ حلال دون كحول.", img: "./assets/ha-noi/hanoi1.jpg", alt: "شروق هادئ فوق بحيرة هوان كيم في هانوي" }
+            { place: "دا نانغ وفو كوك", title: "فلل شاطئية مسوّرة من 3 غرف بمسبح خاص", txt: "خصوصية كاملة للسباحة خلف أسوار الحديقة مع غرفة أرضية مخصصة للوالدة.", img: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", alt: "شاطئ هادئ وفلل شاطئية خاصة" },
+            { place: "خليج ها لونغ", title: "إقامة بحرية في خليج ها لونغ بمطبخ مخصص", txt: "مقصورات بشرفات خاصة (أو اليخت بالكامل في VVIP) مع أوانٍ منفصلة للطعام الحلال.", img: "./vietnam-safar-mockup-assets/stop-halong.webp", alt: "مياه خليج ها لونغ الزمردية الهادئة" },
+            { place: "با نا وفو كوك", title: "تلفريك بكابينة خاصة في با نا وهون ثوم", txt: "صعود مبكر إلى الجسر الذهبي وصور عائلية وقت الغروب عند «كيس بريدج».", img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", alt: "مشهد خليج فو كوك الفيروزي من الأعلى" },
+            { place: "فو كوك وهوي آن", title: "سفاري فينبيرل بعربة خاصة ومساء هوي آن", txt: "عربة كهربائية مظللة داخل المحمية وجولة مسائية بين فوانيس هوي آن بعد المغرب.", img: "./assets/quang-nam/hoian2.jpg", alt: "فوانيس هوي آن الدافئة على ضفاف النهر" }
           ],
-          ledgerTitle: "تفاصيل الرحلة | يوماً بيوم",
-          ledgerLead: "تصفّحوا إيقاع كل يوم وإقامتكم الخاصة وترتيبات الطعام الحلال — كل توقيت يبقى مرناً حول رحلتكم وصلاتكم.",
+          ledgerTitle: "البرنامج اليومي للرحلة",
+          ledgerLead: "تبقى مواعيد الانطلاق والتوقف للصلاة وترتيبات الطعام مرنة كل يوم برفقة سائقكم الخاص ومرشدكم المتحدث بالعربية.",
           days: [
             {
               day: "اليوم 1", date: "25 مارس", title: "هانوي عند الوصول", overnight: "بولمان هانوي",
@@ -6807,43 +6780,43 @@
               img: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: true
             },
             {
-              day: "اليوم 6", date: "30 مارس", title: "صباح شاطئي حر وفوانيس هوي آن مساءً", overnight: "حياة ريجنسي دا نانغ · فيلا 3 غرف بمسبح",
+              day: "اليوم 6", date: "30 مارس", title: "صباح حر على الشاطئ ومساء هوي آن", overnight: "حياة ريجنسي دا نانغ · فيلا 3 غرف بمسبح",
               description: [
-                "لا شيء مجدول قبل أواخر بعد الظهر — فالصباح ملكٌ للرمل الأبيض ومسبحكم الخاص وإيقاع العائلة الهادئ داخل الفيلا.",
-                "وعندما تنكسر حرارة الشمس، تنقلكم رحلة قصيرة إلى البلدة القديمة في هوي آن حين تضيء فوانيس الحرير ضفاف النهر بعد المغرب."
+                "لا توجد جولات صباحية في هذا اليوم للاستمتاع بالشاطئ والمسبح الخاص في الفيلا براحة تامة.",
+                "في أواخر العصر تتجهون جنوباً لمدة ثلاثين دقيقة إلى البلدة القديمة في هوي آن للتجول في شوارعها التراثية المضاءة بالفوانيس بعد صلاة المغرب."
               ],
-              activities: ["جولة مسائية في بلدة هوي آن التراثية", "ضفاف النهر المضاءة بالفوانيس بعد المغرب"],
-              halal: "الإفطار، العشاء · طاولة عائلية هادئة محجوزة في هوي آن",
+              activities: ["صباح حر في الفيلا الشاطئية", "جولة مسائية في بلدة هوي آن التراثية"],
+              halal: "الإفطار، العشاء · طاولة عائلية خاصة محجوزة في هوي آن",
               img: "./assets/quang-nam/hoian2.jpg", illus: false
             },
             {
-              day: "اليوم 7", date: "31 مارس", title: "جنوباً إلى شواطئ فو كوك الهادئة", overnight: "ملاذ فلل فو كوك الشاطئية (3 غرف)",
+              day: "اليوم 7", date: "31 مارس", title: "الطيران المباشر إلى جزيرة فو كوك", overnight: "فيلا فو كوك الشاطئية (3 غرف)",
               description: [
-                "تنقلكم رحلة طيران مباشرة من دا نانغ إلى جزيرة فو كوك، حيث ينتظركم سائقكم الخاص للانتقال السريع إلى ملاذكم الشاطئي.",
-                "تمضون بعد الظهر في السباحة بخصوصية تامة خلف أسوار الحديقة، ومراقبة الغروب الذهبي من التراس الخاص."
+                "رحلة طيران مباشرة من دا نانغ إلى جزيرة فو كوك، حيث يستقبلكم السائق الخاص للانتقال إلى فيلتكم الشاطئية من ثلاث غرف بمسبح خاص.",
+                "يبقى بعد الظهر مفتوحاً للسباحة بخصوصية كاملة خلف أسوار الحديقة وتناول العشاء داخل الفيلا."
               ],
-              activities: ["أمسية شاطئية ومسبح خاص في الفيلا"],
+              activities: ["رحلة مباشرة من دا نانغ إلى فو كوك", "فترة بعد الظهر في الفيلا الشاطئية"],
               halal: "الإفطار، العشاء · مأكولات بحرية طازجة داخل الفيلا",
               img: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", illus: false
             },
             {
-              day: "اليوم 8", date: "1 أبريل", title: "فوق المياه الفيروزية إلى هون ثوم وكيس بريدج", overnight: "ملاذ فلل فو كوك الشاطئية (3 غرف)",
+              day: "اليوم 8", date: "1 أبريل", title: "تلفريك هون ثوم البحري و«كيس بريدج»", overnight: "فيلا فو كوك الشاطئية (3 غرف)",
               description: [
-                "تحلّقون فوق القوارب والشعاب المرجانية بأطول تلفريك فوق البحر نحو جزيرة هون ثوم، لقضاء صباح مبهج بين الحديقة المائية والشاطئ الهادئ.",
-                "تعودون إلى الفيلا منتصف النهار للظهر والعصر والراحة، ثم تخرجون في الساعة الذهبية لصور الغروب العائلية عند كيس بريدج."
+                "تركبون التلفريك الممتد فوق البحر نحو جزيرة هون ثوم لقضاء الصباح بين الحديقة المائية والشاطئ الرملي.",
+                "تعودون إلى الفيلا ظهراً للصلاة والراحة، ثم تتوجهون قبيل الغروب لالتقاط الصور العائلية عند «كيس بريدج»."
               ],
-              activities: ["تلفريك هون ثوم فوق البحر", "صباح الحديقة المائية والشاطئ", "نزهة الغروب عند كيس بريدج"],
+              activities: ["تلفريك هون ثوم فوق البحر", "صباح الحديقة المائية والشاطئ", "زيارة الغروب عند «كيس بريدج»"],
               halal: "الإفطار، الغداء، العشاء · بحري طازج ومطابخ حلال مرتّبة",
               img: "./vietnam-safar-mockup-assets/stop-phuquoc-bay.webp", illus: false
             },
             {
-              day: "اليوم 9", date: "2 أبريل", title: "سفاري فينبيرل بعربة خاصة وآخر أمسية على البحر", overnight: "ملاذ فلل فو كوك الشاطئية (3 غرف)",
+              day: "اليوم 9", date: "2 أبريل", title: "سفاري فينبيرل بعربة كهربائية خاصة", overnight: "فيلا فو كوك الشاطئية (3 غرف)",
               description: [
-                "تستكشفون سفاري فينبيرل بعربة كهربائية خاصة ومظللة — مع إطعام الزرافات عن قرب والتنقل المريح عبر المحمية دون مشي طويل.",
-                "يبقى آخر بعد ظهر حراً بين البحر والمسبح، لتُختتم الرحلة بأمسية عائلية دافئة وهادئة في الفيلا."
+                "جولة صباحية في محمية سفاري فينبيرل بعربة كهربائية خاصة ومظللة تشمل التوقف لإطعام الزرافات دون الحاجة للمشي الطويل تحت الشمس.",
+                "تعودون إلى الفيلا لقضاء آخر فترة بعد الظهر على البحر مع عشاء بحري خاص للوداع داخل الفيلا."
               ],
-              activities: ["جولة سفاري فينبيرل بعربة كهربائية خاصة", "تجربة إطعام الزرافات"],
-              halal: "الإفطار، العشاء · وليمة وداع بحرية خاصة داخل الفيلا",
+              activities: ["جولة سفاري فينبيرل بعربة كهربائية خاصة", "محطة إطعام الزرافات"],
+              halal: "الإفطار، العشاء · عشاء وداع بحري خاص داخل الفيلا",
               img: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true
             },
             {
@@ -6859,14 +6832,14 @@
           ]
         },
         stays: {
-          eyebrow: "على امتداد المسار · معاينة شخصياً",
-          title: "حيث ترتاح | عائلتكم",
-          subtitle: "أربع إقامات مختارة بعناية للأجنحة المتصلة والخصوصية التامة والهدوء قرب كل محطة.",
+          eyebrow: "الإقامات المختارة · 9 ليالٍ",
+          title: "الفنادق والفلل الخاصة المختارة",
+          subtitle: "أجنحة متصلة في هانوي، مقصورات بشرفات خاصة في خليج ها لونغ، وفيلات مسوّرة من ثلاث غرف بمسبح خاص على الساحل.",
           hotels: [
-            { city: "هانوي", dates: "25–27 مارس", nights: "ليلتان", eyebrow: "هانوي · ليلتان", name: "بولمان هانوي", roomType: "جناحان تنفيذيان متصلان", intro: "أجنحة هادئة ومتصلة على بُعد عشر دقائق من مسجد النور مع تجهيز سجاد الصلاة والقبلة مسبقاً.", image: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", roomImage: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false },
-            { city: "خليج ها لونغ", dates: "27–28 مارس", nights: "ليلة واحدة", eyebrow: "خليج ها لونغ · ليلة واحدة", name: "يخت أمباسادور سيغنتشر", roomType: "أجنحة بشرفة · VVIP: اليخت بالكامل", intro: "إطلالة خاصة على الخليج ومطبخ مخصص بأوانٍ منفصلة لطاولتكم العائلية على سطح اليخت.", image: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", roomImage: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false },
-            { city: "دا نانغ وهوي آن", dates: "28–31 مارس", nights: "3 ليالٍ", eyebrow: "دا نانغ وهوي آن · 3 ليالٍ", name: "حياة ريجنسي دا نانغ ريزورت آند سبا", roomType: "فيلا مسوّرة 3 غرف بمسبح خاص", intro: "خصوصية شاطئية مباشرة مع غرفة أرضية مريحة للوالدة ومسبح معزول للأطفال.", image: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", roomImage: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: false },
-            { city: "فو كوك", dates: "31 مارس–3 أبريل", nights: "3 ليالٍ", eyebrow: "فو كوك · 3 ليالٍ", name: "ملاذ فلل فو كوك الشاطئية", roomType: "فيلا شاطئية 3 غرف بمسبح خاص", intro: "هدوء بحري كامل حيث تُحضَّر وتُقدَّم المأكولات البحرية الطازجة داخل فيلتكم.", image: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", roomImage: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true }
+            { city: "هانوي", dates: "25–27 مارس", nights: "ليلتان", eyebrow: "هانوي · ليلتان", name: "بولمان هانوي", roomType: "جناحان تنفيذيان متصلان", intro: "أجنحة متصلة على بُعد عشر دقائق من مسجد النور مع تجهيز سجاد الصلاة واتجاه القبلة قبل الوصول.", image: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", roomImage: "./assets/hotels/hanoi/pullman-hanoi/interior/interior_1.jpg", illus: false },
+            { city: "خليج ها لونغ", dates: "27–28 مارس", nights: "ليلة واحدة", eyebrow: "خليج ها لونغ · ليلة واحدة", name: "يخت أمباسادور سيغنتشر", roomType: "أجنحة بشرفة · VVIP: اليخت بالكامل", intro: "مقصورات علوية بشرفات خاصة ومطبخ مخصص بأوانٍ منفصلة لطاولتكم العائلية على متن اليخت.", image: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", roomImage: "./vietnam-safar-mockup-assets/stop-halong.webp", illus: false },
+            { city: "دا نانغ وهوي آن", dates: "28–31 مارس", nights: "3 ليالٍ", eyebrow: "دا نانغ وهوي آن · 3 ليالٍ", name: "حياة ريجنسي دا نانغ ريزورت آند سبا", roomType: "فيلا مسوّرة 3 غرف بمسبح خاص", intro: "إطلالة شاطئية مباشرة مع غرفة أرضية مريحة للوالدة ومسبح خاص محاط بالحديقة للأطفال.", image: "./assets/da-nang/hyatt-regency-danang-resort-spa-3.jpg", roomImage: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", illus: false },
+            { city: "فو كوك", dates: "31 مارس–3 أبريل", nights: "3 ليالٍ", eyebrow: "فو كوك · 3 ليالٍ", name: "فيلا فو كوك الشاطئية الخاصة", roomType: "فيلا شاطئية 3 غرف بمسبح خاص", intro: "فيلا مسوّرة على الساحل الجنوبي الغربي لجزيرة فو كوك مع خدمة الإفطار وعشاء المأكولات البحرية داخل الفيلا.", image: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", roomImage: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", illus: true }
           ],
           careEyebrow: "تحضير هادئ مسبق",
           careTitle: "هناك من يفكّر في التفاصيل | قبل أن تصلوا.",
@@ -6889,9 +6862,9 @@
           ]
         },
         pricing: {
-          eyebrow: "عرض السعر · العملة الرسمية USD",
-          title: "رقم واحد | للعائلة كلها",
-          description: "قارنوا بين VIP وVVIP بهدوء. لا نضيف شيئاً لاحقاً دون موافقتكم.",
+          eyebrow: "ملخص العرض المالي · بالدولار الأمريكي",
+          title: "تكلفة الرحلة لستة مسافرين",
+          description: "تشمل الإقامة والطيران الداخلي والسيارات الخاصة والمرشد المتحدث بالعربية ورسوم الزيارات الموضحة أدناه.",
           options: [
             { id: "vip", label: "VIP", currency: "USD", groupTotalAmountMinor: 1860000, perAdultMinor: 390000, perChildMinor: 230000 },
             { id: "vvip", label: "VVIP", currency: "USD", groupTotalAmountMinor: 2640000, perAdultMinor: 560000, perChildMinor: 320000 }
@@ -6961,7 +6934,7 @@
           balanceShort: "الرصيد 70%",
           balanceSub: "قبل 25 فبراير 2027",
           policyEyebrow: "سياسة الحجز والإلغاء",
-          policyTitle: "شروط واضحة | قبل قراركم",
+          policyTitle: "شروط الحجز والإلغاء",
           policyNotes: [
             { k: "صلاحية العرض", t: "العرض سارٍ لمدة 14 يوماً بالعملة الرسمية USD." },
             { k: "الحجز القريب", t: "الحجوزات المؤكدة خلال 30 يوماً من الوصول تُسدَّد بنسبة 100% عند التأكيد." },
@@ -7006,9 +6979,9 @@
           nightSingular: "ليلة",
           nightPlural: "ليالٍ",
           investCta: "تأكيد العرض أو طلب تعديل",
-          replyEyebrow: "الخطوة التالية · مستشاركم المباشر",
-          replyTitle: "تأكيد هذه الرحلة، | أم تعديل أي تفصيل؟",
-          replySub: "جاهزون لتثبيت الأجنحة والفلل أم تودّون تعديل التواريخ أو الفنادق أو وتيرة الرحلة؟ أرسلوا رسالة سريعة أو ملاحظة صوتية مباشرة لمستشار السفر.",
+          replyEyebrow: "التواصل المباشر",
+          replyTitle: "تأكيد المواعيد أو طلب تعديل",
+          replySub: "أرسلوا رسالة نصية أو صوتية مباشرة إلى الأستاذة صفا عبر واتساب لتثبيت الأجنحة والفلل أو تعديل أي جزء من المسار.",
           labelIntent: "كيف تودّون المتابعة؟",
           intentConfirm: "تأكيد وتثبيت المواعيد",
           intentRevise: "طلب تعديل على العرض",
@@ -7054,10 +7027,7 @@
     }
 
     function splitHeadline(txt) {
-      const parts = String(txt).split("|");
-      return parts.length === 2
-        ? `${esc(parts[0].trim())} <span class="accent-phrase">${esc(parts[1].trim())}</span>`
-        : esc(txt);
+      return esc(String(txt).replace(/\s*\|\s*/g, " "));
     }
 
     function formatMoneyText(minor, currency) {
@@ -8586,11 +8556,6 @@
             <p><bdi dir="ltr">vietnamsafar.com · +84 911 538 738</bdi></p>
           </div>
         </footer>
-
-        <!-- Floating Direct Advisor Voice / Quick Message FAB -->
-        <button type="button" class="voice-fab" data-open-dialog aria-label="${esc(doc.ui.dialogTitle)}" title="${esc(doc.ui.dialogTitle)}">
-          ${MIC_SVG}
-        </button>
 
         <!-- EXACT BROCHURE SIDE TOUCH ARCHITECTURAL FOLIO (Plan 135g: Edge Clasp + Flush Folio + Spatial Swap) -->
         <div class="bro-st-tuck-ghost" id="bro-st-tuck-ghost" aria-hidden="true"></div>
