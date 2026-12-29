@@ -6625,7 +6625,7 @@
           investCta: "Confirm or request a revision",
           replyEyebrow: "Direct contact",
           replyTitle: "Confirm Dates or Request Changes",
-          replySub: "Write or send a voice note directly to Ms. Safa on WhatsApp to hold the suites and villas or adjust any part of the route.",
+          replySub: "Message Ms. Safa directly on WhatsApp to hold the suites and villas or adjust any part of the route.",
           labelIntent: "How would you like to proceed?",
           intentConfirm: "Confirm & hold dates",
           intentRevise: "Request a revision",
@@ -6981,7 +6981,7 @@
           investCta: "تأكيد العرض أو طلب تعديل",
           replyEyebrow: "التواصل المباشر",
           replyTitle: "تأكيد المواعيد أو طلب تعديل",
-          replySub: "أرسلوا رسالة نصية أو صوتية مباشرة إلى الأستاذة صفا عبر واتساب لتثبيت الأجنحة والفلل أو تعديل أي جزء من المسار.",
+          replySub: "راسلوا الأستاذة صفا مباشرة عبر واتساب لتثبيت الأجنحة والفلل أو تعديل أي جزء من المسار.",
           labelIntent: "كيف تودّون المتابعة؟",
           intentConfirm: "تأكيد وتثبيت المواعيد",
           intentRevise: "طلب تعديل على العرض",
@@ -7953,12 +7953,8 @@
       }
       const sendBtn = document.getElementById("wa-send-btn");
       const sendLbl = document.getElementById("wa-send-label");
-      const voiceBtn = document.getElementById("wa-voice-btn");
-      const voiceLbl = document.getElementById("wa-voice-label");
       if (sendBtn) sendBtn.setAttribute("href", waHref);
       if (sendLbl) sendLbl.textContent = isRevise ? doc.ui.sendReviseTo(activeHost.name) : doc.ui.sendConfirmTo(activeHost.name);
-      if (voiceBtn) voiceBtn.setAttribute("href", waVoiceHref);
-      if (voiceLbl) voiceLbl.textContent = doc.ui.voiceBtn(activeHost.name);
       renderDialog(doc, waMsg);
     }
 
@@ -8502,11 +8498,7 @@
                   ${WA_SVG}
                   <span id="wa-send-label">${esc(isRevise ? doc.ui.sendReviseTo(activeHost.name) : doc.ui.sendConfirmTo(activeHost.name))}</span>
                 </a>
-                <a href="${esc(waVoiceHref)}" id="wa-voice-btn" target="_blank" rel="noopener" class="btn btn--outline-dark">
-                  ${MIC_SVG}
-                  <span id="wa-voice-label">${esc(doc.ui.voiceBtn(activeHost.name))}</span>
-                </a>
-                <p class="concierge-card__foot">${esc(doc.ui.waReadyNote)}</p>
+                <p class="concierge-card__foot">${isAr ? "واتساب مباشر · " : "Direct WhatsApp · "}<bdi dir="ltr">+84 911 538 738</bdi></p>
               </div>
             </div>
           </div>
@@ -8533,7 +8525,7 @@
                   <span class="print-closing__meta-v" id="print-closing-edition">${esc(opt.label)} · ${money(opt.groupTotalAmountMinor, opt.currency)}</span>
                 </div>
                 <div class="print-closing__meta-row">
-                  <span class="print-closing__meta-k">${isAr ? "واتساب ورسالة صوتية" : "WhatsApp &amp; Voice Note"}</span>
+                  <span class="print-closing__meta-k">${isAr ? "واتساب مباشر" : "Direct WhatsApp"}</span>
                   <span class="print-closing__meta-v"><bdi dir="ltr">+84 911 538 738</bdi></span>
                 </div>
                 <div class="print-closing__meta-row">
