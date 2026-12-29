@@ -5790,13 +5790,54 @@
       color: #33433D;
     }
 
-    /* ── PAGES 04–08: BROCHURE LAYOUT B ITINERARY (2 Days / Page, Consistent Left Photo — NO Zigzag!) ── */
-    .pdf-itin {
-      padding: 18mm 14.5mm 15mm;
-      height: 100%;
+    /* ── PAGES 04–08: DIRECTION 4 — SPLIT-TINT PORCELAIN & SAND + GALLERY MAT FRAME (Four Seasons Jet) ── */
+    .pdf-itin-sheet {
+      display: flex;
+      flex-direction: column;
+      height: 297mm;
+    }
+
+    .pdf-itin-zone {
+      position: relative;
+      width: 100%;
+      box-sizing: border-box;
+      padding-inline: 14.5mm;
+    }
+
+    .pdf-itin-zone--top {
+      background: #FAF8F3;
+      height: 149mm;
+      padding-block: 19.5mm 8mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pdf-itin-zone--bottom {
+      background: #EFE8D8;
+      height: 148mm;
+      padding-block: 9mm 16.5mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .pdf-itin-zone--top-with-head {
+      background: #FAF8F3;
+      height: 162mm;
+      padding-block: 16mm 5.5mm;
       display: flex;
       flex-direction: column;
       justify-content: flex-start;
+    }
+
+    .pdf-itin-zone--bottom-after-head {
+      background: #EFE8D8;
+      height: 135mm;
+      padding-block: 6.5mm 15mm;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
     }
 
     .pdf-itin__head {
@@ -5804,15 +5845,15 @@
       grid-template-columns: 1.18fr 0.82fr;
       gap: 7mm;
       align-items: start;
-      padding-bottom: 5mm;
-      margin-bottom: 6mm;
-      border-bottom: 0.8pt solid #CFC09E;
+      padding-bottom: 4.5mm;
+      margin-bottom: 5.5mm;
+      border-bottom: 0.7pt solid #CFC09E;
     }
 
     .pdf-itin__head-intro {
-      margin: 2mm 0 0;
-      font-size: 8.6pt;
-      line-height: 1.5;
+      margin: 1.6mm 0 0;
+      font-size: 8.4pt;
+      line-height: 1.46;
       color: #33433D;
     }
 
@@ -5824,16 +5865,16 @@
       list-style: none;
       display: flex;
       flex-direction: column;
-      gap: 1.8mm;
+      gap: 1.5mm;
     }
 
     .pdf-itin__facts li {
       display: grid;
-      grid-template-columns: 3mm minmax(0, 1fr);
-      gap: 1.8mm;
+      grid-template-columns: 2.8mm minmax(0, 1fr);
+      gap: 1.6mm;
       align-items: baseline;
-      font-size: 8.2pt;
-      line-height: 1.4;
+      font-size: 7.9pt;
+      line-height: 1.36;
       color: #083225;
       font-weight: 500;
     }
@@ -5842,207 +5883,162 @@
       color: #B88B38;
     }
 
-    .pdf-itin__pair {
-      display: flex;
-      flex-direction: column;
-      justify-content: flex-start;
-    }
-
-    /* Exact Brochure Layout B (NO zigzag): Larger 46% 4:3 photo inline-start | Generous breathable copy inline-end */
-    .pdf-day-b {
+    .pdf-day4 {
       display: grid;
-      grid-template-columns: 46% minmax(0, 1fr);
-      gap: 7.5mm;
-      align-items: start;
+      grid-template-columns: 84mm minmax(0, 1fr);
+      gap: 8.5mm;
+      align-items: center;
     }
 
-    .pdf-day-b__photo-wrap {
+    .pdf-day4__frame {
+      margin: 0;
+      background: #FFFFFF;
+      padding: 3mm;
+      border: 0.6pt solid rgba(184, 139, 56, 0.46);
+      box-shadow: 0 3px 12px rgba(4, 30, 22, 0.05);
+    }
+
+    .pdf-day4__img {
       width: 100%;
-      aspect-ratio: 4 / 3;
-      overflow: hidden;
-      border-radius: 2px;
-      border: 0.4pt solid rgba(184, 139, 56, 0.34);
+      height: 81mm;
+      object-fit: cover;
+      display: block;
       background: #EAE1CE;
     }
 
-    .pdf-itin__pair--with-head .pdf-day-b {
-      grid-template-columns: 44% minmax(0, 1fr);
-      gap: 7mm;
+    .pdf-itin-zone--top-with-head .pdf-day4 {
+      grid-template-columns: 76mm minmax(0, 1fr);
+      gap: 7.5mm;
     }
 
-    .pdf-itin__pair--with-head .pdf-day-b__photo-wrap {
-      aspect-ratio: 3 / 2;
+    .pdf-itin-zone--top-with-head .pdf-day4__img {
+      height: 60mm;
     }
 
-    .pdf-day-b__photo {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
+    .pdf-itin-zone--bottom-after-head .pdf-day4 {
+      grid-template-columns: 76mm minmax(0, 1fr);
+      gap: 7.5mm;
     }
 
-    .pdf-day-b__eyebrow {
-      display: flex;
-      align-items: center;
-      gap: 3mm;
-      font-size: 7.6pt;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #083225;
+    .pdf-itin-zone--bottom-after-head .pdf-day4__img {
+      height: 68mm;
     }
 
-    .pdf-folio[lang="ar"] .pdf-day-b__eyebrow {
-      letter-spacing: 0;
-      text-transform: none;
-      font-size: 8.8pt;
-    }
-
-    .pdf-day-b__rule {
-      width: 6.5mm;
-      height: 0.6pt;
-      background: #CFC09E;
-    }
-
-    .pdf-day-b__date {
-      color: #6B4B16;
-    }
-
-    .pdf-day-b__title {
+    .pdf-day4__cap {
       margin: 2mm 0 0;
-      font-family: var(--serif-en);
-      font-size: 18pt;
-      font-weight: 600;
-      line-height: 1.16;
-      color: #083225;
-    }
-
-    .pdf-folio[lang="ar"] .pdf-day-b__title {
-      font-family: var(--serif-ar);
-      font-size: 17pt;
-      line-height: 1.32;
-    }
-
-    .pdf-day-b__para {
-      margin: 3mm 0 0;
-      font-size: 9.5pt;
-      line-height: 1.62;
-      color: #111C18;
-    }
-
-    .pdf-itin__pair--with-head .pdf-day-b__title {
-      font-size: 16.5pt;
-    }
-
-    .pdf-itin__pair--with-head .pdf-day-b__para {
-      margin-top: 2.2mm;
-      font-size: 9pt;
-      line-height: 1.54;
-    }
-
-    .pdf-day-b__ledger {
-      margin-top: 4.5mm;
-    }
-
-    .pdf-itin__pair--with-head .pdf-day-b__ledger {
-      margin-top: 3.2mm;
-    }
-
-    .pdf-day-b__hl-label {
-      display: flex;
-      align-items: center;
-      gap: 2.8mm;
       font-size: 6.8pt;
       font-weight: 600;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.13em;
       text-transform: uppercase;
-      color: #083225;
+      color: #6B4B16;
+      display: flex;
+      justify-content: space-between;
+      gap: 3mm;
     }
 
-    .pdf-folio[lang="ar"] .pdf-day-b__hl-label {
+    .pdf-folio[lang="ar"] .pdf-day4__cap {
       letter-spacing: 0;
       text-transform: none;
       font-size: 8pt;
     }
 
-    .pdf-day-b__hl-label::after {
-      content: "";
-      flex: 1;
-      height: 0.5pt;
-      background: rgba(184, 139, 56, 0.55);
+    .pdf-day4__eyebrow {
+      display: block;
+      font-size: 7.4pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6B4B16;
     }
 
-    .pdf-day-b__hl-list {
-      margin: 2.2mm 0 0;
+    .pdf-folio[lang="ar"] .pdf-day4__eyebrow {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.8pt;
+    }
+
+    .pdf-day4__title {
+      margin: 1.8mm 0 0;
+      font-family: var(--serif-en);
+      font-size: 19pt;
+      font-weight: 600;
+      line-height: 1.13;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-day4__title {
+      font-family: var(--serif-ar);
+      font-size: 17.5pt;
+      line-height: 1.3;
+    }
+
+    .pdf-itin-zone--top-with-head .pdf-day4__title,
+    .pdf-itin-zone--bottom-after-head .pdf-day4__title {
+      font-size: 17pt;
+    }
+
+    .pdf-day4__para {
+      margin: 2.8mm 0 0;
+      font-size: 9.2pt;
+      line-height: 1.58;
+      color: #111C18;
+    }
+
+    .pdf-itin-zone--top-with-head .pdf-day4__para,
+    .pdf-itin-zone--bottom-after-head .pdf-day4__para {
+      margin-top: 2mm;
+      font-size: 8.8pt;
+      line-height: 1.52;
+    }
+
+    .pdf-day4__hl {
+      margin: 3.8mm 0 0;
       padding: 0;
       list-style: none;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.8mm 5mm;
-    }
-
-    .pdf-day-b__hl-list li {
-      display: grid;
-      grid-template-columns: 3mm minmax(0, 1fr);
-      gap: 1.6mm;
-      align-items: baseline;
-      font-size: 8.6pt;
-      line-height: 1.46;
-      color: #111C18;
-    }
-
-    .pdf-day-b__hl-list li svg {
-      color: #B88B38;
-    }
-
-    .pdf-day-b__facts {
-      margin: 4.5mm 0 0;
-      padding: 3mm 0 0;
-      border-top: 0.5pt solid #CFC09E;
-      list-style: none;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 1.6mm 6.5mm;
-      font-size: 8.4pt;
-      line-height: 1.46;
-    }
-
-    .pdf-itin__pair--with-head .pdf-day-b__facts {
-      margin-top: 3.2mm;
-      padding-top: 2.2mm;
-    }
-
-    .pdf-day-b__fact-k {
-      font-size: 6.8pt;
-      font-weight: 600;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: #3A4E45;
-      margin-inline-end: 1.6mm;
-    }
-
-    .pdf-folio[lang="ar"] .pdf-day-b__fact-k {
-      letter-spacing: 0;
-      text-transform: none;
-      font-size: 7.8pt;
-    }
-
-    .pdf-day-b__fact-v {
+      gap: 1.4mm 4.5mm;
+      font-size: 8.2pt;
+      line-height: 1.4;
       color: #083225;
       font-weight: 500;
     }
 
-    /* Exact Brochure ItineraryVien: tight intentional gold hairline separating the two days */
-    .pdf-vien {
-      border: 0;
-      height: 0.6pt;
-      background: #CFC09E;
-      margin: 9.5mm 0;
-      width: 100%;
+    .pdf-itin-zone--top-with-head .pdf-day4__hl,
+    .pdf-itin-zone--bottom-after-head .pdf-day4__hl {
+      margin-top: 2.8mm;
+      font-size: 8pt;
     }
 
-    .pdf-itin__pair--with-head .pdf-vien {
-      margin: 6.5mm 0;
+    .pdf-day4__hl li {
+      display: grid;
+      grid-template-columns: 2.6mm minmax(0, 1fr);
+      gap: 1.4mm;
+      align-items: baseline;
+    }
+
+    .pdf-day4__hl li svg {
+      color: #B88B38;
+    }
+
+    .pdf-day4__foot {
+      margin-top: 4.2mm;
+      padding-top: 2.8mm;
+      border-top: 0.6pt solid rgba(8, 50, 37, 0.22);
+      font-size: 8pt;
+      line-height: 1.5;
+      color: #3A4B44;
+    }
+
+    .pdf-itin-zone--top-with-head .pdf-day4__foot,
+    .pdf-itin-zone--bottom-after-head .pdf-day4__foot {
+      margin-top: 3mm;
+      padding-top: 2.2mm;
+    }
+
+    .pdf-day4__foot strong {
+      color: #083225;
+      font-weight: 600;
     }
 
     /* ── PAGE 09: SELECTED HOTELS & VILLAS (1 Cohesive Page: Emerald Band + 4 Side-by-Side Rows) ── */
@@ -9609,48 +9605,52 @@
         </section>
       `);
 
-      // ── PAGES 04–08: BROCHURE LAYOUT B ITINERARY (2 Days / Page, Consistent 40% Photo — NO Zigzag!) ──
-      const renderDayB = (d) => `
-        <article class="pdf-day-b">
-          <div class="pdf-day-b__photo-wrap">
-            <img class="pdf-day-b__photo" src="${esc(d.img)}" alt="${esc(d.title)}" loading="eager" />
-          </div>
-          <div>
-            <div class="pdf-day-b__eyebrow">
-              <span>${esc(d.day)}</span>
-              <span class="pdf-day-b__rule" aria-hidden="true"></span>
-              <span class="pdf-day-b__date"><bdi dir="ltr">${esc(d.date)}</bdi></span>
-            </div>
-            <h3 class="pdf-day-b__title">${esc(d.title)}</h3>
-            ${(d.description || []).map((para) => `<p class="pdf-day-b__para">${esc(para)}</p>`).join("")}
-            ${d.activities && d.activities.length ? `
-              <div class="pdf-day-b__ledger">
-                <span class="pdf-day-b__hl-label">${esc(doc.ui.firstPartLabel)}</span>
-                <ul class="pdf-day-b__hl-list">
+      // ── PAGES 04–08: DIRECTION 4 — SPLIT-TINT PORCELAIN & SAND + GALLERY MAT FRAME (2 Days / Page, NO Zigzag!) ──
+      const renderDay4 = (d, dayIdx) => {
+        const hit = briefLookup.get(d.date);
+        const placeCap = hit ? hit.place : d.overnight;
+        const dayNum = String(dayIdx + 1).padStart(2, "0");
+        const capDay = isAr ? `اليوم ${dayNum}` : `DAY ${dayNum}`;
+        return `
+          <article class="pdf-day4">
+            <figure class="pdf-day4__frame">
+              <img class="pdf-day4__img" src="${esc(d.img)}" alt="${esc(d.title)}" loading="eager" />
+              <figcaption class="pdf-day4__cap">
+                <span>${esc(placeCap)}</span>
+                <span><bdi dir="ltr">${esc(capDay)}</bdi></span>
+              </figcaption>
+            </figure>
+            <div>
+              <span class="pdf-day4__eyebrow">${esc(d.day)} · <bdi dir="ltr">${esc(d.date)}</bdi></span>
+              <h3 class="pdf-day4__title">${esc(d.title)}</h3>
+              ${(d.description || []).map((para) => `<p class="pdf-day4__para">${esc(para)}</p>`).join("")}
+              ${d.activities && d.activities.length ? `
+                <ul class="pdf-day4__hl">
                   ${d.activities.map((a) => `<li>${LOZENGE}<span>${esc(a)}</span></li>`).join("")}
                 </ul>
+              ` : ""}
+              <div class="pdf-day4__foot">
+                ${esc(doc.ui.overnightLabel)}: <strong>${esc(d.overnight)}</strong><br />
+                ${esc(doc.ui.mealsLabel)}: <strong>${esc(d.halal)}</strong>
               </div>
-            ` : ""}
-            <ul class="pdf-day-b__facts">
-              <li><span class="pdf-day-b__fact-k">${esc(doc.ui.overnightLabel)}</span><span class="pdf-day-b__fact-v">${esc(d.overnight)}</span></li>
-              <li><span class="pdf-day-b__fact-k">${esc(doc.ui.mealsLabel)}</span><span class="pdf-day-b__fact-v">${esc(d.halal)}</span></li>
-            </ul>
-          </div>
-        </article>
-      `;
+            </div>
+          </article>
+        `;
+      };
 
       dayPairs.forEach((pair, pairIdx) => {
         p++;
         const isFirst = pairIdx === 0;
+        const baseIdx = pairIdx * 2;
         pagesHtml.push(`
-          <section class="pdf-sheet">
+          <section class="pdf-sheet pdf-itin-sheet">
             ${chromeHead(doc.itinerary.ledgerTitle)}
-            <div class="pdf-itin">
+            <div class="pdf-itin-zone ${isFirst ? "pdf-itin-zone--top-with-head" : "pdf-itin-zone--top"}">
               ${isFirst ? `
                 <header class="pdf-itin__head">
                   <div>
                     <p class="pdf-kicker">${esc(doc.trip.durationText)}</p>
-                    <h2 class="pdf-h2" style="font-size: 21pt;">${esc(doc.itinerary.ledgerTitle)}</h2>
+                    <h2 class="pdf-h2" style="font-size: 20pt;">${esc(doc.itinerary.ledgerTitle)}</h2>
                     <p class="pdf-itin__head-intro">${esc(doc.itinerary.ledgerLead)}</p>
                   </div>
                   <ul class="pdf-itin__facts">
@@ -9658,11 +9658,13 @@
                   </ul>
                 </header>
               ` : ""}
-              <div class="pdf-itin__pair ${isFirst ? "pdf-itin__pair--with-head" : ""}">
-                ${renderDayB(pair[0])}
-                ${pair[1] ? `<hr class="pdf-vien" />${renderDayB(pair[1])}` : ""}
-              </div>
+              ${renderDay4(pair[0], baseIdx)}
             </div>
+            ${pair[1] ? `
+              <div class="pdf-itin-zone ${isFirst ? "pdf-itin-zone--bottom-after-head" : "pdf-itin-zone--bottom"}">
+                ${renderDay4(pair[1], baseIdx + 1)}
+              </div>
+            ` : ""}
             ${chromeFoot(p)}
           </section>
         `);
