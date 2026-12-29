@@ -1632,104 +1632,24 @@
     }
 
     /* ==========================================================================
-       BAND 3: EXACT Brochure Route Map UI + Architectural Overnight Strip
+       BAND 3: EXACT Brochure Route Map Header & Map (route.css lines 25-49)
        ========================================================================== */
     .route-header {
-      display: grid;
-      grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
-      gap: 1.75rem 3.5rem;
-      align-items: end;
-      margin-block-end: 2.75rem;
-    }
-
-    .overnight-strip {
       display: flex;
-      flex-direction: column;
-      gap: 0.85rem;
-      min-inline-size: 0;
-    }
-
-    .overnight-strip__top {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
       flex-wrap: wrap;
-      gap: 0.35rem 1.25rem;
-      padding-block-end: 0.55rem;
-      border-block-end: 1px solid var(--gold);
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 1.25rem 3.5rem;
+      margin-block-end: 2.5rem;
     }
 
-    .overnight-strip__note {
-      color: var(--muted);
-      font-size: 0.85rem;
+    .route-header__intro {
+      flex: 1 1 20rem;
+      max-inline-size: 27rem;
       margin: 0;
-    }
-
-    .overnight-ledger {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 0;
-    }
-
-    .overnight-cell {
-      display: flex;
-      flex-direction: column;
-      gap: 0.22rem;
-      padding-inline: 1rem;
-      border-inline-start: 1px solid var(--line);
-      min-inline-size: 0;
-    }
-
-    .overnight-cell:first-child {
-      padding-inline-start: 0;
-      border-inline-start: 0;
-    }
-
-    .overnight-cell:last-child {
-      padding-inline-end: 0;
-    }
-
-    .overnight-cell__num-row {
-      display: flex;
-      align-items: baseline;
-      gap: 0.35rem;
-    }
-
-    .overnight-cell__num {
-      font-family: var(--serif-en);
-      font-size: clamp(1.75rem, 2.5cqi, 2.2rem);
-      font-weight: 500;
-      line-height: 0.95;
-      color: var(--forest);
-      font-variant-numeric: lining-nums tabular-nums;
-    }
-
-    .overnight-cell__unit {
-      font-size: 0.68rem;
-      font-weight: 600;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--ochre);
-    }
-
-    .proposal-viewport[lang="ar"] .overnight-cell__unit {
-      letter-spacing: 0;
-      text-transform: none;
-      font-size: 0.78rem;
-    }
-
-    .overnight-cell__place {
-      font-family: var(--font-h3);
-      font-size: 1.05rem;
-      font-weight: 500;
-      color: var(--ink);
-      line-height: 1.25;
-    }
-
-    .overnight-cell__dates {
-      font-size: 0.76rem;
       color: var(--muted);
-      font-variant-numeric: lining-nums;
+      font-size: 0.96rem;
+      line-height: 1.65;
     }
 
     /* Exact Brochure .bro-route .display-route-map__screen layout (649px map + timeline) */
@@ -7196,7 +7116,7 @@
           </div>
         </section>
 
-        <!-- BAND 3: EXACT Brochure Route Map UI + Architectural Overnight Strip -->
+        <!-- BAND 3: EXACT Brochure Route Map Header (Eyebrow + Title left, Concise Intro right) -->
         <section id="route-map" class="band band--paper bro-route">
           <div class="wrap">
             <div class="route-header">
@@ -7204,29 +7124,7 @@
                 <p class="eyebrow">${esc(doc.route.eyebrow)}</p>
                 <h2 class="section-title" data-field="/route/title">${splitHeadline(doc.route.title)}</h2>
               </div>
-              <div class="overnight-strip" data-reveal="end" style="--d: 120ms;">
-                <div class="overnight-strip__top">
-                  <p class="eyebrow">${esc(doc.route.overnightTitle)}</p>
-                  <p class="overnight-strip__note" data-field="/route/description">${esc(doc.route.description)}</p>
-                </div>
-                <div class="overnight-ledger" role="list">
-                  ${[
-                    { n: 2, place: doc.route.staySegments[0].displayName, dates: doc.route.staySegments[0].datesLabel },
-                    { n: 1, place: doc.route.staySegments[1].displayName, dates: doc.route.staySegments[1].datesLabel },
-                    { n: 3, place: doc.route.staySegments[2].displayName, dates: doc.route.staySegments[2].datesLabel },
-                    { n: 3, place: doc.route.staySegments[3].displayName, dates: doc.route.staySegments[3].datesLabel }
-                  ].map((item) => `
-                    <div class="overnight-cell" role="listitem">
-                      <div class="overnight-cell__num-row">
-                        <span class="overnight-cell__num">${String(item.n).padStart(2, "0")}</span>
-                        <span class="overnight-cell__unit">${esc(item.n === 1 ? doc.ui.nightSingular : doc.ui.nightPlural)}</span>
-                      </div>
-                      <span class="overnight-cell__place">${esc(item.place)}</span>
-                      <span class="overnight-cell__dates"><bdi dir="ltr">${esc(item.dates)}</bdi></span>
-                    </div>
-                  `).join("")}
-                </div>
-              </div>
+              <p class="route-header__intro" data-reveal="end" style="--d: 90ms;" data-field="/route/description">${esc(doc.route.description)}</p>
             </div>
 
             <div class="display-route-map" data-field="/route/staySegments" data-reveal="scale">
