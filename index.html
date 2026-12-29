@@ -5792,7 +5792,7 @@
 
     /* ── PAGES 04–08: BROCHURE LAYOUT B ITINERARY (2 Days / Page, Consistent Left Photo — NO Zigzag!) ── */
     .pdf-itin {
-      padding: 18mm 14.5mm 16mm;
+      padding: 18mm 14.5mm 15mm;
       height: 100%;
       display: flex;
       flex-direction: column;
@@ -5804,15 +5804,15 @@
       grid-template-columns: 1.18fr 0.82fr;
       gap: 7mm;
       align-items: start;
-      padding-bottom: 5.5mm;
-      margin-bottom: 5.5mm;
+      padding-bottom: 5mm;
+      margin-bottom: 6mm;
       border-bottom: 0.8pt solid #CFC09E;
     }
 
     .pdf-itin__head-intro {
       margin: 2mm 0 0;
-      font-size: 8.4pt;
-      line-height: 1.48;
+      font-size: 8.6pt;
+      line-height: 1.5;
       color: #33433D;
     }
 
@@ -5832,8 +5832,8 @@
       grid-template-columns: 3mm minmax(0, 1fr);
       gap: 1.8mm;
       align-items: baseline;
-      font-size: 8pt;
-      line-height: 1.38;
+      font-size: 8.2pt;
+      line-height: 1.4;
       color: #083225;
       font-weight: 500;
     }
@@ -5843,31 +5843,35 @@
     }
 
     .pdf-itin__pair {
-      flex: 1 1 auto;
       display: flex;
       flex-direction: column;
-      justify-content: space-evenly;
+      justify-content: flex-start;
     }
 
-    .pdf-itin__pair--with-head {
-      justify-content: space-between;
-    }
-
-    /* Exact Brochure Layout B: 40% 3:2 photo inline-start | 60% words inline-end */
+    /* Exact Brochure Layout B (NO zigzag): Larger 46% 4:3 photo inline-start | Generous breathable copy inline-end */
     .pdf-day-b {
       display: grid;
-      grid-template-columns: 40% minmax(0, 1fr);
-      gap: 6.5mm;
+      grid-template-columns: 46% minmax(0, 1fr);
+      gap: 7.5mm;
       align-items: start;
     }
 
     .pdf-day-b__photo-wrap {
       width: 100%;
-      aspect-ratio: 3 / 2;
+      aspect-ratio: 4 / 3;
       overflow: hidden;
       border-radius: 2px;
       border: 0.4pt solid rgba(184, 139, 56, 0.34);
       background: #EAE1CE;
+    }
+
+    .pdf-itin__pair--with-head .pdf-day-b {
+      grid-template-columns: 44% minmax(0, 1fr);
+      gap: 7mm;
+    }
+
+    .pdf-itin__pair--with-head .pdf-day-b__photo-wrap {
+      aspect-ratio: 3 / 2;
     }
 
     .pdf-day-b__photo {
@@ -5880,8 +5884,8 @@
     .pdf-day-b__eyebrow {
       display: flex;
       align-items: center;
-      gap: 2.8mm;
-      font-size: 7.2pt;
+      gap: 3mm;
+      font-size: 7.6pt;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -5891,11 +5895,11 @@
     .pdf-folio[lang="ar"] .pdf-day-b__eyebrow {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 8.4pt;
+      font-size: 8.8pt;
     }
 
     .pdf-day-b__rule {
-      width: 6mm;
+      width: 6.5mm;
       height: 0.6pt;
       background: #CFC09E;
     }
@@ -5905,36 +5909,50 @@
     }
 
     .pdf-day-b__title {
-      margin: 1.6mm 0 0;
+      margin: 2mm 0 0;
       font-family: var(--serif-en);
-      font-size: 16pt;
+      font-size: 18pt;
       font-weight: 600;
-      line-height: 1.15;
+      line-height: 1.16;
       color: #083225;
     }
 
     .pdf-folio[lang="ar"] .pdf-day-b__title {
       font-family: var(--serif-ar);
-      font-size: 15.5pt;
+      font-size: 17pt;
       line-height: 1.32;
     }
 
     .pdf-day-b__para {
-      margin: 2.2mm 0 0;
-      font-size: 8.7pt;
-      line-height: 1.5;
+      margin: 3mm 0 0;
+      font-size: 9.5pt;
+      line-height: 1.62;
       color: #111C18;
     }
 
+    .pdf-itin__pair--with-head .pdf-day-b__title {
+      font-size: 16.5pt;
+    }
+
+    .pdf-itin__pair--with-head .pdf-day-b__para {
+      margin-top: 2.2mm;
+      font-size: 9pt;
+      line-height: 1.54;
+    }
+
     .pdf-day-b__ledger {
-      margin-top: 3mm;
+      margin-top: 4.5mm;
+    }
+
+    .pdf-itin__pair--with-head .pdf-day-b__ledger {
+      margin-top: 3.2mm;
     }
 
     .pdf-day-b__hl-label {
       display: flex;
       align-items: center;
-      gap: 2.5mm;
-      font-size: 6.5pt;
+      gap: 2.8mm;
+      font-size: 6.8pt;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -5944,7 +5962,7 @@
     .pdf-folio[lang="ar"] .pdf-day-b__hl-label {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 7.8pt;
+      font-size: 8pt;
     }
 
     .pdf-day-b__hl-label::after {
@@ -5955,21 +5973,21 @@
     }
 
     .pdf-day-b__hl-list {
-      margin: 1.6mm 0 0;
+      margin: 2.2mm 0 0;
       padding: 0;
       list-style: none;
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.2mm 4mm;
+      gap: 1.8mm 5mm;
     }
 
     .pdf-day-b__hl-list li {
       display: grid;
-      grid-template-columns: 2.8mm minmax(0, 1fr);
-      gap: 1.4mm;
+      grid-template-columns: 3mm minmax(0, 1fr);
+      gap: 1.6mm;
       align-items: baseline;
-      font-size: 8pt;
-      line-height: 1.38;
+      font-size: 8.6pt;
+      line-height: 1.46;
       color: #111C18;
     }
 
@@ -5978,30 +5996,35 @@
     }
 
     .pdf-day-b__facts {
-      margin: 3mm 0 0;
-      padding: 2.2mm 0 0;
+      margin: 4.5mm 0 0;
+      padding: 3mm 0 0;
       border-top: 0.5pt solid #CFC09E;
       list-style: none;
       display: flex;
       flex-wrap: wrap;
-      gap: 1.2mm 6mm;
-      font-size: 7.8pt;
-      line-height: 1.38;
+      gap: 1.6mm 6.5mm;
+      font-size: 8.4pt;
+      line-height: 1.46;
+    }
+
+    .pdf-itin__pair--with-head .pdf-day-b__facts {
+      margin-top: 3.2mm;
+      padding-top: 2.2mm;
     }
 
     .pdf-day-b__fact-k {
-      font-size: 6.5pt;
+      font-size: 6.8pt;
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #3A4E45;
-      margin-inline-end: 1.5mm;
+      margin-inline-end: 1.6mm;
     }
 
     .pdf-folio[lang="ar"] .pdf-day-b__fact-k {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 7.6pt;
+      font-size: 7.8pt;
     }
 
     .pdf-day-b__fact-v {
@@ -6009,13 +6032,17 @@
       font-weight: 500;
     }
 
-    /* Exact Brochure ItineraryVien: one plain gold hairline separating the two days on a B page */
+    /* Exact Brochure ItineraryVien: tight intentional gold hairline separating the two days */
     .pdf-vien {
       border: 0;
       height: 0.6pt;
       background: #CFC09E;
-      margin: 4mm 0;
+      margin: 9.5mm 0;
       width: 100%;
+    }
+
+    .pdf-itin__pair--with-head .pdf-vien {
+      margin: 6.5mm 0;
     }
 
     /* ── PAGE 09: SELECTED HOTELS & VILLAS (1 Cohesive Page: Emerald Band + 4 Side-by-Side Rows) ── */
@@ -6149,51 +6176,62 @@
       border-radius: 2px;
     }
 
-    /* ── PAGE 10: DEDICATED FULL-BLEED EMERALD INVESTMENT PAGE (Exact Brochure PdfInvestment.tsx) ── */
+    /* ── PAGE 10: DEDICATED FULL-BLEED EMERALD INVESTMENT PAGE (Full Detailed Pricing for ALL Options, NO +- Delta!) ── */
     .pdf-invest {
-      padding: 25mm 18mm 20mm;
+      padding: 19mm 15mm 16mm;
       height: 100%;
       display: flex;
       flex-direction: column;
     }
 
     .pdf-invest__intro {
-      margin: 3.5mm 0 0;
-      max-width: 132mm;
-      font-size: 10pt;
-      line-height: 1.56;
+      margin: 2.2mm 0 0;
+      max-width: 145mm;
+      font-size: 9.2pt;
+      line-height: 1.5;
       color: #E0E8E3;
     }
 
     .pdf-invest__vien {
       border: 0;
       height: 0.6pt;
-      background: rgba(230, 206, 151, 0.38);
-      margin: 7mm 0 11mm;
+      background: rgba(230, 206, 151, 0.36);
+      margin: 4.5mm 0 6.5mm;
       width: 100%;
+    }
+
+    .pdf-invest__stack {
+      display: flex;
+      flex-direction: column;
+      gap: 6.5mm;
     }
 
     .pdf-invest__card {
       position: relative;
       background: #FFFFFF;
       color: #111C18;
-      padding: 12mm 12mm 13mm;
+      padding: 8.5mm 10mm 9mm;
       border-radius: 2px;
+    }
+
+    .pdf-invest__card--single {
+      padding: 12mm 12mm 13mm;
+      margin-top: 6mm;
     }
 
     .pdf-invest__frame {
       position: absolute;
-      inset: 3.2mm;
+      inset: 2.6mm;
       border: 0.6pt solid rgba(184, 139, 56, 0.45);
       pointer-events: none;
     }
 
     .pdf-invest__seal {
       position: absolute;
-      inset-inline-end: 9mm;
-      inset-block-end: -10.5mm;
-      width: 24mm;
-      height: 24mm;
+      inset-inline-end: 8mm;
+      inset-block-end: -9mm;
+      width: 21mm;
+      height: 21mm;
       border-radius: 50%;
       background: #FFFFFF;
       padding: 1.5px;
@@ -6212,38 +6250,38 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding-bottom: 4.5mm;
+      padding-bottom: 3.2mm;
       border-bottom: 0.6pt solid #CFC09E;
     }
 
     .pdf-invest__table {
       width: 100%;
       border-collapse: collapse;
-      margin-top: 3mm;
+      margin-top: 1.8mm;
       font-variant-numeric: tabular-nums;
     }
 
     .pdf-invest__table th,
     .pdf-invest__table td {
-      padding: 4.5mm 0;
+      padding: 3mm 0;
       text-align: start;
       border-bottom: 0.5pt solid #DFD5BE;
-      font-size: 10.5pt;
+      font-size: 9.8pt;
     }
 
     .pdf-invest__table thead th {
-      font-size: 7.2pt;
+      font-size: 6.8pt;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
       color: #4A5A53;
-      padding: 2mm 0 3.5mm;
+      padding: 1.4mm 0 2.4mm;
     }
 
     .pdf-folio[lang="ar"] .pdf-invest__table thead th {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 8.4pt;
+      font-size: 8.2pt;
     }
 
     .pdf-invest__table .is-num {
@@ -6265,15 +6303,15 @@
       display: flex;
       justify-content: space-between;
       align-items: baseline;
-      padding: 6.5mm 0 5.5mm;
-      border-top: 1.2pt solid #083225;
+      padding: 4.2mm 0 3.8mm;
+      border-top: 1.1pt solid #083225;
       border-bottom: 0.6pt solid #CFC09E;
       margin-top: -0.5pt;
     }
 
     .pdf-invest__total-lbl {
       display: block;
-      font-size: 7.4pt;
+      font-size: 7.2pt;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -6283,20 +6321,20 @@
     .pdf-folio[lang="ar"] .pdf-invest__total-lbl {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 9pt;
+      font-size: 8.8pt;
     }
 
     .pdf-invest__total-sub {
       display: block;
-      font-size: 8.6pt;
+      font-size: 8.2pt;
       color: #4A5A53;
-      margin-top: 0.8mm;
+      margin-top: 0.6mm;
     }
 
     .pdf-invest__total-val {
       margin: 0;
       font-family: var(--serif-en);
-      font-size: 25pt;
+      font-size: 22pt;
       font-weight: 600;
       color: #083225;
       font-variant-numeric: tabular-nums;
@@ -6306,12 +6344,12 @@
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 8mm;
-      padding-top: 5.5mm;
+      padding-top: 3.8mm;
     }
 
     .pdf-invest__pay-k {
       display: block;
-      font-size: 7pt;
+      font-size: 6.8pt;
       font-weight: 600;
       letter-spacing: 0.14em;
       text-transform: uppercase;
@@ -6321,184 +6359,140 @@
     .pdf-folio[lang="ar"] .pdf-invest__pay-k {
       letter-spacing: 0;
       text-transform: none;
-      font-size: 8.4pt;
+      font-size: 8.2pt;
     }
 
     .pdf-invest__pay-v {
       display: block;
-      margin-top: 1.2mm;
+      margin-top: 0.8mm;
       font-family: var(--serif-en);
-      font-size: 15.5pt;
+      font-size: 13.8pt;
       font-weight: 600;
       color: #083225;
     }
 
     .pdf-invest__pay-s {
       display: block;
-      margin-top: 0.6mm;
-      font-size: 8.4pt;
+      margin-top: 0.4mm;
+      font-size: 8pt;
       color: #4A5A53;
     }
 
-    /* ── PAGE 11: CONDITIONAL SIDE TOUCH STATIC APPENDIX (Exact Brochure PdfSideTouchAppendixPages.tsx) ── */
-    .pdf-appendix {
-      padding: 21mm 14.5mm 17mm;
+    /* ── PAGE 11: VISUAL HOTEL & CRUISE EDITION COMPARISON GRID (Exact Reference Layout: Columns of Photos + Names) ── */
+    .pdf-compare {
+      padding: 16mm 14.5mm 14mm;
       height: 100%;
       display: flex;
       flex-direction: column;
     }
 
-    .pdf-appendix__head {
-      padding-bottom: 5.5mm;
-      border-bottom: 1pt solid #083225;
-    }
-
-    .pdf-appendix__summary {
-      margin: 2.5mm 0 0;
-      max-width: 150mm;
-      font-size: 9.4pt;
-      line-height: 1.5;
-      color: #111C18;
-    }
-
-    .pdf-appendix__note {
-      margin: 2mm 0 0;
-      font-size: 8.4pt;
-      color: #6B4B16;
-      font-weight: 500;
-    }
-
-    .pdf-appendix__rows {
-      margin-top: 6mm;
+    .pdf-compare__col-heads {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 6.5mm 9mm;
-      align-content: start;
+      gap: 7mm;
+      margin-top: 3mm;
+      padding-bottom: 2.4mm;
+      border-bottom: 0.8pt solid #CFC09E;
     }
 
-    .pdf-st-row {
-      padding-bottom: 4.5mm;
-      border-bottom: 0.5pt solid #CFC09E;
-    }
-
-    .pdf-st-row__head {
-      display: flex;
-      align-items: baseline;
-      gap: 2.5mm;
-      margin-bottom: 1.8mm;
-    }
-
-    .pdf-st-row__num {
+    .pdf-compare__tier-name {
+      display: block;
       font-family: var(--serif-en);
-      font-size: 11.5pt;
-      font-weight: 600;
-      color: #6B4B16;
-    }
-
-    .pdf-st-row__loc {
-      font-size: 7.2pt;
-      font-weight: 600;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #083225;
-    }
-
-    .pdf-folio[lang="ar"] .pdf-st-row__loc {
-      letter-spacing: 0;
-      text-transform: none;
-      font-size: 8.4pt;
-    }
-
-    .pdf-st-row__from {
-      font-size: 8.2pt;
-      color: #4A5A53;
-      margin-bottom: 2mm;
-    }
-
-    .pdf-st-row__from em {
       font-style: italic;
-      color: #33433D;
-    }
-
-    .pdf-st-row__rail {
-      border-inline-start: 2pt solid #083225;
-      padding-inline-start: 3.5mm;
-    }
-
-    .pdf-st-row__to {
-      font-size: 9.4pt;
-      font-weight: 600;
+      font-size: 15.5pt;
+      font-weight: 500;
       color: #083225;
-      line-height: 1.4;
+      line-height: 1.1;
     }
 
-    .pdf-appendix__foot {
-      margin-top: 11mm;
-      padding: 6mm 7mm;
-      background: #041E16;
-      color: #FBF8F1;
-      border-radius: 2px;
+    .pdf-folio[lang="ar"] .pdf-compare__tier-name {
+      font-family: var(--serif-ar);
+      font-style: normal;
+      font-weight: 700;
+      font-size: 14.5pt;
+    }
+
+    .pdf-compare__tier-sub {
+      display: block;
+      margin-top: 0.6mm;
+      font-size: 7.8pt;
+      color: #4A5A53;
+    }
+
+    .pdf-compare__rows {
       display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8mm;
+      flex-direction: column;
     }
 
-    .pdf-appendix__unchanged {
-      max-width: 105mm;
-      font-size: 8.4pt;
-      line-height: 1.46;
-      color: #E0E8E3;
+    .pdf-compare__row {
+      padding: 2.6mm 0 2.8mm;
+      border-bottom: 0.6pt solid #DFD5BE;
     }
 
-    .pdf-appendix__unchanged strong {
+    .pdf-compare__row:last-child {
+      border-bottom: 0;
+    }
+
+    .pdf-compare__city {
       display: block;
       font-size: 7pt;
-      letter-spacing: 0.14em;
+      font-weight: 600;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
-      color: #E6CE97;
-      margin-bottom: 1mm;
+      color: #6B4B16;
+      margin-bottom: 1.6mm;
     }
 
-    .pdf-folio[lang="ar"] .pdf-appendix__unchanged strong {
+    .pdf-folio[lang="ar"] .pdf-compare__city {
       letter-spacing: 0;
       text-transform: none;
       font-size: 8.2pt;
     }
 
-    .pdf-appendix__price {
-      text-align: end;
-      flex: none;
+    .pdf-compare__cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 7mm;
     }
 
-    .pdf-appendix__price-k {
+    .pdf-compare__photo {
+      width: 100%;
+      height: 30.5mm;
+      object-fit: cover;
       display: block;
-      font-size: 6.8pt;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: #E6CE97;
+      border-radius: 1.5px;
+      border: 0.4pt solid rgba(184, 139, 56, 0.3);
+      background: #EAE1CE;
     }
 
-    .pdf-folio[lang="ar"] .pdf-appendix__price-k {
-      letter-spacing: 0;
-      text-transform: none;
-      font-size: 8pt;
-    }
-
-    .pdf-appendix__price-v {
-      display: block;
-      margin-top: 1mm;
+    .pdf-compare__hotel {
+      margin: 1.4mm 0 0;
       font-family: var(--serif-en);
-      font-size: 18pt;
+      font-size: 10.8pt;
       font-weight: 600;
-      color: #FBF8F1;
+      line-height: 1.18;
+      color: #083225;
     }
 
-    .pdf-appendix__price-sub {
-      display: block;
-      margin-top: 0.8mm;
-      font-size: 8pt;
-      color: #C2D0C8;
+    .pdf-folio[lang="ar"] .pdf-compare__hotel {
+      font-family: var(--serif-ar);
+      font-size: 10.2pt;
+    }
+
+    .pdf-compare__room {
+      margin: 0.4mm 0 0;
+      font-size: 7.5pt;
+      line-height: 1.32;
+      color: #4A5A53;
+    }
+
+    .pdf-compare__note {
+      margin: 2.2mm 0 0;
+      padding-top: 2.2mm;
+      border-top: 0.5pt solid #CFC09E;
+      font-size: 7.5pt;
+      line-height: 1.42;
+      color: #4A5A53;
     }
 
     /* ── PAGE 12: INCLUDED / QUOTED SEPARATELY + BOOKING & CANCELLATION TERMS (Exact Brochure PdfSharedPage) ── */
@@ -9716,122 +9710,191 @@
         </section>
       `);
 
-      // ── PAGE 10: DEDICATED FULL-BLEED EMERALD INVESTMENT PAGE ──
+      // ── PAGE 10: DEDICATED FULL-BLEED EMERALD INVESTMENT PAGE (Full Detailed Pricing for EVERY Option — NO +- Delta!) ──
       p++;
+      const renderOptionCard = (o, idx, totalOpts) => {
+        const oDep = Math.round(o.groupTotalAmountMinor * (doc.pricing.depositPercent / 100));
+        const oBal = o.groupTotalAmountMinor - oDep;
+        const isLast = idx === totalOpts - 1;
+        const optPrefix = totalOpts >= 2 ? (isAr ? `الخيار ${idx + 1} · ` : `Option ${idx + 1} · `) : "";
+        return `
+          <div class="pdf-invest__card ${totalOpts === 1 ? "pdf-invest__card--single" : ""}">
+            <span class="pdf-invest__frame" aria-hidden="true"></span>
+            ${isLast ? `<img class="pdf-invest__seal" src="./vietnam-safar-mockup-assets/vietnam-safar-seal.svg" alt="" aria-hidden="true" loading="eager" />` : ""}
+
+            <div class="pdf-invest__card-top">
+              <span class="pdf-kicker">${esc(optPrefix)}${esc(o.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
+              <span class="pdf-kicker">${esc(doc.ui.currencyTag)}</span>
+            </div>
+
+            <table class="pdf-invest__table">
+              <thead>
+                <tr>
+                  <th>${esc(doc.ui.ledgerCols.guests)}</th>
+                  <th class="is-num">${esc(doc.ui.ledgerCols.perPerson)}</th>
+                  <th class="is-num">${esc(doc.ui.ledgerCols.amount)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th>${esc(doc.ui.ledgerCols.adults)}</th>
+                  <td class="is-num is-unit">${money(o.perAdultMinor, o.currency)}</td>
+                  <td class="is-num is-sub">${money(o.perAdultMinor * doc.traveler.adults, o.currency)}</td>
+                </tr>
+                <tr>
+                  <th>${esc(doc.ui.ledgerCols.children)}</th>
+                  <td class="is-num is-unit">${money(o.perChildMinor, o.currency)}</td>
+                  <td class="is-num is-sub">${money(o.perChildMinor * doc.traveler.children, o.currency)}</td>
+                </tr>
+              </tbody>
+            </table>
+
+            <div class="pdf-invest__total-row">
+              <div>
+                <span class="pdf-invest__total-lbl">${esc(doc.ui.ledgerCols.totalLabel)}</span>
+                <span class="pdf-invest__total-sub">${esc(doc.ui.ledgerCols.guestsMeta)}</span>
+              </div>
+              <p class="pdf-invest__total-val">${money(o.groupTotalAmountMinor, o.currency)}</p>
+            </div>
+
+            <div class="pdf-invest__pay">
+              <div>
+                <span class="pdf-invest__pay-k">${esc(doc.ui.depositShort)}</span>
+                <span class="pdf-invest__pay-v">${money(oDep, o.currency)}</span>
+                <span class="pdf-invest__pay-s">${esc(doc.ui.depositSub)}</span>
+              </div>
+              <div>
+                <span class="pdf-invest__pay-k">${esc(doc.ui.balanceShort)}</span>
+                <span class="pdf-invest__pay-v">${money(oBal, o.currency)}</span>
+                <span class="pdf-invest__pay-s">${esc(doc.ui.balanceSub)}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      };
+
       pagesHtml.push(`
         <section class="pdf-sheet pdf-sheet--dark">
           ${chromeHead(doc.pricing.eyebrow, true)}
           <div class="pdf-invest">
             <p class="pdf-kicker">${esc(doc.pricing.eyebrow)}</p>
-            <h2 class="pdf-h2" style="font-size: 28pt;">${esc(doc.pricing.title)}</h2>
+            <h2 class="pdf-h2" style="font-size: ${hasAppendix ? "24pt" : "28pt"};">${esc(doc.pricing.title)}</h2>
             <p class="pdf-invest__intro">${esc(doc.pricing.description)}</p>
             <hr class="pdf-invest__vien" />
 
-            <div class="pdf-invest__card">
-              <span class="pdf-invest__frame" aria-hidden="true"></span>
-              <img class="pdf-invest__seal" src="./vietnam-safar-mockup-assets/vietnam-safar-seal.svg" alt="" aria-hidden="true" loading="eager" />
-
-              <div class="pdf-invest__card-top">
-                <span class="pdf-kicker">${esc(opt.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
-                <span class="pdf-kicker">${esc(doc.ui.currencyTag)}</span>
-              </div>
-
-              <table class="pdf-invest__table">
-                <thead>
-                  <tr>
-                    <th>${esc(doc.ui.ledgerCols.guests)}</th>
-                    <th class="is-num">${esc(doc.ui.ledgerCols.perPerson)}</th>
-                    <th class="is-num">${esc(doc.ui.ledgerCols.amount)}</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <th>${esc(doc.ui.ledgerCols.adults)}</th>
-                    <td class="is-num is-unit">${money(opt.perAdultMinor, opt.currency)}</td>
-                    <td class="is-num is-sub">${money(opt.perAdultMinor * doc.traveler.adults, opt.currency)}</td>
-                  </tr>
-                  <tr>
-                    <th>${esc(doc.ui.ledgerCols.children)}</th>
-                    <td class="is-num is-unit">${money(opt.perChildMinor, opt.currency)}</td>
-                    <td class="is-num is-sub">${money(opt.perChildMinor * doc.traveler.children, opt.currency)}</td>
-                  </tr>
-                </tbody>
-              </table>
-
-              <div class="pdf-invest__total-row">
-                <div>
-                  <span class="pdf-invest__total-lbl">${esc(doc.ui.ledgerCols.totalLabel)}</span>
-                  <span class="pdf-invest__total-sub">${esc(doc.ui.ledgerCols.guestsMeta)}</span>
-                </div>
-                <p class="pdf-invest__total-val">${money(opt.groupTotalAmountMinor, opt.currency)}</p>
-              </div>
-
-              <div class="pdf-invest__pay">
-                <div>
-                  <span class="pdf-invest__pay-k">${esc(doc.ui.depositShort)}</span>
-                  <span class="pdf-invest__pay-v">${money(depMinor, opt.currency)}</span>
-                  <span class="pdf-invest__pay-s">${esc(doc.ui.depositSub)}</span>
-                </div>
-                <div>
-                  <span class="pdf-invest__pay-k">${esc(doc.ui.balanceShort)}</span>
-                  <span class="pdf-invest__pay-v">${money(balMinor, opt.currency)}</span>
-                  <span class="pdf-invest__pay-s">${esc(doc.ui.balanceSub)}</span>
-                </div>
-              </div>
+            <div class="pdf-invest__stack">
+              ${doc.pricing.options.map((o, idx) => renderOptionCard(o, idx, doc.pricing.options.length)).join("")}
             </div>
           </div>
           ${chromeFoot(p, true)}
         </section>
       `);
 
-      // ── PAGE 11: CONDITIONAL SIDE TOUCH STATIC APPENDIX (Exact Brochure PdfSideTouchAppendixPages when >= 2 options) ──
+      // ── PAGE 11: VISUAL HOTEL & CRUISE EDITION COMPARISON (Exact Reference Layout when >= 2 options!) ──
       if (hasAppendix) {
         p++;
-        const st = doc.ui.st;
+        const cmpKicker = isAr ? "مقارنة الباقات" : "Compare the editions";
+        const cmpTitle = isAr ? "الفنادق واليخت" : "Hotels and cruise";
+        const tierSubs = isAr
+          ? ["5 نجوم · أجنحة متصلة", "أجنحة مميزة ويخت خاص بالكامل"]
+          : ["5-star · Connecting suites", "Signature suites & full private yacht"];
+        const cmpRows = isAr ? [
+          {
+            city: "هانوي",
+            cols: [
+              { img: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", name: "بولمان هانوي", room: "جناحان تنفيذيان متصلان" },
+              { img: "./assets/hotels/hanoi/peridot-grand-luxury-boutique-hotel/exterior/exterior_1.jpg", name: "بيريدوت غراند لاكشري بوتيك", room: "أجنحة غراند المميزة" }
+            ]
+          },
+          {
+            city: "خليج ها لونغ",
+            cols: [
+              { img: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", name: "يخت أمباسادور سيغنتشر", room: "مقصورتان بشرفة خاصة" },
+              { img: "./assets/hotels/halong/celina-of-the-sea-cruise/exterior/exterior_1.jpg", name: "سيلينا أوف ذا سي · يخت خاص", room: "استئجار اليخت بالكامل" }
+            ]
+          },
+          {
+            city: "دا نانغ وهوي آن",
+            cols: [
+              { img: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", name: "حياة ريجنسي دا نانغ ريزورت", room: "فيلا حديقة 3 غرف بمسبح خاص" },
+              { img: "./assets/hotels/quang-nam/anantara-hoi-an-resort/exterior/exterior_1.jpg", name: "أنانتارا وفلل الشاطئ الخاصة", room: "فيلا شاطئية مسوّرة 3 غرف" }
+            ]
+          },
+          {
+            city: "فو كوك",
+            cols: [
+              { img: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", name: "فيلا فو كوك الشاطئية الخاصة", room: "فيلا 3 غرف بمسبح خاص" },
+              { img: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", name: "ريزيدنس فو كوك الشاطئي الخاص", room: "إقامة شاطئية مباشرة بمسبح خاص" }
+            ]
+          }
+        ] : [
+          {
+            city: "Hanoi",
+            cols: [
+              { img: "./assets/hotels/hanoi/pullman-hanoi/exterior/exterior_1.jpg", name: "Pullman Hanoi", room: "Two Connecting Executive Suites" },
+              { img: "./assets/hotels/hanoi/peridot-grand-luxury-boutique-hotel/exterior/exterior_1.jpg", name: "Peridot Grand Luxury Boutique", room: "Signature Grand Suites" }
+            ]
+          },
+          {
+            city: "Ha Long Bay",
+            cols: [
+              { img: "./assets/hotels/halong/ambassador-signature-cruise/exterior/exterior_1.jpg", name: "Ambassador Signature Cruise", room: "Two Balcony Suites" },
+              { img: "./assets/hotels/halong/celina-of-the-sea-cruise/exterior/exterior_1.jpg", name: "Celina of the Sea · Private Yacht", room: "Full Private Yacht Charter" }
+            ]
+          },
+          {
+            city: "Da Nang & Hoi An",
+            cols: [
+              { img: "./assets/hotels/danang/hyatt-regency-danang-resort-and-spa/exterior/exterior_1.jpg", name: "Hyatt Regency Danang Resort & Spa", room: "3-Bedroom Garden Pool Villa" },
+              { img: "./assets/hotels/quang-nam/anantara-hoi-an-resort/exterior/exterior_1.jpg", name: "Anantara & Oceanfront Pool Villa", room: "3-Bedroom Direct Beachfront Pool Villa" }
+            ]
+          },
+          {
+            city: "Phu Quoc",
+            cols: [
+              { img: "./vietnam-safar-mockup-assets/cover-phu-quoc.webp", name: "Phu Quoc Oceanfront Pool Villa", room: "3-Bedroom Pool Villa" },
+              { img: "./vietnam-safar-mockup-assets/stop-danang-pool.webp", name: "Phu Quoc Private Beachfront Residence", room: "Direct Beachfront Pool Residence" }
+            ]
+          }
+        ];
+        const cmpNote = isAr
+          ? "تخضع الفنادق للتوافر أو ما يماثلها في المستوى. تشمل باقة VVIP أيضاً سيارتين خاصتين، قاعات طعام خاصة، المسار السريع في جميع المطارات، ومرشداً متفرغاً يتحدث العربية طوال الرحلة."
+          : "Hotels are “or similar” of the same standard subject to availability. VVIP also includes two private vehicles, private dining rooms, VIP airport fast-track at every airport, and a dedicated full-time Arabic-speaking guide.";
+
         pagesHtml.push(`
           <section class="pdf-sheet">
-            ${chromeHead(isViewingVvip ? st.headerKickerPrimary : st.headerKickerAlt)}
-            <div class="pdf-appendix">
-              <header class="pdf-appendix__head">
-                <p class="pdf-kicker">${esc(isViewingVvip ? st.headerKickerPrimary : st.headerKickerAlt)}</p>
-                <h2 class="pdf-h2">${esc(isViewingVvip ? st.headerTitlePrimary : st.headerTitleAlt)}</h2>
-                <p class="pdf-appendix__summary">${esc(isViewingVvip ? st.headerSummaryPrimary : st.headerSummaryAlt)}</p>
-                <p class="pdf-appendix__note">${esc(st.contextNote.replace(/\s*—\s*/g, ". "))}</p>
-              </header>
+            ${chromeHead(cmpKicker)}
+            <div class="pdf-compare">
+              <p class="pdf-kicker">${esc(cmpKicker)}</p>
+              <h2 class="pdf-h2" style="font-size: 23pt;">${esc(cmpTitle)}</h2>
 
-              <div class="pdf-appendix__rows">
-                ${doc.pricing.compRows.map((row, idx) => {
-                  const fromVal = isViewingVvip ? row[2] : row[1];
-                  const toVal = isViewingVvip ? row[1] : row[2];
-                  return `
-                    <div class="pdf-st-row">
-                      <div class="pdf-st-row__head">
-                        <span class="pdf-st-row__num"><bdi dir="ltr">${String(idx + 1).padStart(2, "0")}</bdi></span>
-                        <span class="pdf-st-row__loc">${esc(row[0])}</span>
-                      </div>
-                      <div class="pdf-st-row__from">
-                        <span>${esc(isViewingVvip ? st.viewingVvip : st.fromVip)} </span>
-                        <em>${esc(fromVal)}</em>
-                      </div>
-                      <div class="pdf-st-row__rail">
-                        <div class="pdf-st-row__to">${esc(toVal)}</div>
-                      </div>
+              <div class="pdf-compare__col-heads">
+                ${doc.pricing.options.slice(0, 2).map((o, idx) => `
+                  <div>
+                    <span class="pdf-compare__tier-name">${esc(o.label)}</span>
+                    <span class="pdf-compare__tier-sub">${esc(tierSubs[idx] || "")}</span>
+                  </div>
+                `).join("")}
+              </div>
+
+              <div class="pdf-compare__rows">
+                ${cmpRows.map((row) => `
+                  <div class="pdf-compare__row">
+                    <span class="pdf-compare__city">${esc(row.city)}</span>
+                    <div class="pdf-compare__cols">
+                      ${row.cols.map((col) => `
+                        <div>
+                          <img class="pdf-compare__photo" src="${esc(col.img)}" alt="${esc(col.name)}" loading="eager" />
+                          <p class="pdf-compare__hotel">${esc(col.name)}</p>
+                          <p class="pdf-compare__room">${esc(col.room)}</p>
+                        </div>
+                      `).join("")}
                     </div>
-                  `;
-                }).join("")}
+                  </div>
+                `).join("")}
               </div>
 
-              <div class="pdf-appendix__foot">
-                <div class="pdf-appendix__unchanged">
-                  <strong>${esc(st.unchangedKicker)}</strong>
-                  <span>${esc(st.unchangedBody)}</span>
-                </div>
-                <div class="pdf-appendix__price">
-                  <span class="pdf-appendix__price-k">${esc(st.priceDiffLabel)}</span>
-                  <span class="pdf-appendix__price-v"><bdi dir="ltr">${esc(deltaText)}</bdi></span>
-                  <span class="pdf-appendix__price-sub">${esc(st.newTotalLabel)} ${money(altOpt.groupTotalAmountMinor, altOpt.currency)}</span>
-                </div>
-              </div>
+              <p class="pdf-compare__note">${esc(cmpNote)}</p>
             </div>
             ${chromeFoot(p)}
           </section>
