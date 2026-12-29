@@ -36,7 +36,7 @@
       --gold: #C6A15B;
       --gold-light: #E3CB94;
       --gold-bright: #F6E6BD;
-      --ochre: #80602A;
+      --ochre: #6B4E1D;
       --line: #DCCFB2;
       --line-dark: rgba(227, 203, 148, 0.28);
       --on-dark: #F8F4EA;
@@ -1940,9 +1940,13 @@
       font-weight: 600;
       line-height: 1.2;
       text-shadow:
-        0 0 3px var(--color-surface),
-        0 0 6px var(--color-surface),
-        0 1px 2px var(--color-surface);
+        0 0 2px var(--color-surface),
+        0 0 5px var(--color-surface),
+        0 0 9px var(--color-surface),
+        1px 0 3px var(--color-surface),
+        -1px 0 3px var(--color-surface),
+        0 1px 3px var(--color-surface),
+        0 -1px 3px var(--color-surface);
     }
 
     .display-route-map-label__visits {
@@ -2660,20 +2664,20 @@
 
     .bro-day__paragraph:nth-child(1) {
       transform: translate3d(0, calc(var(--p, 0) * 30px), 0);
-      opacity: calc(0.28 + var(--focus, 1) * 0.72);
+      opacity: calc(0.62 + var(--focus, 1) * 0.38);
       will-change: transform, opacity;
     }
 
     .bro-day__paragraph:nth-child(2) {
       transform: translate3d(0, calc(var(--p, 0) * 40px), 0);
-      opacity: calc(0.24 + var(--focus, 1) * 0.76);
+      opacity: calc(0.58 + var(--focus, 1) * 0.42);
       will-change: transform, opacity;
     }
 
     .bro-day__ledger {
       margin-block-start: 0.35rem;
       transform: translate3d(0, calc(var(--p, 0) * 48px), 0);
-      opacity: calc(0.24 + var(--focus, 1) * 0.76);
+      opacity: calc(0.58 + var(--focus, 1) * 0.42);
       will-change: transform, opacity;
     }
 
@@ -2740,7 +2744,7 @@
       border-block-start: 1px solid var(--line);
       list-style: none;
       transform: translate3d(0, calc(var(--p, 0) * 54px), 0);
-      opacity: calc(0.24 + var(--focus, 1) * 0.76);
+      opacity: calc(0.68 + var(--focus, 1) * 0.32);
       will-change: transform, opacity;
     }
 
@@ -2754,7 +2758,7 @@
 
     .bro-day__fact-icon {
       flex: none;
-      color: var(--gold);
+      color: var(--ochre);
       transform: translateY(2px);
     }
 
@@ -2763,7 +2767,7 @@
       font-weight: 600;
       letter-spacing: 0.1em;
       text-transform: uppercase;
-      color: var(--muted);
+      color: #3A4E45;
     }
 
     .proposal-viewport[lang="ar"] .bro-day__fact-label {
@@ -2961,11 +2965,13 @@
       position: absolute;
       inset-block-end: 0.55rem;
       inset-inline-end: 0.6rem;
-      background: rgba(6, 42, 32, 0.68);
-      color: rgba(248, 244, 234, 0.86);
-      font-size: 0.64rem;
-      letter-spacing: 0.05em;
-      padding: 0.16rem 0.5rem;
+      background: rgba(6, 42, 32, 0.88);
+      color: #FAF6EE;
+      font-size: 0.66rem;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 0.2rem 0.56rem;
+      border-radius: 3px;
       backdrop-filter: blur(4px);
     }
 
@@ -4833,7 +4839,7 @@
       }
 
       .fora-stage__slash {
-        color: rgba(128, 96, 42, 0.72);
+        color: var(--ochre);
       }
 
       .fora-stage__date {
@@ -5444,6 +5450,7 @@
       #cover .cover-trust {
         margin-top: 0 !important;
         font-size: 8.5pt !important;
+        color: #DCE5DF !important;
       }
 
       /* Pure vector gold on dark headlines in print (avoids Chromium background-clip:text italic edge sliver!) */
@@ -5663,10 +5670,20 @@
         line-height: 1.06 !important;
       }
 
+      #day-by-day .bro-itin__opener-veil {
+        background: linear-gradient(
+          0deg,
+          rgba(6, 42, 32, 0.98) 0%,
+          rgba(6, 42, 32, 0.86) 52%,
+          rgba(6, 42, 32, 0.34) 100%
+        ) !important;
+      }
+
       #day-by-day .bro-itin__intro {
         font-size: 8.8pt !important;
         line-height: 1.44 !important;
         margin-top: 1.8mm !important;
+        color: #EDEAE0 !important;
       }
 
       #day-by-day .bro-itin__facts {
@@ -7957,7 +7974,7 @@
       });
 
       const reviseWrap = document.getElementById("composer-revise-group");
-      if (reviseWrap) reviseWrap.style.opacity = isRevise ? "1" : "0.62";
+      if (reviseWrap) reviseWrap.dataset.active = String(isRevise);
 
       const bubble = document.getElementById("wa-live-bubble");
       if (bubble && customMsg === null) {
@@ -8492,7 +8509,7 @@
                 </div>
               </div>
 
-              <div class="composer-group" id="composer-revise-group" style="opacity: ${isRevise ? "1" : "0.62"}; transition: opacity 200ms ease;">
+              <div class="composer-group" id="composer-revise-group" data-active="${isRevise}">
                 <span class="composer-group__label">${esc(doc.ui.labelAdjust)}</span>
                 <div class="composer-opts" role="group" aria-label="Revision topics">
                   ${doc.ui.chips.map((c, i) => `
