@@ -5171,17 +5171,1615 @@
       }
     }
 
-    /* Print-Only Luxury Advisor Closing Card (Hidden on Screen, Shown in @media print) */
+    /* ==========================================================================
+       DEDICATED BROCHURE-GRADE A4 PDF FOLIO ENGINE (13 Pages · EN LTR & AR RTL)
+       - Exact 794x1123px (210mm x 297mm) PdfPageFrame sheets with Running Chrome
+       - Page 01: Full-Bleed Magazine Cover
+       - Page 02: Full-Bleed Brochure Route Map (edge-fade veil + floating card + bottom chain)
+       - Page 03: Brochure Journey at a Glance (5-column 10-day summary table)
+       - Pages 04-08: Brochure Layout B (2 Days / Page, consistent 40% 3:2 photo + ItineraryVien)
+       - Page 09: Selected Hotels & Villas (1 cohesive page, emerald band + 4 rows)
+       - Page 10: Dedicated Full-Bleed Emerald Investment Page (centered white paper sheet + seal)
+       - Page 11: Conditional Side Touch Static Appendix (VIP vs VVIP, printed when >= 2 options)
+       - Page 12: Included / Quoted Separately + Booking & Cancellation Terms (PdfSharedPage)
+       - Page 13: Direct Advisor Closing (Ms. Safa) + Full-Bleed Deep Emerald Footer Band
+       ========================================================================== */
     .print-closing {
       display: none;
     }
 
-    /* ==========================================================================
-       MUSEUM-GRADE EDITORIAL A4 PDF PRINT SYSTEM (@page 210mm x 297mm Full-Bleed)
-       - Overrides @container (<= 940px) which triggers at A4 794px CSS width!
-       - Forces 100% opacity, eager photos, completed route map, intact spreads
-       - Zero browser date/URL chrome, zero clipped stops, zero dead web buttons
-       ========================================================================== */
+    /* On screen: keep #pdf-brochure-root mounted at exact 210mm x 297mm hidden behind viewport
+       so Leaflet #pdf-leaflet-map pre-renders full-res tiles & labels for instant Cmd+P! */
+    .pdf-folio {
+      position: fixed;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      width: 210mm;
+      height: 0;
+      overflow: hidden;
+      opacity: 0;
+      pointer-events: none;
+      z-index: -20;
+      font-family: var(--sans-en);
+      color: #111C18;
+      background: #FAF8F3;
+    }
+
+    .pdf-folio[lang="ar"] {
+      font-family: var(--sans-ar);
+    }
+
+    .pdf-sheet {
+      position: relative;
+      width: 210mm;
+      height: 297mm;
+      overflow: hidden;
+      box-sizing: border-box;
+      background: #FAF8F3;
+      color: #111C18;
+      page-break-after: always;
+      break-after: page;
+    }
+
+    .pdf-sheet:last-child {
+      page-break-after: auto;
+      break-after: auto;
+    }
+
+    .pdf-sheet--dark {
+      background: #041E16;
+      color: #FBF8F1;
+    }
+
+    /* Exact Brochure PdfPageFrame Running Head & Foot Chrome */
+    .pdf-chrome {
+      position: absolute;
+      inset-inline: 14.5mm;
+      z-index: 600;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 7.2pt;
+      font-weight: 500;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6B4B16;
+      pointer-events: none;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-chrome {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.2pt;
+    }
+
+    .pdf-chrome--head {
+      inset-block-start: 0;
+      height: 13mm;
+      border-block-end: 0.5pt solid rgba(184, 139, 56, 0.36);
+    }
+
+    .pdf-chrome--foot {
+      inset-block-end: 0;
+      height: 12mm;
+      border-block-start: 0.5pt solid rgba(184, 139, 56, 0.36);
+      color: #4A5A53;
+    }
+
+    .pdf-chrome__num {
+      font-variant-numeric: tabular-nums;
+      color: #083225;
+      font-weight: 600;
+    }
+
+    .pdf-chrome--on-dark {
+      color: rgba(230, 206, 151, 0.85);
+      border-color: rgba(230, 206, 151, 0.24);
+    }
+
+    .pdf-chrome--on-dark .pdf-chrome__num {
+      color: #FBF8F1;
+    }
+
+    /* Shared editorial typography inside PDF sheets */
+    .pdf-kicker {
+      margin: 0;
+      font-size: 7.4pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #6B4B16;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-kicker {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.8pt;
+      font-weight: 700;
+    }
+
+    .pdf-sheet--dark .pdf-kicker,
+    .pdf-on-dark .pdf-kicker {
+      color: #E6CE97;
+    }
+
+    .pdf-h2 {
+      margin: 2.2mm 0 0;
+      font-family: var(--serif-en);
+      font-size: 24pt;
+      font-weight: 600;
+      line-height: 1.08;
+      letter-spacing: -0.015em;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-h2 {
+      font-family: var(--serif-ar);
+      font-size: 23pt;
+      line-height: 1.32;
+      letter-spacing: 0;
+    }
+
+    .pdf-sheet--dark .pdf-h2,
+    .pdf-on-dark .pdf-h2 {
+      color: #FBF8F1;
+    }
+
+    /* ── PAGE 01: FULL-BLEED COVER (Exact Brochure PdfCover.tsx) ── */
+    .pdf-cover__img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: 54% 48%;
+    }
+
+    .pdf-cover__veil {
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(180deg, rgba(4, 30, 22, 0.56) 0%, transparent 26%, rgba(4, 30, 22, 0.35) 56%, rgba(4, 30, 22, 0.90) 100%),
+        linear-gradient(96deg, rgba(4, 30, 22, 0.84) 0%, rgba(4, 30, 22, 0.56) 46%, rgba(4, 30, 22, 0.08) 100%);
+    }
+
+    .pdf-folio[dir="rtl"] .pdf-cover__veil {
+      background:
+        linear-gradient(180deg, rgba(4, 30, 22, 0.56) 0%, transparent 26%, rgba(4, 30, 22, 0.35) 56%, rgba(4, 30, 22, 0.90) 100%),
+        linear-gradient(264deg, rgba(4, 30, 22, 0.84) 0%, rgba(4, 30, 22, 0.56) 46%, rgba(4, 30, 22, 0.08) 100%);
+    }
+
+    .pdf-cover__brand {
+      position: absolute;
+      inset-block-start: 14mm;
+      inset-inline: 15mm;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-block-end: 5mm;
+      border-block-end: 0.6pt solid rgba(230, 206, 151, 0.32);
+    }
+
+    .pdf-cover__lockup {
+      display: flex;
+      align-items: center;
+      gap: 3.5mm;
+    }
+
+    .pdf-cover__logo {
+      height: 11.5mm;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .pdf-cover__brand-name {
+      display: block;
+      font-family: var(--serif-en);
+      font-size: 16pt;
+      font-weight: 600;
+      color: #FBF8F1;
+      line-height: 1.05;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-cover__brand-name {
+      font-family: var(--serif-ar);
+    }
+
+    .pdf-cover__brand-sub {
+      display: block;
+      font-size: 7.4pt;
+      letter-spacing: 0.08em;
+      color: #C2D0C8;
+      margin-top: 0.8mm;
+    }
+
+    .pdf-cover__contact {
+      font-size: 8pt;
+      letter-spacing: 0.08em;
+      color: #E6CE97;
+    }
+
+    .pdf-cover__body {
+      position: absolute;
+      inset-inline: 15mm;
+      inset-block-end: 18mm;
+      z-index: 2;
+      max-width: 142mm;
+    }
+
+    .pdf-cover__title {
+      margin: 0;
+      font-family: var(--serif-en);
+      font-size: 42pt;
+      font-weight: 600;
+      line-height: 1.04;
+      letter-spacing: -0.02em;
+      color: #FBF8F1;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-cover__title {
+      font-family: var(--serif-ar);
+      font-size: 38pt;
+      line-height: 1.26;
+      letter-spacing: 0;
+    }
+
+    .pdf-cover__dedication {
+      margin: 5mm 0 0;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #E6CE97;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-cover__dedication {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 11pt;
+    }
+
+    .pdf-cover__lede {
+      margin: 5.5mm 0 0;
+      max-width: 125mm;
+      font-size: 11.5pt;
+      line-height: 1.62;
+      color: rgba(251, 248, 241, 0.92);
+    }
+
+    .pdf-cover__facts-wrap {
+      margin-top: 9mm;
+      padding-top: 6mm;
+      border-top: 0.7pt solid rgba(230, 206, 151, 0.36);
+    }
+
+    .pdf-cover__chain {
+      margin: 0 0 4.5mm;
+      font-size: 9.5pt;
+      font-weight: 500;
+      color: #E6CE97;
+    }
+
+    .pdf-cover__facts {
+      display: flex;
+      gap: 0;
+      margin: 0;
+    }
+
+    .pdf-cover__fact {
+      padding-inline: 7.5mm;
+      border-inline-start: 0.6pt solid rgba(230, 206, 151, 0.32);
+    }
+
+    .pdf-cover__fact:first-child {
+      padding-inline-start: 0;
+      border-inline-start: 0;
+    }
+
+    .pdf-cover__fact dt {
+      font-size: 6.8pt;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E6CE97;
+      margin-bottom: 1.2mm;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-cover__fact dt {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.2pt;
+    }
+
+    .pdf-cover__fact dd {
+      margin: 0;
+      font-size: 10.5pt;
+      font-weight: 500;
+      color: #FBF8F1;
+    }
+
+    .pdf-cover__licence {
+      margin: 7mm 0 0;
+      font-size: 8pt;
+      color: #C2D0C8;
+      display: flex;
+      align-items: center;
+      gap: 2mm;
+    }
+
+    /* ── PAGE 02: FULL-BLEED BROCHURE ROUTE MAP (pdf-pages.css + MapFloatingOverlays.tsx) ── */
+    .pdf-route__canvas {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      width: 210mm;
+      height: 297mm;
+      background: #FAF8F3;
+    }
+
+    .pdf-route__leaflet {
+      width: 210mm;
+      height: 297mm;
+      background: #FAF8F3 !important;
+    }
+
+    /* Exact Brochure edge-fade veil melting Leaflet cleanly into porcelain paper (z-index 450, over tiles, under markers 500+) */
+    .pdf-route__veil {
+      position: absolute;
+      inset: 0;
+      z-index: 450;
+      pointer-events: none;
+      background:
+        linear-gradient(180deg, #FAF8F3 0%, #FAF8F3 9%, transparent 22%),
+        linear-gradient(0deg, #FAF8F3 0%, #FAF8F3 7%, transparent 20%),
+        linear-gradient(90deg, #FAF8F3 0%, rgba(250, 248, 243, 0.78) 4%, transparent 14%, transparent 86%, rgba(250, 248, 243, 0.78) 96%, #FAF8F3 100%),
+        radial-gradient(ellipse 68% 54% at 50% 50%, transparent 56%, rgba(250, 248, 243, 0.94) 100%);
+    }
+
+    .pdf-route__overlay {
+      position: absolute;
+      inset: 0;
+      z-index: 520;
+      pointer-events: none;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 18mm 14.5mm 16mm;
+    }
+
+    .pdf-route__card {
+      align-self: flex-start;
+      max-width: 96mm;
+      padding: 5.5mm 6.5mm;
+      background: rgba(255, 255, 255, 0.92);
+      border: 0.6pt solid rgba(184, 139, 56, 0.36);
+      border-radius: 2px;
+    }
+
+    .pdf-route__badge-row {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      margin-bottom: 2.2mm;
+    }
+
+    .pdf-route__num-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.4mm 1.8mm;
+      border: 0.6pt solid rgba(184, 139, 56, 0.7);
+      border-radius: 2px;
+      font-size: 7pt;
+      font-weight: 600;
+      color: #6B4B16;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-route__title {
+      margin: 0;
+      font-family: var(--serif-en);
+      font-size: 21pt;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-route__title {
+      font-family: var(--serif-ar);
+      font-size: 20pt;
+      line-height: 1.3;
+    }
+
+    .pdf-route__desc {
+      margin: 2.2mm 0 0;
+      font-size: 8.8pt;
+      line-height: 1.5;
+      color: #33433D;
+    }
+
+    .pdf-route__bottom {
+      text-align: center;
+      padding-top: 6mm;
+      background: linear-gradient(180deg, transparent 0%, rgba(250, 248, 243, 0.94) 36%, #FAF8F3 100%);
+    }
+
+    .pdf-route__hairline {
+      height: 0.6pt;
+      max-width: 145mm;
+      margin: 0 auto 3.5mm;
+      background: linear-gradient(90deg, transparent, rgba(184, 139, 56, 0.55), transparent);
+    }
+
+    .pdf-route__flow {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5mm;
+    }
+
+    .pdf-route__city {
+      font-family: var(--serif-en);
+      font-size: 13.5pt;
+      font-weight: 600;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-route__city {
+      font-family: var(--serif-ar);
+      font-size: 13pt;
+    }
+
+    .pdf-route__arrow {
+      color: #B88B38;
+      font-size: 10pt;
+    }
+
+    .pdf-route__stats {
+      margin: 1.8mm 0 0;
+      font-size: 8.4pt;
+      letter-spacing: 0.08em;
+      color: #4A5A53;
+    }
+
+    /* ── PAGE 03: JOURNEY AT A GLANCE (Exact Brochure PdfGlancePages.tsx) ── */
+    .pdf-glance {
+      padding: 23mm 14.5mm 18mm;
+    }
+
+    .pdf-glance__head {
+      text-align: center;
+      margin-bottom: 8.5mm;
+    }
+
+    .pdf-glance__title {
+      margin: 2.5mm auto 0;
+      max-width: 142mm;
+      font-family: var(--serif-en);
+      font-size: 25pt;
+      font-weight: 600;
+      line-height: 1.1;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-glance__title {
+      font-family: var(--serif-ar);
+      font-size: 24pt;
+      line-height: 1.32;
+    }
+
+    .pdf-glance__facts {
+      display: inline-flex;
+      justify-content: center;
+      margin: 5.5mm 0 0;
+    }
+
+    .pdf-glance__fact {
+      padding-inline: 6.5mm;
+      border-inline-start: 0.6pt solid #CFC09E;
+      text-align: center;
+    }
+
+    .pdf-glance__fact:first-child {
+      border-inline-start: 0;
+    }
+
+    .pdf-glance__fact dt {
+      font-size: 6.6pt;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #6B4B16;
+      margin-bottom: 1mm;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-glance__fact dt {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8pt;
+    }
+
+    .pdf-glance__fact dd {
+      margin: 0;
+      font-size: 9.8pt;
+      font-weight: 600;
+      color: #083225;
+    }
+
+    .pdf-glance__table {
+      width: 100%;
+      border-collapse: collapse;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    .pdf-glance__table th {
+      padding: 0 3mm 3mm 0;
+      text-align: start;
+      font-size: 7pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #083225;
+      border-bottom: 1pt solid #083225;
+      white-space: nowrap;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-glance__table th {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.2pt;
+      padding: 0 0 3mm 3mm;
+    }
+
+    .pdf-glance__table td {
+      padding: 3.4mm 3mm 3.4mm 0;
+      vertical-align: baseline;
+      font-size: 8.8pt;
+      line-height: 1.44;
+      color: #111C18;
+      border-bottom: 0.5pt solid #DFD5BE;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-glance__table td {
+      padding: 3.4mm 0 3.4mm 3mm;
+    }
+
+    .pdf-glance__table th:last-child,
+    .pdf-glance__table td:last-child {
+      padding-inline-end: 0;
+    }
+
+    .pdf-glance__table tbody tr:last-child td {
+      border-bottom: 1pt solid #B88B38;
+    }
+
+    .pdf-glance__num {
+      width: 9mm;
+      font-family: var(--serif-en);
+      font-size: 12pt;
+      font-weight: 600;
+      color: #6B4B16;
+    }
+
+    .pdf-glance__date {
+      width: 17mm;
+      white-space: nowrap;
+      font-size: 8pt;
+      font-weight: 600;
+      color: #083225;
+    }
+
+    .pdf-glance__place {
+      width: 31mm;
+      font-family: var(--serif-en);
+      font-size: 10.5pt;
+      font-weight: 600;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-glance__place {
+      font-family: var(--serif-ar);
+      font-size: 10pt;
+    }
+
+    .pdf-glance__overnight {
+      width: 44mm;
+      font-size: 8.2pt;
+      color: #33433D;
+    }
+
+    /* ── PAGES 04–08: BROCHURE LAYOUT B ITINERARY (2 Days / Page, Consistent Left Photo — NO Zigzag!) ── */
+    .pdf-itin {
+      padding: 18mm 14.5mm 16mm;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+    }
+
+    .pdf-itin__head {
+      display: grid;
+      grid-template-columns: 1.18fr 0.82fr;
+      gap: 7mm;
+      align-items: start;
+      padding-bottom: 5.5mm;
+      margin-bottom: 5.5mm;
+      border-bottom: 0.8pt solid #CFC09E;
+    }
+
+    .pdf-itin__head-intro {
+      margin: 2mm 0 0;
+      font-size: 8.4pt;
+      line-height: 1.48;
+      color: #33433D;
+    }
+
+    .pdf-itin__facts {
+      margin: 0;
+      padding: 0;
+      padding-inline-start: 5.5mm;
+      border-inline-start: 0.6pt solid #CFC09E;
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.8mm;
+    }
+
+    .pdf-itin__facts li {
+      display: grid;
+      grid-template-columns: 3mm minmax(0, 1fr);
+      gap: 1.8mm;
+      align-items: baseline;
+      font-size: 8pt;
+      line-height: 1.38;
+      color: #083225;
+      font-weight: 500;
+    }
+
+    .pdf-itin__facts li svg {
+      color: #B88B38;
+    }
+
+    .pdf-itin__pair {
+      flex: 1 1 auto;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+    }
+
+    .pdf-itin__pair--with-head {
+      justify-content: space-between;
+    }
+
+    /* Exact Brochure Layout B: 40% 3:2 photo inline-start | 60% words inline-end */
+    .pdf-day-b {
+      display: grid;
+      grid-template-columns: 40% minmax(0, 1fr);
+      gap: 6.5mm;
+      align-items: start;
+    }
+
+    .pdf-day-b__photo-wrap {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+      border-radius: 2px;
+      border: 0.4pt solid rgba(184, 139, 56, 0.34);
+      background: #EAE1CE;
+    }
+
+    .pdf-day-b__photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pdf-day-b__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 2.8mm;
+      font-size: 7.2pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-day-b__eyebrow {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.4pt;
+    }
+
+    .pdf-day-b__rule {
+      width: 6mm;
+      height: 0.6pt;
+      background: #CFC09E;
+    }
+
+    .pdf-day-b__date {
+      color: #6B4B16;
+    }
+
+    .pdf-day-b__title {
+      margin: 1.6mm 0 0;
+      font-family: var(--serif-en);
+      font-size: 16pt;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-day-b__title {
+      font-family: var(--serif-ar);
+      font-size: 15.5pt;
+      line-height: 1.32;
+    }
+
+    .pdf-day-b__para {
+      margin: 2.2mm 0 0;
+      font-size: 8.7pt;
+      line-height: 1.5;
+      color: #111C18;
+    }
+
+    .pdf-day-b__ledger {
+      margin-top: 3mm;
+    }
+
+    .pdf-day-b__hl-label {
+      display: flex;
+      align-items: center;
+      gap: 2.5mm;
+      font-size: 6.5pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-day-b__hl-label {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 7.8pt;
+    }
+
+    .pdf-day-b__hl-label::after {
+      content: "";
+      flex: 1;
+      height: 0.5pt;
+      background: rgba(184, 139, 56, 0.55);
+    }
+
+    .pdf-day-b__hl-list {
+      margin: 1.6mm 0 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.2mm 4mm;
+    }
+
+    .pdf-day-b__hl-list li {
+      display: grid;
+      grid-template-columns: 2.8mm minmax(0, 1fr);
+      gap: 1.4mm;
+      align-items: baseline;
+      font-size: 8pt;
+      line-height: 1.38;
+      color: #111C18;
+    }
+
+    .pdf-day-b__hl-list li svg {
+      color: #B88B38;
+    }
+
+    .pdf-day-b__facts {
+      margin: 3mm 0 0;
+      padding: 2.2mm 0 0;
+      border-top: 0.5pt solid #CFC09E;
+      list-style: none;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.2mm 6mm;
+      font-size: 7.8pt;
+      line-height: 1.38;
+    }
+
+    .pdf-day-b__fact-k {
+      font-size: 6.5pt;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #3A4E45;
+      margin-inline-end: 1.5mm;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-day-b__fact-k {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 7.6pt;
+    }
+
+    .pdf-day-b__fact-v {
+      color: #083225;
+      font-weight: 500;
+    }
+
+    /* Exact Brochure ItineraryVien: one plain gold hairline separating the two days on a B page */
+    .pdf-vien {
+      border: 0;
+      height: 0.6pt;
+      background: #CFC09E;
+      margin: 4mm 0;
+      width: 100%;
+    }
+
+    /* ── PAGE 09: SELECTED HOTELS & VILLAS (1 Cohesive Page: Emerald Band + 4 Side-by-Side Rows) ── */
+    .pdf-stays__band {
+      background: #041E16;
+      color: #FBF8F1;
+      padding: 17.5mm 14.5mm 7.5mm;
+    }
+
+    .pdf-stays__intro {
+      margin: 2mm 0 0;
+      max-width: 145mm;
+      font-size: 8.8pt;
+      line-height: 1.46;
+      color: #E0E8E3;
+    }
+
+    .pdf-stays__list {
+      padding: 2mm 14.5mm 14mm;
+    }
+
+    .pdf-stay {
+      display: grid;
+      grid-template-columns: 74mm minmax(0, 1fr);
+      gap: 6.5mm;
+      align-items: center;
+      padding: 5.2mm 0;
+      border-bottom: 0.6pt solid #CFC09E;
+    }
+
+    .pdf-stay:last-child {
+      border-bottom: 0;
+    }
+
+    .pdf-stay__ord {
+      font-family: var(--serif-en);
+      font-size: 12.5pt;
+      font-weight: 600;
+      color: #6B4B16;
+      display: block;
+      line-height: 1;
+    }
+
+    .pdf-stay__city {
+      display: block;
+      margin-top: 1.2mm;
+      font-size: 6.8pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6B4B16;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-stay__city {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8pt;
+    }
+
+    .pdf-stay__name {
+      margin: 1mm 0 0;
+      font-family: var(--serif-en);
+      font-size: 14pt;
+      font-weight: 600;
+      line-height: 1.15;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-stay__name {
+      font-family: var(--serif-ar);
+      font-size: 13.5pt;
+    }
+
+    .pdf-stay__room {
+      margin: 0.8mm 0 0;
+      font-size: 8.2pt;
+      font-weight: 600;
+      color: #33433D;
+    }
+
+    .pdf-stay__intro {
+      margin: 1.6mm 0 0;
+      font-size: 8pt;
+      line-height: 1.44;
+      color: #111C18;
+    }
+
+    .pdf-stay__when {
+      margin-top: 2mm;
+      font-size: 7.8pt;
+      color: #083225;
+      font-weight: 600;
+      display: flex;
+      gap: 3mm;
+    }
+
+    .pdf-stay__nights {
+      color: #4A5A53;
+      font-weight: 500;
+    }
+
+    .pdf-stay__photos {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 2.8mm;
+    }
+
+    .pdf-stay__pane {
+      position: relative;
+      height: 39mm;
+      overflow: hidden;
+      border-radius: 2px;
+      border: 0.4pt solid rgba(184, 139, 56, 0.32);
+    }
+
+    .pdf-stay__pane img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pdf-stay__illus {
+      position: absolute;
+      inset-block-end: 1.6mm;
+      inset-inline-end: 1.6mm;
+      background: rgba(4, 30, 22, 0.88);
+      color: #FBF8F1;
+      font-size: 6pt;
+      padding: 0.6mm 1.6mm;
+      border-radius: 2px;
+    }
+
+    /* ── PAGE 10: DEDICATED FULL-BLEED EMERALD INVESTMENT PAGE (Exact Brochure PdfInvestment.tsx) ── */
+    .pdf-invest {
+      padding: 25mm 18mm 20mm;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-invest__intro {
+      margin: 3.5mm 0 0;
+      max-width: 132mm;
+      font-size: 10pt;
+      line-height: 1.56;
+      color: #E0E8E3;
+    }
+
+    .pdf-invest__vien {
+      border: 0;
+      height: 0.6pt;
+      background: rgba(230, 206, 151, 0.38);
+      margin: 7mm 0 11mm;
+      width: 100%;
+    }
+
+    .pdf-invest__card {
+      position: relative;
+      background: #FFFFFF;
+      color: #111C18;
+      padding: 12mm 12mm 13mm;
+      border-radius: 2px;
+    }
+
+    .pdf-invest__frame {
+      position: absolute;
+      inset: 3.2mm;
+      border: 0.6pt solid rgba(184, 139, 56, 0.45);
+      pointer-events: none;
+    }
+
+    .pdf-invest__seal {
+      position: absolute;
+      inset-inline-end: 9mm;
+      inset-block-end: -10.5mm;
+      width: 24mm;
+      height: 24mm;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 1.5px;
+      z-index: 4;
+    }
+
+    .pdf-invest__card .pdf-kicker {
+      color: #6B4B16 !important;
+    }
+
+    .pdf-route__canvas .display-route-map-ref-city {
+      white-space: nowrap;
+    }
+
+    .pdf-invest__card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-bottom: 4.5mm;
+      border-bottom: 0.6pt solid #CFC09E;
+    }
+
+    .pdf-invest__table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 3mm;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-invest__table th,
+    .pdf-invest__table td {
+      padding: 4.5mm 0;
+      text-align: start;
+      border-bottom: 0.5pt solid #DFD5BE;
+      font-size: 10.5pt;
+    }
+
+    .pdf-invest__table thead th {
+      font-size: 7.2pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #4A5A53;
+      padding: 2mm 0 3.5mm;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-invest__table thead th {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.4pt;
+    }
+
+    .pdf-invest__table .is-num {
+      text-align: end;
+      white-space: nowrap;
+    }
+
+    .pdf-invest__table .is-unit {
+      color: #6B4B16;
+      font-weight: 600;
+    }
+
+    .pdf-invest__table .is-sub {
+      color: #083225;
+      font-weight: 600;
+    }
+
+    .pdf-invest__total-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding: 6.5mm 0 5.5mm;
+      border-top: 1.2pt solid #083225;
+      border-bottom: 0.6pt solid #CFC09E;
+      margin-top: -0.5pt;
+    }
+
+    .pdf-invest__total-lbl {
+      display: block;
+      font-size: 7.4pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-invest__total-lbl {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 9pt;
+    }
+
+    .pdf-invest__total-sub {
+      display: block;
+      font-size: 8.6pt;
+      color: #4A5A53;
+      margin-top: 0.8mm;
+    }
+
+    .pdf-invest__total-val {
+      margin: 0;
+      font-family: var(--serif-en);
+      font-size: 25pt;
+      font-weight: 600;
+      color: #083225;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .pdf-invest__pay {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8mm;
+      padding-top: 5.5mm;
+    }
+
+    .pdf-invest__pay-k {
+      display: block;
+      font-size: 7pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6B4B16;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-invest__pay-k {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.4pt;
+    }
+
+    .pdf-invest__pay-v {
+      display: block;
+      margin-top: 1.2mm;
+      font-family: var(--serif-en);
+      font-size: 15.5pt;
+      font-weight: 600;
+      color: #083225;
+    }
+
+    .pdf-invest__pay-s {
+      display: block;
+      margin-top: 0.6mm;
+      font-size: 8.4pt;
+      color: #4A5A53;
+    }
+
+    /* ── PAGE 11: CONDITIONAL SIDE TOUCH STATIC APPENDIX (Exact Brochure PdfSideTouchAppendixPages.tsx) ── */
+    .pdf-appendix {
+      padding: 21mm 14.5mm 17mm;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .pdf-appendix__head {
+      padding-bottom: 5.5mm;
+      border-bottom: 1pt solid #083225;
+    }
+
+    .pdf-appendix__summary {
+      margin: 2.5mm 0 0;
+      max-width: 150mm;
+      font-size: 9.4pt;
+      line-height: 1.5;
+      color: #111C18;
+    }
+
+    .pdf-appendix__note {
+      margin: 2mm 0 0;
+      font-size: 8.4pt;
+      color: #6B4B16;
+      font-weight: 500;
+    }
+
+    .pdf-appendix__rows {
+      margin-top: 4mm;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 5.5mm 9mm;
+      flex: 1 1 auto;
+      align-content: start;
+    }
+
+    .pdf-st-row {
+      padding-bottom: 4.5mm;
+      border-bottom: 0.5pt solid #CFC09E;
+    }
+
+    .pdf-st-row__head {
+      display: flex;
+      align-items: baseline;
+      gap: 2.5mm;
+      margin-bottom: 1.8mm;
+    }
+
+    .pdf-st-row__num {
+      font-family: var(--serif-en);
+      font-size: 11.5pt;
+      font-weight: 600;
+      color: #6B4B16;
+    }
+
+    .pdf-st-row__loc {
+      font-size: 7.2pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-st-row__loc {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.4pt;
+    }
+
+    .pdf-st-row__from {
+      font-size: 8.2pt;
+      color: #4A5A53;
+      margin-bottom: 2mm;
+    }
+
+    .pdf-st-row__from em {
+      font-style: italic;
+      color: #33433D;
+    }
+
+    .pdf-st-row__rail {
+      border-inline-start: 2pt solid #083225;
+      padding-inline-start: 3.5mm;
+    }
+
+    .pdf-st-row__to {
+      font-size: 9.4pt;
+      font-weight: 600;
+      color: #083225;
+      line-height: 1.4;
+    }
+
+    .pdf-appendix__foot {
+      margin-top: auto;
+      padding: 5.5mm 6.5mm;
+      background: #041E16;
+      color: #FBF8F1;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8mm;
+    }
+
+    .pdf-appendix__unchanged {
+      max-width: 105mm;
+      font-size: 8.4pt;
+      line-height: 1.46;
+      color: #E0E8E3;
+    }
+
+    .pdf-appendix__unchanged strong {
+      display: block;
+      font-size: 7pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E6CE97;
+      margin-bottom: 1mm;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-appendix__unchanged strong {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8.2pt;
+    }
+
+    .pdf-appendix__price {
+      text-align: end;
+      flex: none;
+    }
+
+    .pdf-appendix__price-k {
+      display: block;
+      font-size: 6.8pt;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E6CE97;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-appendix__price-k {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8pt;
+    }
+
+    .pdf-appendix__price-v {
+      display: block;
+      margin-top: 1mm;
+      font-family: var(--serif-en);
+      font-size: 18pt;
+      font-weight: 600;
+      color: #FBF8F1;
+    }
+
+    .pdf-appendix__price-sub {
+      display: block;
+      margin-top: 0.8mm;
+      font-size: 8pt;
+      color: #C2D0C8;
+    }
+
+    /* ── PAGE 12: INCLUDED / QUOTED SEPARATELY + BOOKING & CANCELLATION TERMS (Exact Brochure PdfSharedPage) ── */
+    .pdf-details {
+      padding: 21mm 14.5mm 18mm;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .pdf-details__cols {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9mm;
+      margin-top: 5mm;
+    }
+
+    .pdf-ledger-col {
+      border-top: 1.2pt solid #083225;
+      padding-top: 3.5mm;
+    }
+
+    .pdf-ledger-col--muted {
+      border-top-color: #B88B38;
+    }
+
+    .pdf-ledger-col h3 {
+      margin: 0 0 2.5mm;
+      font-family: var(--serif-en);
+      font-size: 14.5pt;
+      font-weight: 600;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-ledger-col h3 {
+      font-family: var(--serif-ar);
+      font-size: 14pt;
+    }
+
+    .pdf-ledger-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+    }
+
+    .pdf-ledger-list li {
+      display: grid;
+      grid-template-columns: 4mm minmax(0, 1fr);
+      gap: 2mm;
+      padding: 2.8mm 0;
+      border-top: 0.5pt solid #DFD5BE;
+      font-size: 8.8pt;
+      line-height: 1.48;
+      color: #111C18;
+    }
+
+    .pdf-ledger-col--muted .pdf-ledger-list li {
+      color: #33433D;
+    }
+
+    .pdf-details__terms {
+      padding-top: 9mm;
+      border-top: 0.6pt solid #CFC09E;
+    }
+
+    .pdf-terms-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 9mm;
+      margin-top: 5mm;
+      align-items: start;
+    }
+
+    .pdf-cancel-tbl {
+      width: 100%;
+      border-collapse: collapse;
+      border-top: 1.2pt solid #083225;
+    }
+
+    .pdf-cancel-tbl th,
+    .pdf-cancel-tbl td {
+      padding: 3.3mm 0;
+      font-size: 8.8pt;
+      border-bottom: 0.5pt solid #DFD5BE;
+      text-align: start;
+    }
+
+    .pdf-cancel-tbl th {
+      font-weight: 500;
+      color: #111C18;
+    }
+
+    .pdf-cancel-tbl td {
+      text-align: end;
+      font-weight: 600;
+      color: #083225;
+      white-space: nowrap;
+      padding-inline-start: 4mm;
+    }
+
+    .pdf-terms-notes {
+      border-top: 1.2pt solid #B88B38;
+    }
+
+    .pdf-terms-note {
+      padding: 2.8mm 0;
+      border-bottom: 0.5pt solid #DFD5BE;
+    }
+
+    .pdf-terms-note__k {
+      display: block;
+      font-size: 6.8pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #6B4B16;
+      margin-bottom: 0.8mm;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-terms-note__k {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8pt;
+    }
+
+    .pdf-terms-note__t {
+      margin: 0;
+      font-size: 8.5pt;
+      line-height: 1.46;
+      color: #33433D;
+    }
+
+    /* ── PAGE 13: DIRECT ADVISOR CLOSING + FULL-BLEED EMERALD FOOTER BAND (Exact Brochure PdfDesigner) ── */
+    .pdf-closing__body {
+      position: absolute;
+      inset-block-start: 56mm;
+      inset-inline: 15mm;
+      display: grid;
+      grid-template-columns: 62mm minmax(0, 1fr);
+      gap: 11mm;
+      align-items: center;
+    }
+
+    .pdf-closing__person {
+      padding-inline-end: 7mm;
+      border-inline-end: 0.6pt solid #CFC09E;
+    }
+
+    .pdf-closing__portrait {
+      width: 44mm;
+      height: 55mm;
+      object-fit: cover;
+      border-radius: 22mm 22mm 0 0;
+      border: 0.6pt solid rgba(184, 139, 56, 0.45);
+      display: block;
+    }
+
+    .pdf-closing__name {
+      margin: 4.5mm 0 0;
+      font-family: var(--serif-en);
+      font-size: 17pt;
+      font-weight: 600;
+      color: #083225;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-closing__name {
+      font-family: var(--serif-ar);
+    }
+
+    .pdf-closing__role {
+      margin: 1.2mm 0 0;
+      font-size: 8.2pt;
+      font-weight: 600;
+      color: #6B4B16;
+    }
+
+    .pdf-closing__note {
+      margin: 2.5mm 0 0;
+      font-size: 8.6pt;
+      line-height: 1.52;
+      color: #33433D;
+    }
+
+    .pdf-closing__pitch-sub {
+      margin: 3.5mm 0 0;
+      font-size: 9.6pt;
+      line-height: 1.58;
+      color: #111C18;
+    }
+
+    .pdf-closing__meta {
+      position: relative;
+      margin-top: 7mm;
+      padding: 6.5mm 7.5mm;
+      background: #041E16;
+      color: #FBF8F1;
+      border-radius: 2px;
+    }
+
+    .pdf-closing__meta-row {
+      padding: 2.6mm 0;
+      border-bottom: 0.5pt solid rgba(230, 206, 151, 0.22);
+    }
+
+    .pdf-closing__meta-row:first-of-type {
+      padding-inline-end: 20mm;
+    }
+
+    .pdf-closing__meta-row:last-of-type {
+      border-bottom: 0;
+      padding-bottom: 0;
+    }
+
+    .pdf-closing__meta-k {
+      display: block;
+      font-size: 6.6pt;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #E6CE97;
+      margin-bottom: 0.8mm;
+    }
+
+    .pdf-folio[lang="ar"] .pdf-closing__meta-k {
+      letter-spacing: 0;
+      text-transform: none;
+      font-size: 8pt;
+    }
+
+    .pdf-closing__meta-v {
+      display: block;
+      font-size: 10pt;
+      font-weight: 500;
+      color: #FBF8F1;
+    }
+
+    .pdf-closing__seal {
+      position: absolute;
+      inset-inline-end: 6mm;
+      inset-block-start: 5.5mm;
+      width: 17mm;
+      height: 17mm;
+      border-radius: 50%;
+      background: #FFFFFF;
+      padding: 1px;
+    }
+
+    .pdf-closing__footer {
+      position: absolute;
+      inset-inline: 0;
+      inset-block-end: 0;
+      height: 46mm;
+      background: #041E16;
+      color: #FBF8F1;
+      padding: 9mm 14.5mm 14mm;
+      display: grid;
+      grid-template-columns: 54mm minmax(0, 1fr);
+      gap: 9mm;
+      align-items: center;
+    }
+
+    .pdf-closing__footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 3mm;
+    }
+
+    .pdf-closing__footer-brand img {
+      height: 10mm;
+      width: auto;
+    }
+
+    .pdf-closing__footer-text {
+      font-size: 8.2pt;
+      line-height: 1.54;
+      color: #C2D0C8;
+      margin: 0;
+    }
+
     @page {
       size: A4 portrait;
       margin: 0;
@@ -5191,21 +6789,8 @@
       .studio-bar,
       .xray-banner,
       .restore-studio-btn,
-      .cover-nav__links,
-      .cover-nav__actions,
-      .cover-links,
-      .host-direct-link,
-      .voice-fab,
-      .map-replay-btn,
-      .fora-ribbon,
-      .fora-stage,
-      .bro-st-layer,
-      .bro-st-tuck-ghost,
-      .bro-st-inline-trigger,
-      .bro-st-swapped-banner,
-      .bro-invest__confirm,
-      .composer-grid,
-      .dialog-backdrop {
+      .stage,
+      .concierge-dialog-backdrop {
         display: none !important;
       }
 
@@ -5216,961 +6801,22 @@
         min-width: 210mm !important;
         margin: 0 !important;
         padding: 0 !important;
-        background: #FAF6EE !important;
+        background: #FAF8F3 !important;
+        overflow: visible !important;
         -webkit-print-color-adjust: exact !important;
         print-color-adjust: exact !important;
       }
 
-      .proposal-viewport {
+      .pdf-folio {
+        position: static !important;
+        inset: auto !important;
         width: 210mm !important;
-        max-width: 210mm !important;
-        min-width: 210mm !important;
-        margin: 0 !important;
-        padding: 0 !important;
-        box-shadow: none !important;
-        background: #FAF6EE !important;
-        container-type: normal !important;
-      }
-
-      /* Kill all scroll-triggered opacity / parallax / clip traps so every word prints crisp 100% */
-      .js-motion [data-reveal],
-      .hero-anim,
-      .fora-chapter,
-      .fora-chapter__watermark,
-      .fora-chapter__head,
-      .fora-chapter__inner,
-      .fora-beat,
-      .fora-chapter__meta,
-      .bro-day__paragraph,
-      .bro-day__paragraph:nth-child(1),
-      .bro-day__paragraph:nth-child(2),
-      .bro-day__ledger,
-      .bro-day__facts {
+        height: auto !important;
+        overflow: visible !important;
         opacity: 1 !important;
-        transform: none !important;
-        clip-path: none !important;
-        animation: none !important;
-        transition: none !important;
-        --p: 0 !important;
-        --focus: 1 !important;
-      }
-
-      .wrap {
-        width: 100% !important;
-        max-width: none !important;
-        padding-inline: 15mm !important;
-        margin: 0 !important;
-      }
-
-      /* ── PAGE 1: FULL-BLEED LUXURY COVER + MS. SAFA HOST COLOPHON (Exact 297mm Sheet) ── */
-      .topbar {
-        height: 9mm !important;
-        padding: 0 15mm !important;
-        background: #041B14 !important;
-        display: flex !important;
-        align-items: center !important;
-      }
-
-      .topbar__inner {
-        width: 100% !important;
-        max-width: none !important;
-        padding: 0 !important;
-        font-size: 7.5pt !important;
-      }
-
-      #cover.band--cover {
-        position: relative !important;
-        height: 233mm !important;
-        min-height: 233mm !important;
-        max-height: 233mm !important;
-        padding: 0 !important;
-        overflow: hidden !important;
-        display: flex !important;
-        flex-direction: column !important;
-        background: #062A20 !important;
-      }
-
-      #cover .wrap {
-        height: 100% !important;
-        display: flex !important;
-        flex-direction: column !important;
-        justify-content: space-between !important;
-        padding-block: 11mm 16mm !important;
-      }
-
-      #cover .bro-hero__bg {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-        object-position: 52% 48% !important;
-      }
-
-      #cover .bro-hero__veil {
-        background: linear-gradient(
-          98deg,
-          rgba(6, 42, 32, 0.90) 0%,
-          rgba(6, 42, 32, 0.72) 48%,
-          rgba(6, 42, 32, 0.24) 100%
-        ),
-        linear-gradient(
-          180deg,
-          rgba(6, 42, 32, 0.48) 0%,
-          transparent 28%,
-          rgba(6, 42, 32, 0.35) 75%,
-          rgba(6, 42, 32, 0.85) 100%
-        ) !important;
-      }
-
-      .proposal-viewport[dir="rtl"] #cover .bro-hero__veil {
-        background: linear-gradient(
-          262deg,
-          rgba(6, 42, 32, 0.90) 0%,
-          rgba(6, 42, 32, 0.72) 48%,
-          rgba(6, 42, 32, 0.24) 100%
-        ),
-        linear-gradient(
-          180deg,
-          rgba(6, 42, 32, 0.48) 0%,
-          transparent 28%,
-          rgba(6, 42, 32, 0.35) 75%,
-          rgba(6, 42, 32, 0.85) 100%
-        ) !important;
-      }
-
-      #cover .cover-nav {
-        padding: 0 0 5mm !important;
-        margin: 0 !important;
-        border-bottom: 1px solid rgba(227, 203, 148, 0.28) !important;
-      }
-
-      #cover .bro-hero__content {
-        margin-top: auto !important;
-        max-width: 132mm !important;
-        padding: 0 !important;
-      }
-
-      #cover .cover-title {
-        font-size: 38pt !important;
-        line-height: 1.06 !important;
-        margin-bottom: 4.5mm !important;
-      }
-
-      .proposal-viewport[lang="ar"] #cover .cover-title {
-        font-size: 34pt !important;
-        line-height: 1.28 !important;
-      }
-
-      #cover .bro-hero__dedication {
-        font-size: 9pt !important;
-        margin-bottom: 5mm !important;
-      }
-
-      #cover .cover-lede {
-        font-size: 11.5pt !important;
-        line-height: 1.62 !important;
-        max-width: 118mm !important;
-        margin-bottom: 9mm !important;
-      }
-
-      #cover .bro-hero__facts-block {
-        padding-top: 6mm !important;
-        border-top: 1px solid rgba(227, 203, 148, 0.34) !important;
-        margin-bottom: 7mm !important;
-      }
-
-      #cover .cover-route-chain {
-        font-size: 9.5pt !important;
-        margin-bottom: 4.5mm !important;
-      }
-
-      #cover .bro-hero-facts {
-        display: flex !important;
-        flex-direction: row !important;
-        gap: 0 !important;
-      }
-
-      #cover .bro-hero-facts__cell {
-        flex: 0 1 auto !important;
-        padding: 0 8mm !important;
-        border-top: 0 !important;
-        border-inline-start: 1px solid rgba(227, 203, 148, 0.3) !important;
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 1.5mm !important;
-      }
-
-      #cover .bro-hero-facts__cell:first-child {
-        padding-inline-start: 0 !important;
-        border-inline-start: 0 !important;
-      }
-
-      #cover .cover-trust {
-        margin-top: 0 !important;
-        font-size: 8.5pt !important;
-        color: #DCE5DF !important;
-      }
-
-      /* Pure vector gold on dark headlines in print (avoids Chromium background-clip:text italic edge sliver!) */
-      .is-dark .accent-phrase {
-        background: none !important;
-        -webkit-background-clip: border-box !important;
-        background-clip: border-box !important;
-        color: #E3CB94 !important;
-      }
-
-      /* Ms. Safa Host Strip cleanly completing bottom 51mm of Page 1 (9+233+51 = 293mm < 297mm -> ZERO blank Page 2!) */
-      #letter.band--host {
-        height: 51mm !important;
-        padding: 0 !important;
-        background: #FAF6EE !important;
-        border-block-end: 0 !important;
-        border-bottom: 0 !important;
-        display: flex !important;
-        align-items: center !important;
-      }
-
-      #letter .letter-grid {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        padding-block: 0 !important;
-      }
-
-      #letter .host-column {
-        display: flex !important;
-        align-items: center !important;
-        gap: 6mm !important;
-        max-width: 175mm !important;
-      }
-
-      #letter .host-column__portrait {
-        width: 24mm !important;
-        height: 31mm !important;
-        flex: none !important;
-      }
-
-      #letter .host-column__name {
-        font-size: 15pt !important;
-        margin-bottom: 1mm !important;
-      }
-
-      #letter .host-column__title {
-        font-size: 8.5pt !important;
-        margin-bottom: 2mm !important;
-      }
-
-      #letter .host-column__note {
-        font-size: 9.2pt !important;
-        line-height: 1.48 !important;
-      }
-
-      /* ── PAGE 2: ROUTE MAP ACROSS VIETNAM + FULL 2x2 TIMELINE (ZERO CLIPPING!) ── */
-      #route-map.bro-route {
-        break-before: page !important;
-        page-break-before: always !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        height: 297mm !important;
-        max-height: 297mm !important;
-        padding: 13mm 0 11mm !important;
-        background: #FAF6EE !important;
-        overflow: hidden !important;
-      }
-
-      #route-map .wrap {
-        height: 100% !important;
-        display: flex !important;
-        flex-direction: column !important;
-      }
-
-      #route-map .route-header {
-        display: grid !important;
-        grid-template-columns: 1.05fr 0.95fr !important;
-        gap: 8mm !important;
-        align-items: end !important;
-        margin-bottom: 5mm !important;
-      }
-
-      #route-map .section-title {
-        font-size: 24pt !important;
-        line-height: 1.08 !important;
-      }
-
-      #route-map .route-header__intro {
-        font-size: 9.2pt !important;
-        line-height: 1.5 !important;
-      }
-
-      #route-map .display-route-map {
-        flex: 1 1 auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-      }
-
-      #route-map .display-route-map__screen {
-        flex: 1 1 auto !important;
-        display: flex !important;
-        flex-direction: column !important;
-        height: auto !important;
-        gap: 5mm !important;
-      }
-
-      #route-map .display-route-map__screen-map {
-        flex: none !important;
-        width: 100% !important;
-        max-width: none !important;
-        height: 146mm !important;
-        min-height: 146mm !important;
-        max-height: 146mm !important;
-        aspect-ratio: auto !important;
-      }
-
-      #route-map .display-route-map__canvas {
-        height: 146mm !important;
-      }
-
-      #route-map .display-route-map__screen-timeline {
-        flex: 1 1 auto !important;
-        width: 100% !important;
-        height: auto !important;
-        padding: 2mm 0 0 !important;
-        overflow: visible !important;
-      }
-
-      /* 2x2 Architectural Grid so ALL 4 stops (Hanoi, Ha Long, Da Nang & Hoi An, Phu Quoc) print 100% complete! */
-      #route-map .display-route-map__timeline {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 5.5mm 9mm !important;
-        width: 100% !important;
-        min-width: 0 !important;
-        padding: 0 !important;
-      }
-
-      #route-map .display-route-map__timeline-item {
-        width: auto !important;
-        margin: 0 !important;
-        padding: 3.5mm 0 0 !important;
-        border-inline-start: 0 !important;
-        border-block-start: 1px solid rgba(198, 161, 91, 0.55) !important;
-        break-inside: avoid !important;
-      }
-
-      #route-map .display-route-map__timeline-item:last-child {
-        border-block-start: 1px solid rgba(198, 161, 91, 0.55) !important;
-      }
-
-      #route-map .display-route-map__timeline-item::before {
-        width: 8px !important;
-        height: 8px !important;
-        inset-block-start: -4.5px !important;
-        inset-inline-start: 0 !important;
-      }
-
-      #route-map .display-route-map__timeline-duration {
-        font-size: 7.2pt !important;
-      }
-
-      #route-map .display-route-map__timeline-title {
-        font-size: 13pt !important;
-        margin-top: 0.6mm !important;
-      }
-
-      #route-map .display-route-map__timeline-hotel {
-        font-size: 8.2pt !important;
-        margin-bottom: 1.8mm !important;
-      }
-
-      #route-map .display-route-map__timeline-brief {
-        gap: 1mm !important;
-      }
-
-      #route-map .display-route-map__timeline-brief-day {
-        font-size: 8pt !important;
-        line-height: 1.38 !important;
-      }
-
-      /* ── PAGES 3–7: ITINERARY OPENER + 2-COLUMN MAGAZINE DAY SPREADS (2 DAYS PER PAGE!) ── */
-      #day-by-day.band--fora {
-        break-before: page !important;
-        page-break-before: always !important;
-        padding: 0 !important;
-        background: #FAF6EE !important;
-      }
-
-      #day-by-day .bro-itin__opener {
-        min-block-size: 0 !important;
-        height: 72mm !important;
-        overflow: hidden !important;
-        break-inside: avoid !important;
-      }
-
-      #day-by-day .bro-itin__opener-image {
-        position: absolute !important;
-        inset: 0 !important;
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-      }
-
-      #day-by-day .bro-itin__head {
-        display: grid !important;
-        grid-template-columns: 1.15fr 0.85fr !important;
-        gap: 9mm !important;
-        align-items: end !important;
-        height: 100% !important;
-        padding-block: 8mm 7.5mm !important;
-      }
-
-      #day-by-day .bro-itin__head .section-title {
-        font-size: 24pt !important;
-        line-height: 1.06 !important;
-      }
-
-      #day-by-day .bro-itin__opener-veil {
-        background: linear-gradient(
-          0deg,
-          rgba(6, 42, 32, 0.98) 0%,
-          rgba(6, 42, 32, 0.86) 52%,
-          rgba(6, 42, 32, 0.34) 100%
-        ) !important;
-      }
-
-      #day-by-day .bro-itin__intro {
-        font-size: 8.8pt !important;
-        line-height: 1.44 !important;
-        margin-top: 1.8mm !important;
-        color: #EDEAE0 !important;
-      }
-
-      #day-by-day .bro-itin__facts {
-        border-block-start: 0 !important;
-        padding-block-start: 0 !important;
-        border-inline-start: 1px solid rgba(227, 203, 148, 0.35) !important;
-        padding-inline-start: 7mm !important;
-        gap: 2mm !important;
-      }
-
-      #day-by-day .bro-itin__facts-kicker {
-        font-size: 6.8pt !important;
-        margin-bottom: 0.8mm !important;
-      }
-
-      #day-by-day .bro-itin__fact-item {
-        font-size: 8.6pt !important;
-        line-height: 1.32 !important;
-      }
-
-      .fora-theater {
+        pointer-events: auto !important;
+        z-index: auto !important;
         display: block !important;
-        background: #FAF6EE !important;
-      }
-
-      .fora-chapters {
-        display: block !important;
-        padding: 3mm 15mm 6mm !important;
-        background: #FAF6EE !important;
-      }
-
-      .fora-chapter {
-        display: block !important;
-        min-block-size: 0 !important;
-        padding: 5.8mm 0 !important;
-        margin: 0 !important;
-        border-block-end: 1px solid rgba(198, 161, 91, 0.34) !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        overflow: visible !important;
-        background: transparent !important;
-      }
-
-      /* Clean pagination rhythm: Opener + Days 1-2 on P3, then 2 days per A4 page (3-4, 5-6, 7-8, 9-10) */
-      .fora-chapter[data-fora-day="2"],
-      .fora-chapter[data-fora-day="4"],
-      .fora-chapter[data-fora-day="6"],
-      .fora-chapter[data-fora-day="8"] {
-        break-before: page !important;
-        page-break-before: always !important;
-        padding-top: 13mm !important;
-      }
-
-      .fora-chapter[data-fora-day="1"],
-      .fora-chapter[data-fora-day="3"],
-      .fora-chapter[data-fora-day="5"],
-      .fora-chapter[data-fora-day="7"],
-      .fora-chapter[data-fora-day="9"] {
-        border-block-end: 0 !important;
-      }
-
-      .fora-chapter::before,
-      .fora-chapter__watermark {
-        display: none !important;
-      }
-
-      /* Side-by-side 2-column magazine spread: Tall Editorial Photo Left | Crisp Copy Right */
-      .fora-chapter__inner {
-        display: grid !important;
-        grid-template-columns: 62mm minmax(0, 1fr) !important;
-        grid-template-rows: auto auto auto 1fr !important;
-        column-gap: 7.5mm !important;
-        row-gap: 2.2mm !important;
-        max-inline-size: none !important;
-        align-items: start !important;
-      }
-
-      .fora-chapter__print-img {
-        display: block !important;
-        grid-column: 1 !important;
-        grid-row: 1 / span 4 !important;
-        width: 100% !important;
-        height: 70mm !important;
-        max-block-size: 70mm !important;
-        object-fit: cover !important;
-        border-radius: 3px !important;
-        margin: 0 !important;
-        border: 0.4pt solid rgba(198, 161, 91, 0.35) !important;
-      }
-
-      .fora-chapter__head,
-      .fora-chapter__story,
-      .bro-day__ledger,
-      .bro-day__facts {
-        grid-column: 2 !important;
-      }
-
-      .fora-chapter__head {
-        gap: 1.5mm !important;
-      }
-
-      .fora-chapter__badge {
-        font-size: 7pt !important;
-        padding: 0 !important;
-      }
-
-      .fora-chapter__date {
-        font-size: 7.3pt !important;
-      }
-
-      .fora-chapter__title {
-        font-size: 15.5pt !important;
-        line-height: 1.14 !important;
-        color: #0B3D2E !important;
-      }
-
-      .fora-chapter__story {
-        gap: 1.8mm !important;
-      }
-
-      .bro-day__paragraph {
-        font-size: 8.6pt !important;
-        line-height: 1.48 !important;
-        color: #182620 !important;
-      }
-
-      .bro-day__ledger {
-        margin-block-start: 0.8mm !important;
-      }
-
-      .bro-day__highlights-label {
-        font-size: 6.5pt !important;
-      }
-
-      .bro-day__highlights {
-        padding: 1.6mm 0 0 !important;
-        gap: 1mm !important;
-      }
-
-      .bro-day__highlight {
-        font-size: 8.1pt !important;
-        line-height: 1.36 !important;
-        color: #182620 !important;
-      }
-
-      .bro-day__facts {
-        margin-top: 1.2mm !important;
-        padding-top: 2mm !important;
-        gap: 1.2mm 5.5mm !important;
-        border-block-start: 1px solid rgba(198, 161, 91, 0.35) !important;
-      }
-
-      .bro-day__fact {
-        font-size: 7.8pt !important;
-        line-height: 1.35 !important;
-      }
-
-      .bro-day__fact-label {
-        font-size: 6.6pt !important;
-      }
-
-      .bro-day__fact-value {
-        color: #0B3D2E !important;
-      }
-
-      /* ── PAGE 8: WHERE YOUR FAMILY WILL REST (All 4 Stays Side-by-Side on 1 Rich A4 Sheet!) ── */
-      #stays.bro-stays {
-        break-before: page !important;
-        page-break-before: always !important;
-        background: #FAF6EE !important;
-      }
-
-      #stays .bro-stays__band {
-        padding: 10.5mm 0 8.5mm !important;
-        background: #062A20 !important;
-        break-inside: avoid !important;
-      }
-
-      #stays .bro-stays__band .section-title {
-        font-size: 24pt !important;
-        line-height: 1.08 !important;
-      }
-
-      #stays .bro-stays__intro {
-        font-size: 9pt !important;
-        line-height: 1.46 !important;
-        margin-top: 2mm !important;
-      }
-
-      #stays .bro-stays__body {
-        padding: 2.5mm 0 8mm !important;
-        background: #FAF6EE !important;
-      }
-
-      #stays .bro-stay {
-        display: grid !important;
-        grid-template-columns: 74mm minmax(0, 1fr) !important;
-        grid-template-areas: "words photos" !important;
-        gap: 6.5mm !important;
-        align-items: center !important;
-        padding: 5.2mm 0 !important;
-        border-bottom: 1px solid rgba(198, 161, 91, 0.34) !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      #stays .bro-stay:last-child {
-        border-bottom: 0 !important;
-      }
-
-      #stays .bro-stay__words {
-        grid-area: words !important;
-      }
-
-      #stays .bro-stay__ordinal {
-        font-size: 13pt !important;
-      }
-
-      #stays .bro-stay__city {
-        font-size: 7pt !important;
-        margin-top: 1mm !important;
-      }
-
-      #stays .bro-stay__name {
-        font-size: 14.5pt !important;
-        line-height: 1.15 !important;
-        margin-top: 1mm !important;
-      }
-
-      #stays .bro-stay__room {
-        font-size: 8.4pt !important;
-        margin-top: 1mm !important;
-      }
-
-      #stays .bro-stay__intro {
-        font-size: 8.3pt !important;
-        line-height: 1.45 !important;
-        margin-top: 2mm !important;
-      }
-
-      #stays .bro-stay__when {
-        margin-top: 2.5mm !important;
-        font-size: 8pt !important;
-      }
-
-      #stays .bro-stay__photos {
-        grid-area: photos !important;
-        gap: 3mm !important;
-      }
-
-      #stays .bro-stay__photos.is-pair {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 3mm !important;
-      }
-
-      #stays .bro-stay__pane {
-        height: 38mm !important;
-        block-size: 38mm !important;
-        aspect-ratio: auto !important;
-        border-radius: 3px !important;
-        overflow: hidden !important;
-      }
-
-      #stays .bro-stay__photo {
-        width: 100% !important;
-        height: 100% !important;
-        object-fit: cover !important;
-      }
-
-      /* ── PAGE 9: INVESTMENT + INCLUDED / QUOTED SEPARATELY (1 Executive A4 Sheet!) ── */
-      #pricing.bro-invest {
-        break-before: page !important;
-        page-break-before: always !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        padding: 15mm 0 18mm !important;
-        background: #062A20 !important;
-      }
-
-      #pricing .bro-invest__wrap {
-        display: grid !important;
-        grid-template-columns: 60mm minmax(0, 1fr) !important;
-        gap: 9mm !important;
-        align-items: center !important;
-      }
-
-      #pricing .bro-invest__heading .section-title {
-        font-size: 24pt !important;
-        line-height: 1.08 !important;
-      }
-
-      #pricing .bro-invest__heading .section-lede {
-        font-size: 9.2pt !important;
-        line-height: 1.5 !important;
-        margin-top: 3mm !important;
-      }
-
-      #pricing .bro-invest__card {
-        padding: 9mm 9mm 10mm !important;
-        box-shadow: none !important;
-        border-radius: 2px !important;
-        break-inside: avoid !important;
-      }
-
-      #pricing .bro-invest__seal {
-        inline-size: 20mm !important;
-        block-size: 20mm !important;
-        inset-inline-end: 6mm !important;
-        inset-block-end: -7mm !important;
-      }
-
-      #pricing .vs-ledger-table th,
-      #pricing .vs-ledger-table td {
-        padding-block: 3.2mm !important;
-        font-size: 9.5pt !important;
-      }
-
-      #pricing .quote-figure-card__amount {
-        font-size: 22pt !important;
-      }
-
-      #pricing .quote-pay-item__val {
-        font-size: 13pt !important;
-      }
-
-      #inclusions.band--paper {
-        padding: 12mm 0 12mm !important;
-        background: #FAF8F3 !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      #inclusions .covers-grid {
-        display: grid !important;
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 10mm !important;
-      }
-
-      #inclusions .covers-panel {
-        padding: 0 !important;
-        box-shadow: none !important;
-        background: transparent !important;
-        border: 0 !important;
-      }
-
-      #inclusions .covers-panel__head {
-        padding-block: 3mm 2mm !important;
-      }
-
-      #inclusions .covers-panel__head h3 {
-        font-size: 14.5pt !important;
-      }
-
-      #inclusions .covers-list li {
-        font-size: 8.8pt !important;
-        line-height: 1.48 !important;
-        padding-block: 2.6mm !important;
-      }
-
-      /* ── PAGE 10: BOOKING POLICY + LUXURY ADVISOR CLOSING SHEET + EMERALD FOOTER ── */
-      #policy.band--sand {
-        break-before: page !important;
-        page-break-before: always !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-        padding: 13mm 0 12mm !important;
-        background: #EAE1CE !important;
-      }
-
-      #policy .section-title {
-        font-size: 22pt !important;
-        margin-bottom: 5.5mm !important;
-      }
-
-      #policy .policy-grid {
-        display: grid !important;
-        grid-template-columns: 1.15fr 0.85fr !important;
-        gap: 10mm !important;
-        align-items: start !important;
-      }
-
-      #policy .vs-cancel-table,
-      #policy .policy-notes {
-        background: transparent !important;
-        border: 0 !important;
-        border-block-start: 1.2pt solid #083225 !important;
-        box-shadow: none !important;
-        padding: 0 !important;
-      }
-
-      #policy .policy-notes {
-        border-block-start-color: #B88B38 !important;
-      }
-
-      #policy .vs-cancel-table th,
-      #policy .vs-cancel-table td {
-        padding-block: 3.2mm !important;
-        font-size: 9pt !important;
-      }
-
-      #policy .policy-note {
-        padding-block: 2.6mm !important;
-      }
-
-      #policy .policy-note__text {
-        font-size: 8.6pt !important;
-        line-height: 1.44 !important;
-      }
-
-      #reply.band--paper {
-        padding: 12mm 0 12mm !important;
-        background: #FAF8F3 !important;
-        break-inside: avoid !important;
-        page-break-inside: avoid !important;
-      }
-
-      .print-closing {
-        display: block !important;
-      }
-
-      .print-closing__card {
-        display: grid !important;
-        grid-template-columns: 1.05fr 0.95fr !important;
-        gap: 10mm !important;
-        align-items: center !important;
-        padding: 9mm 10mm !important;
-        background: #FFFFFF !important;
-        border: 0.75pt solid rgba(198, 161, 91, 0.55) !important;
-        border-radius: 4px !important;
-      }
-
-      .print-closing__advisor {
-        display: flex !important;
-        align-items: center !important;
-        gap: 5.5mm !important;
-        margin-top: 5mm !important;
-        padding-top: 5mm !important;
-        border-top: 1px solid rgba(198, 161, 91, 0.35) !important;
-      }
-
-      .print-closing__portrait {
-        width: 22mm !important;
-        height: 28mm !important;
-        object-fit: cover !important;
-        border-radius: 2px !important;
-        flex: none !important;
-      }
-
-      .print-closing__title {
-        font-family: var(--font-h2) !important;
-        font-size: 20pt !important;
-        line-height: 1.12 !important;
-        color: #0B3D2E !important;
-        margin: 2mm 0 2.5mm !important;
-      }
-
-      .print-closing__sub {
-        font-size: 9pt !important;
-        line-height: 1.5 !important;
-        color: #4A5A53 !important;
-      }
-
-      .print-closing__meta {
-        position: relative !important;
-        padding: 7mm 7.5mm !important;
-        background: #062A20 !important;
-        color: #FAF6EE !important;
-        border-radius: 4px !important;
-      }
-
-      .print-closing__meta-row {
-        padding-block: 2.8mm !important;
-        border-bottom: 1px solid rgba(227, 203, 148, 0.22) !important;
-      }
-
-      .print-closing__meta-row:last-of-type {
-        border-bottom: 0 !important;
-        padding-bottom: 0 !important;
-      }
-
-      .print-closing__meta-k {
-        display: block !important;
-        font-size: 6.8pt !important;
-        font-weight: 600 !important;
-        letter-spacing: 0.14em !important;
-        text-transform: uppercase !important;
-        color: #E3CB94 !important;
-        margin-bottom: 1mm !important;
-      }
-
-      .proposal-viewport[lang="ar"] .print-closing__meta-k {
-        letter-spacing: 0 !important;
-        text-transform: none !important;
-      }
-
-      .print-closing__meta-v {
-        display: block !important;
-        font-size: 10.5pt !important;
-        font-weight: 500 !important;
-        color: #FAF6EE !important;
-      }
-
-      .print-closing__meta-row:first-of-type {
-        padding-inline-end: 20mm !important;
-      }
-
-      .print-closing__seal {
-        position: absolute !important;
-        inset-inline-end: 5.5mm !important;
-        inset-block-start: 5.5mm !important;
-        width: 16.5mm !important;
-        height: 16.5mm !important;
-        border-radius: 50% !important;
-        background: #FAF6EE !important;
-        padding: 1px !important;
-      }
-
-      .vs-footer {
-        padding: 8mm 15mm !important;
-        background: #041B14 !important;
-        break-inside: avoid !important;
-      }
-
-      .vs-footer__inner {
-        max-width: none !important;
-        padding: 0 !important;
-        font-size: 8.2pt !important;
       }
     }
   </style>
@@ -6230,6 +6876,9 @@
   <div class="stage">
     <div class="proposal-viewport" id="proposal-root" lang="en" dir="ltr"></div>
   </div>
+
+  <!-- Dedicated Brochure-Grade A4 PDF Folio (Rendered live from canonical DOCS, shown in @media print) -->
+  <div id="pdf-brochure-root" class="pdf-folio" lang="en" dir="ltr" aria-hidden="true"></div>
 
   <!-- Voice-First Concierge Dialog -->
   <div class="concierge-dialog-backdrop" id="concierge-dialog" role="dialog" aria-modal="true" aria-labelledby="dialog-title">
@@ -7924,6 +8573,7 @@
       // Refresh Side Touch Folio content to reflect active plan (VIP vs VVIP)
       syncSideTouchFolioDom(doc);
       updateComposerLive();
+      renderPdfBrochure(doc);
     }
 
     function updateComposerLive(customMsg = null) {
@@ -8579,6 +9229,723 @@
       initForaItineraryScroll(doc);
       initSideTouchFolio(doc);
       mountBrochureMap(doc);
+      renderPdfBrochure(doc);
+    }
+
+    /* ==========================================================================
+       DEDICATED BROCHURE-GRADE 13-PAGE A4 PDF FOLIO RENDERER + FULL-BLEED MAP
+       - Exact Brochure PdfPageFrame running chrome (NN / TT)
+       - Page 01: Full-Bleed Cover
+       - Page 02: Full-Bleed Brochure Route Map (edge-fade veil + floating card + bottom chain)
+       - Page 03: Journey at a Glance (5-col 10-day summary table)
+       - Pages 04-08: Brochure Layout B (2 Days / Page, consistent 40% 3:2 photo — NO zigzag!)
+       - Page 09: Selected Hotels & Private Villas (1 cohesive page)
+       - Page 10: Dedicated Full-Bleed Emerald Investment Page
+       - Page 11: Conditional Side Touch Comparison Appendix (when >= 2 options)
+       - Page 12: Included / Quoted Separately + Booking & Cancellation Terms
+       - Page 13: Direct Advisor Closing (Ms. Safa) + Full-Bleed Emerald Footer Band
+       ========================================================================== */
+    let pdfLeafletMap = null;
+
+    function mountPdfBrochureMap(doc) {
+      const el = document.getElementById("pdf-leaflet-map");
+      if (!el || typeof L === "undefined") return;
+      if (pdfLeafletMap) {
+        try { pdfLeafletMap.remove(); } catch {}
+        pdfLeafletMap = null;
+      }
+      const isAr = state.lang === "ar";
+      const segs = doc.route.staySegments;
+      const map = L.map(el, {
+        zoomControl: false,
+        attributionControl: false,
+        dragging: false,
+        scrollWheelZoom: false,
+        doubleClickZoom: false,
+        boxZoom: false,
+        keyboard: false,
+        touchZoom: false,
+        zoomSnap: 0.25,
+        preferCanvas: false
+      });
+
+      const quietStyle = encodeURIComponent(
+        ["s.t:17|s.e:l|p.v:off", "s.t:18|s.e:l|p.v:off", "s.t:19|s.e:l|p.v:off", "s.t:20|s.e:l|p.v:off", "s.t:3|s.e:l|p.v:off", "s.t:2|p.v:off", "s.t:4|p.v:off"].join(",")
+      );
+      const tileUrl = `https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}&hl=${isAr ? "ar" : "en"}&apistyle=${quietStyle}`;
+      const fallbackUrl = "https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}";
+      const primary = L.tileLayer(tileUrl, { maxZoom: 16, className: "map-tile-raster--quiet-ivory-v2" }).addTo(map);
+      let fb = false;
+      primary.on("tileerror", () => {
+        if (!fb) {
+          fb = true;
+          L.tileLayer(fallbackUrl, { maxZoom: 16, className: "map-tile-raster--quiet-ivory-v2" }).addTo(map);
+        }
+      });
+
+      const legArcs = [];
+      for (let i = 0; i < segs.length - 1; i++) {
+        const a = segs[i];
+        const b = segs[i + 1];
+        const kind = a.arrivalMode === "road" ? "road" : "flight";
+        const arc = curvedArc(a.coords, b.coords, kind === "road" ? 0.08 : 0.16);
+        legArcs.push(arc);
+        L.polyline(arc, { interactive: false, className: `display-route-map-leg-base display-route-map-leg-base--${kind}` }).addTo(map);
+        L.polyline(arc, { interactive: false, className: "display-route-map-leg-halo" }).addTo(map);
+        L.polyline(arc, { interactive: false, className: "display-route-map-leg" }).addTo(map);
+      }
+
+      const bounds = L.latLngBounds(segs.map((s) => s.coords)).pad(0.14);
+      const fitMap = () => {
+        if (!pdfLeafletMap) return;
+        pdfLeafletMap.invalidateSize();
+        pdfLeafletMap.fitBounds(bounds, {
+          animate: false,
+          paddingTopLeft: [70, 265],
+          paddingBottomRight: [70, 175]
+        });
+        drawMarkers();
+      };
+
+      let markerLayers = [];
+      function drawMarkers() {
+        markerLayers.forEach((l) => { try { map.removeLayer(l); } catch {} });
+        markerLayers = [];
+        const size = map.getSize();
+        const frame = { width: size.x || 794, height: size.y || 1123 };
+        const projPolys = legArcs.map((arc) => arc.map((ll) => map.latLngToContainerPoint(ll)));
+        const DIRS = [
+          { x: 1, y: 0, p: 0 }, { x: -1, y: 0, p: 1 },
+          { x: 0.707, y: -0.707, p: 3 }, { x: 0.707, y: 0.707, p: 3 },
+          { x: -0.707, y: -0.707, p: 4 }, { x: -0.707, y: 0.707, p: 4 },
+          { x: 0, y: -1, p: 5 }, { x: 0, y: 1, p: 5 }
+        ];
+        const GAPS = [{ g: 6, p: 0 }, { g: 16, p: 6 }, { g: 28, p: 16 }];
+        const measure = (html) => {
+          const h = document.createElement("div");
+          h.className = "display-route-map-marker-measure";
+          h.innerHTML = html;
+          el.appendChild(h);
+          const c = h.firstElementChild || h;
+          const res = { w: Math.ceil(c.offsetWidth), h: Math.ceil(c.offsetHeight) };
+          h.remove();
+          return res;
+        };
+        const dots = segs.map((seg, idx) => {
+          const pt = map.latLngToContainerPoint(seg.coords);
+          return {
+            idx, seg, pt, r: 12,
+            sz: measure(`<span class="display-route-map-label"><span class="display-route-map-label__name">${esc(seg.displayName)}</span></span>`)
+          };
+        });
+        const placed = [];
+        const overlap = (a, b, pad = 3) => {
+          const ox = Math.min(a.x + a.w + pad, b.x + b.w + pad) - Math.max(a.x - pad, b.x - pad);
+          const oy = Math.min(a.y + a.h + pad, b.y + b.h + pad) - Math.max(a.y - pad, b.y - pad);
+          return ox > 0 && oy > 0 ? ox * oy : 0;
+        };
+        const rectFor = (d, dir, g) => {
+          const ax = d.pt.x + dir.x * (d.r + g);
+          const ay = d.pt.y + dir.y * (d.r + g);
+          const x = dir.x > 0.1 ? ax : dir.x < -0.1 ? ax - d.sz.w : ax - d.sz.w / 2;
+          const y = dir.y > 0.1 ? ay : dir.y < -0.1 ? ay - d.sz.h : ay - d.sz.h / 2;
+          return { x, y, w: d.sz.w, h: d.sz.h };
+        };
+        dots.forEach((d) => {
+          let best = { dir: DIRS[0], g: 6, rect: rectFor(d, DIRS[0], 6), cost: Infinity };
+          for (const dir of DIRS) {
+            for (const g of GAPS) {
+              const rect = rectFor(d, dir, g.g);
+              let cost = dir.p + g.p;
+              if (rect.x < 16 || rect.y < 140 || rect.x + rect.w > frame.width - 16 || rect.y + rect.h > frame.height - 135) cost += 500000;
+              placed.forEach((pr) => { const oa = overlap(rect, pr, 4); if (oa > 0) cost += 100000 + oa; });
+              dots.forEach((od) => {
+                const cx = Math.max(rect.x - 3, Math.min(od.pt.x, rect.x + rect.w + 3));
+                const cy = Math.max(rect.y - 3, Math.min(od.pt.y, rect.y + rect.h + 3));
+                if (Math.hypot(od.pt.x - cx, od.pt.y - cy) < od.r) cost += 100000;
+              });
+              projPolys.forEach((pl) => pl.forEach((p) => {
+                if (p.x >= rect.x - 2 && p.x <= rect.x + rect.w + 2 && p.y >= rect.y - 2 && p.y <= rect.y + rect.h + 2) cost += 800;
+              }));
+              if (cost < best.cost) best = { dir, g: g.g, rect, cost };
+            }
+          }
+          placed.push(best.rect);
+          const pin = L.marker(d.seg.coords, {
+            interactive: false,
+            zIndexOffset: 240,
+            icon: L.divIcon({
+              className: "display-route-map-dot-icon",
+              html: `<span class="display-route-map-dot" aria-hidden="true">${String(Number(d.seg.sequence))}</span>`,
+              iconSize: [24, 24],
+              iconAnchor: [12, 12]
+            })
+          }).addTo(map);
+          markerLayers.push(pin);
+
+          const xClass = best.dir.x < -0.1 ? "is-x-end" : best.dir.x > 0.1 ? "is-x-start" : "is-x-center";
+          const anchor = [
+            best.dir.x > 0.1 ? 0 : best.dir.x < -0.1 ? best.rect.w : best.rect.w / 2,
+            best.dir.y > 0.1 ? 0 : best.dir.y < -0.1 ? best.rect.h : best.rect.h / 2
+          ];
+          const ll = map.containerPointToLatLng([
+            d.pt.x + best.dir.x * (d.r + best.g),
+            d.pt.y + best.dir.y * (d.r + best.g)
+          ]);
+          const lbl = L.marker(ll, {
+            interactive: false,
+            zIndexOffset: 210,
+            icon: L.divIcon({
+              className: `display-route-map-label-icon ${xClass}`,
+              html: `<span class="display-route-map-label"><span class="display-route-map-label__name">${esc(d.seg.displayName)}</span></span>`,
+              iconSize: [best.rect.w, best.rect.h],
+              iconAnchor: anchor
+            })
+          }).addTo(map);
+          markerLayers.push(lbl);
+        });
+
+        // Reference cities (Huế, Ho Chi Minh City) where clear of stops & labels
+        (doc.route.referenceCities || []).forEach((rc) => {
+          const pt = map.latLngToContainerPoint(rc.coords);
+          const rect = { x: pt.x + 8, y: pt.y - 7, w: rc.name.length * 7 + 16, h: 16 };
+          if (rect.x < 18 || rect.y < 150 || rect.x + rect.w > frame.width - 18 || rect.y + rect.h > frame.height - 140) return;
+          if (placed.some((pr) => overlap(rect, pr, 6) > 0)) return;
+          const m = L.marker(rc.coords, {
+            interactive: false,
+            zIndexOffset: 40,
+            icon: L.divIcon({
+              className: "display-route-map-ref-icon",
+              html: `<span class="display-route-map-ref-city"><span class="display-route-map-ref-dot" aria-hidden="true"></span><span>${esc(rc.name)}</span></span>`,
+              iconSize: [0, 0],
+              iconAnchor: [0, 0]
+            })
+          }).addTo(map);
+          markerLayers.push(m);
+        });
+      }
+
+      pdfLeafletMap = map;
+      pdfLeafletMap._refitForPrint = fitMap;
+      setTimeout(fitMap, 220);
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(() => setTimeout(fitMap, 120));
+      }
+    }
+
+    function renderPdfBrochure(doc) {
+      const pdfRoot = document.getElementById("pdf-brochure-root");
+      if (!pdfRoot) return;
+      const isAr = state.lang === "ar";
+      pdfRoot.setAttribute("lang", state.lang);
+      pdfRoot.setAttribute("dir", isAr ? "rtl" : "ltr");
+
+      const opt = doc.pricing.options[state.selectedOptIdx] || doc.pricing.options[0];
+      const depMinor = Math.round(opt.groupTotalAmountMinor * (doc.pricing.depositPercent / 100));
+      const balMinor = opt.groupTotalAmountMinor - depMinor;
+      const activeHost = doc.hosts[0];
+      const hasAppendix = doc.pricing.options.length >= 2;
+      const isViewingVvip = state.selectedOptIdx === 1;
+      const vipOpt = doc.pricing.options[0];
+      const vvipOpt = doc.pricing.options[1] || vipOpt;
+      const diffMinor = vvipOpt.groupTotalAmountMinor - vipOpt.groupTotalAmountMinor;
+      const altOpt = isViewingVvip ? vipOpt : vvipOpt;
+      const deltaText = isViewingVvip
+        ? `−${formatMoneyText(diffMinor, vipOpt.currency)}`
+        : `+${formatMoneyText(diffMinor, vvipOpt.currency)}`;
+
+      // Group itinerary days strictly 2 days per A4 sheet (Brochure Layout B, NO zigzag!)
+      const dayPairs = [];
+      for (let i = 0; i < doc.itinerary.days.length; i += 2) {
+        dayPairs.push(doc.itinerary.days.slice(i, i + 2));
+      }
+
+      // Build Glance table rows (Day | Date | Destination | In Brief | Overnight)
+      const briefLookup = new Map();
+      doc.route.staySegments.forEach((seg) => {
+        seg.briefDays.forEach((bd) => {
+          briefLookup.set(bd.date, { place: seg.displayName, brief: bd.brief });
+        });
+      });
+      const glanceRows = doc.itinerary.days.map((d, idx) => {
+        const hit = briefLookup.get(d.date) || { place: "", brief: d.title };
+        return {
+          num: String(idx + 1).padStart(2, "0"),
+          date: d.date,
+          place: hit.place || d.overnight,
+          brief: hit.brief || d.title,
+          overnight: d.overnight
+        };
+      });
+
+      const footLeft = `${doc.trip.title} · ${doc.traveler.customerName}`;
+      // Total page count: Cover(1) + Route(1) + Glance(1) + Itin(dayPairs.length) + Stays(1) + Invest(1) + Appendix(0|1) + Details(1) + Closing(1)
+      const totalPages = 3 + dayPairs.length + 1 + 1 + (hasAppendix ? 1 : 0) + 1 + 1;
+      const totalStr = String(totalPages).padStart(2, "0");
+
+      const chromeHead = (label, onDark = false) => `
+        <div class="pdf-chrome pdf-chrome--head ${onDark ? "pdf-chrome--on-dark" : ""}">
+          <span>${esc(doc.brand.name)}</span>
+          <span>${esc(label)}</span>
+        </div>`;
+
+      const chromeFoot = (pageNum, onDark = false) => `
+        <div class="pdf-chrome pdf-chrome--foot ${onDark ? "pdf-chrome--on-dark" : ""}">
+          <span>${esc(footLeft)}</span>
+          <span class="pdf-chrome__num"><bdi dir="ltr">${String(pageNum).padStart(2, "0")} / ${totalStr}</bdi></span>
+        </div>`;
+
+      const LOZENGE = `<svg width="7" height="7" viewBox="0 0 8 8" aria-hidden="true"><path d="M4 0L8 4 4 8 0 4z" fill="currentColor"/></svg>`;
+      const CHECK = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6B4B16" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>`;
+      const DASH = `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#B88B38" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>`;
+      const SHIELD = `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2l7 4v6c0 5-3.5 8.5-7 10-3.5-1.5-7-5-7-10V6l7-4z"/><path d="M9 12l2 2 4-4"/></svg>`;
+
+      let p = 1;
+      const pagesHtml = [];
+
+      // ── PAGE 01: FULL-BLEED COVER ──
+      pagesHtml.push(`
+        <section class="pdf-sheet pdf-sheet--dark">
+          <img class="pdf-cover__img" src="${esc(doc.assets.hero.url)}" alt="${esc(doc.assets.hero.alt)}" loading="eager" />
+          <div class="pdf-cover__veil" aria-hidden="true"></div>
+          <div class="pdf-cover__brand">
+            <div class="pdf-cover__lockup">
+              <img class="pdf-cover__logo" src="${esc(doc.brand.logoUrl)}" alt="${esc(doc.brand.name)}" loading="eager" />
+              <div>
+                <span class="pdf-cover__brand-name">${esc(doc.brand.name)}</span>
+                <span class="pdf-cover__brand-sub">${esc(doc.brand.sub)}</span>
+              </div>
+            </div>
+            <span class="pdf-cover__contact"><bdi dir="ltr">WhatsApp · +84 911 538 738</bdi></span>
+          </div>
+          <div class="pdf-cover__body">
+            <h1 class="pdf-cover__title">${esc(doc.trip.title)}</h1>
+            <p class="pdf-cover__dedication">${esc(doc.ui.dedication)} · ${esc(doc.traveler.customerName)}</p>
+            <p class="pdf-cover__lede">${esc(doc.trip.lede)}</p>
+            <div class="pdf-cover__facts-wrap">
+              <p class="pdf-cover__chain">${esc(doc.trip.routeChain)}</p>
+              <dl class="pdf-cover__facts">
+                <div class="pdf-cover__fact"><dt>${esc(doc.ui.dates)}</dt><dd>${esc(doc.trip.travelDates)}</dd></div>
+                <div class="pdf-cover__fact"><dt>${esc(doc.ui.length)}</dt><dd>${esc(doc.trip.durationText)}</dd></div>
+                <div class="pdf-cover__fact"><dt>${esc(doc.ui.travelling)}</dt><dd>${esc(doc.trip.partyLabel)}</dd></div>
+              </dl>
+            </div>
+            <p class="pdf-cover__licence">${SHIELD}<span>${esc(doc.ui.trustPrefix)}<bdi dir="ltr">${esc(doc.narrative.licenceCode)}</bdi></span></p>
+          </div>
+        </section>
+      `);
+
+      // ── PAGE 02: FULL-BLEED BROCHURE ROUTE MAP ──
+      p++;
+      const arrowSym = isAr ? "←" : "→";
+      pagesHtml.push(`
+        <section class="pdf-sheet">
+          ${chromeHead(doc.route.eyebrow)}
+          <div class="pdf-route__canvas" dir="ltr">
+            <div id="pdf-leaflet-map" class="pdf-route__leaflet"></div>
+            <div class="pdf-route__veil" aria-hidden="true"></div>
+          </div>
+          <div class="pdf-route__overlay">
+            <div class="pdf-route__card">
+              <div class="pdf-route__badge-row">
+                <span class="pdf-route__num-pill"><bdi dir="ltr">${String(p).padStart(2, "0")}</bdi></span>
+                <span class="pdf-kicker">${esc(doc.route.eyebrow)}</span>
+              </div>
+              <h2 class="pdf-route__title">${esc(doc.route.title)}</h2>
+              <p class="pdf-route__desc">${esc(doc.route.description)}</p>
+            </div>
+            <div class="pdf-route__bottom">
+              <div class="pdf-route__hairline" aria-hidden="true"></div>
+              <div class="pdf-route__flow">
+                ${doc.route.staySegments.map((s, idx) => `
+                  <span class="pdf-route__city">${esc(s.displayName)}</span>
+                  ${idx < doc.route.staySegments.length - 1 ? `<span class="pdf-route__arrow" aria-hidden="true">${arrowSym}</span>` : ""}
+                `).join("")}
+              </div>
+              <p class="pdf-route__stats">${esc(doc.trip.durationText)} · ${esc(doc.trip.travelDates)}</p>
+            </div>
+          </div>
+          ${chromeFoot(p)}
+        </section>
+      `);
+
+      // ── PAGE 03: BROCHURE JOURNEY AT A GLANCE (10-Day Summary Table) ──
+      p++;
+      const glanceKicker = isAr ? "ملخص الرحلة بالكامل" : "Journey at a glance";
+      const glanceCols = isAr
+        ? { day: "اليوم", date: "التاريخ", place: "الوجهة", brief: "ملخص اليوم", overnight: "المبيت" }
+        : { day: "Day", date: "Date", place: "Destination", brief: "In brief", overnight: "Overnight" };
+      pagesHtml.push(`
+        <section class="pdf-sheet">
+          ${chromeHead(glanceKicker)}
+          <div class="pdf-glance">
+            <div class="pdf-glance__head">
+              <p class="pdf-kicker">${esc(glanceKicker)}</p>
+              <h2 class="pdf-glance__title">${esc(doc.trip.title)}</h2>
+              <dl class="pdf-glance__facts">
+                <div class="pdf-glance__fact"><dt>${esc(doc.ui.dates)}</dt><dd>${esc(doc.trip.travelDates)}</dd></div>
+                <div class="pdf-glance__fact"><dt>${esc(doc.ui.length)}</dt><dd>${esc(doc.trip.durationText)}</dd></div>
+                <div class="pdf-glance__fact"><dt>${esc(doc.ui.travelling)}</dt><dd>${esc(doc.trip.partyLabel)}</dd></div>
+              </dl>
+            </div>
+            <table class="pdf-glance__table">
+              <thead>
+                <tr>
+                  <th>${esc(glanceCols.day)}</th>
+                  <th>${esc(glanceCols.date)}</th>
+                  <th>${esc(glanceCols.place)}</th>
+                  <th>${esc(glanceCols.brief)}</th>
+                  <th>${esc(glanceCols.overnight)}</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${glanceRows.map((r) => `
+                  <tr>
+                    <td class="pdf-glance__num"><bdi dir="ltr">${r.num}</bdi></td>
+                    <td class="pdf-glance__date"><bdi dir="ltr">${esc(r.date)}</bdi></td>
+                    <td class="pdf-glance__place">${esc(r.place)}</td>
+                    <td>${esc(r.brief)}</td>
+                    <td class="pdf-glance__overnight">${esc(r.overnight)}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+          ${chromeFoot(p)}
+        </section>
+      `);
+
+      // ── PAGES 04–08: BROCHURE LAYOUT B ITINERARY (2 Days / Page, Consistent 40% Photo — NO Zigzag!) ──
+      const renderDayB = (d) => `
+        <article class="pdf-day-b">
+          <div class="pdf-day-b__photo-wrap">
+            <img class="pdf-day-b__photo" src="${esc(d.img)}" alt="${esc(d.title)}" loading="eager" />
+          </div>
+          <div>
+            <div class="pdf-day-b__eyebrow">
+              <span>${esc(d.day)}</span>
+              <span class="pdf-day-b__rule" aria-hidden="true"></span>
+              <span class="pdf-day-b__date"><bdi dir="ltr">${esc(d.date)}</bdi></span>
+            </div>
+            <h3 class="pdf-day-b__title">${esc(d.title)}</h3>
+            ${(d.description || []).map((para) => `<p class="pdf-day-b__para">${esc(para)}</p>`).join("")}
+            ${d.activities && d.activities.length ? `
+              <div class="pdf-day-b__ledger">
+                <span class="pdf-day-b__hl-label">${esc(doc.ui.firstPartLabel)}</span>
+                <ul class="pdf-day-b__hl-list">
+                  ${d.activities.map((a) => `<li>${LOZENGE}<span>${esc(a)}</span></li>`).join("")}
+                </ul>
+              </div>
+            ` : ""}
+            <ul class="pdf-day-b__facts">
+              <li><span class="pdf-day-b__fact-k">${esc(doc.ui.overnightLabel)}</span><span class="pdf-day-b__fact-v">${esc(d.overnight)}</span></li>
+              <li><span class="pdf-day-b__fact-k">${esc(doc.ui.mealsLabel)}</span><span class="pdf-day-b__fact-v">${esc(d.halal)}</span></li>
+            </ul>
+          </div>
+        </article>
+      `;
+
+      dayPairs.forEach((pair, pairIdx) => {
+        p++;
+        const isFirst = pairIdx === 0;
+        pagesHtml.push(`
+          <section class="pdf-sheet">
+            ${chromeHead(doc.itinerary.ledgerTitle)}
+            <div class="pdf-itin">
+              ${isFirst ? `
+                <header class="pdf-itin__head">
+                  <div>
+                    <p class="pdf-kicker">${esc(doc.trip.durationText)}</p>
+                    <h2 class="pdf-h2" style="font-size: 21pt;">${esc(doc.itinerary.ledgerTitle)}</h2>
+                    <p class="pdf-itin__head-intro">${esc(doc.itinerary.ledgerLead)}</p>
+                  </div>
+                  <ul class="pdf-itin__facts">
+                    ${doc.itinerary.highlights.slice(0, 4).map((h) => `<li>${LOZENGE}<span>${esc(h.title)}</span></li>`).join("")}
+                  </ul>
+                </header>
+              ` : ""}
+              <div class="pdf-itin__pair ${isFirst ? "pdf-itin__pair--with-head" : ""}">
+                ${renderDayB(pair[0])}
+                ${pair[1] ? `<hr class="pdf-vien" />${renderDayB(pair[1])}` : ""}
+              </div>
+            </div>
+            ${chromeFoot(p)}
+          </section>
+        `);
+      });
+
+      // ── PAGE 09: SELECTED HOTELS & PRIVATE VILLAS (1 Cohesive Page) ──
+      p++;
+      pagesHtml.push(`
+        <section class="pdf-sheet">
+          ${chromeHead(doc.stays.eyebrow, true)}
+          <div class="pdf-stays__band pdf-on-dark">
+            <p class="pdf-kicker">${esc(doc.stays.eyebrow)}</p>
+            <h2 class="pdf-h2" style="font-size: 22pt;">${esc(doc.stays.title)}</h2>
+            <p class="pdf-stays__intro">${esc(doc.stays.subtitle)}</p>
+          </div>
+          <div class="pdf-stays__list">
+            ${doc.stays.hotels.map((h, i) => `
+              <article class="pdf-stay">
+                <div>
+                  <span class="pdf-stay__ord">${String(i + 1).padStart(2, "0")}</span>
+                  <span class="pdf-stay__city">${esc(h.city)}</span>
+                  <h3 class="pdf-stay__name">${esc(h.name)}</h3>
+                  <p class="pdf-stay__room">${esc(h.roomType)}</p>
+                  <p class="pdf-stay__intro">${esc(h.intro)}</p>
+                  <div class="pdf-stay__when">
+                    <span><bdi dir="ltr">${esc(h.dates)}</bdi></span>
+                    <span class="pdf-stay__nights">${esc(h.nights)}</span>
+                  </div>
+                </div>
+                <div class="pdf-stay__photos">
+                  <div class="pdf-stay__pane">
+                    <img src="${esc(h.image)}" alt="${esc(h.name)}" loading="eager" />
+                    ${h.illus ? `<span class="pdf-stay__illus">${esc(doc.ui.illusBadge)}</span>` : ""}
+                  </div>
+                  ${h.roomImage ? `
+                    <div class="pdf-stay__pane">
+                      <img src="${esc(h.roomImage)}" alt="${esc(h.roomType)}" loading="eager" />
+                    </div>
+                  ` : ""}
+                </div>
+              </article>
+            `).join("")}
+          </div>
+          ${chromeFoot(p)}
+        </section>
+      `);
+
+      // ── PAGE 10: DEDICATED FULL-BLEED EMERALD INVESTMENT PAGE ──
+      p++;
+      pagesHtml.push(`
+        <section class="pdf-sheet pdf-sheet--dark">
+          ${chromeHead(doc.pricing.eyebrow, true)}
+          <div class="pdf-invest">
+            <p class="pdf-kicker">${esc(doc.pricing.eyebrow)}</p>
+            <h2 class="pdf-h2" style="font-size: 28pt;">${esc(doc.pricing.title)}</h2>
+            <p class="pdf-invest__intro">${esc(doc.pricing.description)}</p>
+            <hr class="pdf-invest__vien" />
+
+            <div class="pdf-invest__card">
+              <span class="pdf-invest__frame" aria-hidden="true"></span>
+              <img class="pdf-invest__seal" src="./vietnam-safar-mockup-assets/vietnam-safar-seal.svg" alt="" aria-hidden="true" loading="eager" />
+
+              <div class="pdf-invest__card-top">
+                <span class="pdf-kicker">${esc(opt.label)} · ${esc(doc.ui.journeyTotalLabel)}</span>
+                <span class="pdf-kicker">${esc(doc.ui.currencyTag)}</span>
+              </div>
+
+              <table class="pdf-invest__table">
+                <thead>
+                  <tr>
+                    <th>${esc(doc.ui.ledgerCols.guests)}</th>
+                    <th class="is-num">${esc(doc.ui.ledgerCols.perPerson)}</th>
+                    <th class="is-num">${esc(doc.ui.ledgerCols.amount)}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <th>${esc(doc.ui.ledgerCols.adults)}</th>
+                    <td class="is-num is-unit">${money(opt.perAdultMinor, opt.currency)}</td>
+                    <td class="is-num is-sub">${money(opt.perAdultMinor * doc.traveler.adults, opt.currency)}</td>
+                  </tr>
+                  <tr>
+                    <th>${esc(doc.ui.ledgerCols.children)}</th>
+                    <td class="is-num is-unit">${money(opt.perChildMinor, opt.currency)}</td>
+                    <td class="is-num is-sub">${money(opt.perChildMinor * doc.traveler.children, opt.currency)}</td>
+                  </tr>
+                </tbody>
+              </table>
+
+              <div class="pdf-invest__total-row">
+                <div>
+                  <span class="pdf-invest__total-lbl">${esc(doc.ui.ledgerCols.totalLabel)}</span>
+                  <span class="pdf-invest__total-sub">${esc(doc.ui.ledgerCols.guestsMeta)}</span>
+                </div>
+                <p class="pdf-invest__total-val">${money(opt.groupTotalAmountMinor, opt.currency)}</p>
+              </div>
+
+              <div class="pdf-invest__pay">
+                <div>
+                  <span class="pdf-invest__pay-k">${esc(doc.ui.depositShort)}</span>
+                  <span class="pdf-invest__pay-v">${money(depMinor, opt.currency)}</span>
+                  <span class="pdf-invest__pay-s">${esc(doc.ui.depositSub)}</span>
+                </div>
+                <div>
+                  <span class="pdf-invest__pay-k">${esc(doc.ui.balanceShort)}</span>
+                  <span class="pdf-invest__pay-v">${money(balMinor, opt.currency)}</span>
+                  <span class="pdf-invest__pay-s">${esc(doc.ui.balanceSub)}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          ${chromeFoot(p, true)}
+        </section>
+      `);
+
+      // ── PAGE 11: CONDITIONAL SIDE TOUCH STATIC APPENDIX (Exact Brochure PdfSideTouchAppendixPages when >= 2 options) ──
+      if (hasAppendix) {
+        p++;
+        const st = doc.ui.st;
+        pagesHtml.push(`
+          <section class="pdf-sheet">
+            ${chromeHead(isViewingVvip ? st.headerKickerPrimary : st.headerKickerAlt)}
+            <div class="pdf-appendix">
+              <header class="pdf-appendix__head">
+                <p class="pdf-kicker">${esc(isViewingVvip ? st.headerKickerPrimary : st.headerKickerAlt)}</p>
+                <h2 class="pdf-h2">${esc(isViewingVvip ? st.headerTitlePrimary : st.headerTitleAlt)}</h2>
+                <p class="pdf-appendix__summary">${esc(isViewingVvip ? st.headerSummaryPrimary : st.headerSummaryAlt)}</p>
+                <p class="pdf-appendix__note">${esc(st.contextNote.replace(/\s*—\s*/g, ". "))}</p>
+              </header>
+
+              <div class="pdf-appendix__rows">
+                ${doc.pricing.compRows.map((row, idx) => {
+                  const fromVal = isViewingVvip ? row[2] : row[1];
+                  const toVal = isViewingVvip ? row[1] : row[2];
+                  return `
+                    <div class="pdf-st-row">
+                      <div class="pdf-st-row__head">
+                        <span class="pdf-st-row__num"><bdi dir="ltr">${String(idx + 1).padStart(2, "0")}</bdi></span>
+                        <span class="pdf-st-row__loc">${esc(row[0])}</span>
+                      </div>
+                      <div class="pdf-st-row__from">
+                        <span>${esc(isViewingVvip ? st.viewingVvip : st.fromVip)} </span>
+                        <em>${esc(fromVal)}</em>
+                      </div>
+                      <div class="pdf-st-row__rail">
+                        <div class="pdf-st-row__to">${esc(toVal)}</div>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+
+              <div class="pdf-appendix__foot">
+                <div class="pdf-appendix__unchanged">
+                  <strong>${esc(st.unchangedKicker)}</strong>
+                  <span>${esc(st.unchangedBody)}</span>
+                </div>
+                <div class="pdf-appendix__price">
+                  <span class="pdf-appendix__price-k">${esc(st.priceDiffLabel)}</span>
+                  <span class="pdf-appendix__price-v"><bdi dir="ltr">${esc(deltaText)}</bdi></span>
+                  <span class="pdf-appendix__price-sub">${esc(st.newTotalLabel)} ${money(altOpt.groupTotalAmountMinor, altOpt.currency)}</span>
+                </div>
+              </div>
+            </div>
+            ${chromeFoot(p)}
+          </section>
+        `);
+      }
+
+      // ── PAGE 12: INCLUDED / QUOTED SEPARATELY + BOOKING & CANCELLATION TERMS ──
+      p++;
+      pagesHtml.push(`
+        <section class="pdf-sheet">
+          ${chromeHead(doc.pricing.includedTitle)}
+          <div class="pdf-details">
+            <div>
+              <p class="pdf-kicker">${esc(doc.pricing.eyebrow)}</p>
+              <h2 class="pdf-h2" style="font-size: 21pt;">${isAr ? "نطاق العرض المالي" : "What This Proposal Covers"}</h2>
+              <div class="pdf-details__cols">
+                <div class="pdf-ledger-col">
+                  <h3>${esc(doc.pricing.includedTitle)}</h3>
+                  <ul class="pdf-ledger-list">
+                    ${doc.pricing.included.map((x) => `<li>${CHECK}<span>${esc(x)}</span></li>`).join("")}
+                  </ul>
+                </div>
+                <div class="pdf-ledger-col pdf-ledger-col--muted">
+                  <h3>${esc(doc.pricing.excludedTitle)}</h3>
+                  <ul class="pdf-ledger-list">
+                    ${doc.pricing.excluded.map((x) => `<li>${DASH}<span>${esc(x)}</span></li>`).join("")}
+                  </ul>
+                </div>
+              </div>
+            </div>
+
+            <div class="pdf-details__terms">
+              <p class="pdf-kicker">${esc(doc.ui.policyEyebrow)}</p>
+              <h2 class="pdf-h2" style="font-size: 21pt;">${esc(doc.ui.policyTitle)}</h2>
+              <div class="pdf-terms-grid">
+                <table class="pdf-cancel-tbl">
+                  <tbody>
+                    ${doc.ui.cancelRows.map((r) => `
+                      <tr>
+                        <th>${esc(r[0])}</th>
+                        <td><bdi dir="ltr">${esc(r[1])}</bdi></td>
+                      </tr>
+                    `).join("")}
+                  </tbody>
+                </table>
+                <div class="pdf-terms-notes">
+                  ${doc.ui.policyNotes.map((n) => `
+                    <div class="pdf-terms-note">
+                      <span class="pdf-terms-note__k">${esc(n.k)}</span>
+                      <p class="pdf-terms-note__t">${esc(n.t)}</p>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+          ${chromeFoot(p)}
+        </section>
+      `);
+
+      // ── PAGE 13: DIRECT ADVISOR CLOSING (Ms. Safa) + FULL-BLEED EMERALD FOOTER BAND ──
+      p++;
+      pagesHtml.push(`
+        <section class="pdf-sheet">
+          ${chromeHead(doc.ui.replyEyebrow)}
+          <div class="pdf-closing__body">
+            <div class="pdf-closing__person">
+              <img class="pdf-closing__portrait" src="${esc(activeHost.portrait)}" alt="${esc(activeHost.name)}" loading="eager" />
+              <h3 class="pdf-closing__name">${esc(activeHost.name)}</h3>
+              <p class="pdf-closing__role">${esc(activeHost.role)}</p>
+              <p class="pdf-closing__note">${esc(activeHost.note)}</p>
+            </div>
+            <div>
+              <p class="pdf-kicker">${esc(doc.ui.replyEyebrow)}</p>
+              <h2 class="pdf-h2" style="font-size: 22pt;">${esc(doc.ui.replyTitle)}</h2>
+              <p class="pdf-closing__pitch-sub">${esc(doc.ui.replySub)}</p>
+              <div class="pdf-closing__meta">
+                <div class="pdf-closing__meta-row">
+                  <span class="pdf-closing__meta-k">${esc(doc.ui.labelLevel)}</span>
+                  <span class="pdf-closing__meta-v">${esc(opt.label)} · ${money(opt.groupTotalAmountMinor, opt.currency)}</span>
+                </div>
+                <div class="pdf-closing__meta-row">
+                  <span class="pdf-closing__meta-k">${isAr ? "واتساب مباشر" : "Direct WhatsApp"}</span>
+                  <span class="pdf-closing__meta-v"><bdi dir="ltr">+84 911 538 738</bdi></span>
+                </div>
+                <div class="pdf-closing__meta-row">
+                  <span class="pdf-closing__meta-k">${esc(doc.brand.name)}</span>
+                  <span class="pdf-closing__meta-v"><bdi dir="ltr">vietnamsafar.com</bdi></span>
+                </div>
+                <div class="pdf-closing__meta-row">
+                  <span class="pdf-closing__meta-k">${esc(doc.ui.trustPrefix.replace(/·\s*$/, ""))}</span>
+                  <span class="pdf-closing__meta-v" style="font-size: 9pt;"><bdi dir="ltr">${esc(doc.narrative.licenceCode)}</bdi></span>
+                </div>
+                <img class="pdf-closing__seal" src="./vietnam-safar-mockup-assets/vietnam-safar-seal.svg" alt="" aria-hidden="true" loading="eager" />
+              </div>
+            </div>
+          </div>
+
+          <footer class="pdf-closing__footer">
+            <div class="pdf-closing__footer-brand">
+              <img src="${esc(doc.brand.logoUrl)}" alt="${esc(doc.brand.name)}" loading="eager" />
+              <div>
+                <span class="pdf-cover__brand-name" style="font-size: 13.5pt;">${esc(doc.brand.name)}</span>
+                <span class="pdf-cover__brand-sub">${esc(doc.brand.sub)}</span>
+              </div>
+            </div>
+            <p class="pdf-closing__footer-text">${esc(doc.narrative.footerText)} · <bdi dir="ltr">vietnamsafar.com · +84 911 538 738</bdi></p>
+          </footer>
+          ${chromeFoot(p, true)}
+        </section>
+      `);
+
+      pdfRoot.innerHTML = pagesHtml.join("");
+      mountPdfBrochureMap(doc);
     }
 
     /* Exact Brochure Side Touch Architectural Folio Controller (Plan 135g) */
@@ -9002,8 +10369,8 @@
       const inlinePdf = document.getElementById("inline-pdf-btn");
       if (inlinePdf) {
         inlinePdf.addEventListener("click", async () => {
-          // Ensure every image (including day-by-day & stays) is eagerly fetched & decoded before print!
-          const imgs = Array.from(root.querySelectorAll("img"));
+          const pdfRoot = document.getElementById("pdf-brochure-root");
+          const imgs = Array.from((pdfRoot || document).querySelectorAll("img"));
           imgs.forEach((img) => {
             img.loading = "eager";
             img.decoding = "sync";
@@ -9018,7 +10385,7 @@
             })),
             new Promise((res) => setTimeout(res, 2400))
           ]);
-          routeController?.freezeForPrint?.();
+          pdfLeafletMap?._refitForPrint?.();
           requestAnimationFrame(() => window.print());
         });
       }
@@ -9083,15 +10450,7 @@
       state.lang = lang === "ar" ? "ar" : "en";
       document.getElementById("btn-lang-en").setAttribute("aria-pressed", String(state.lang === "en"));
       document.getElementById("btn-lang-ar").setAttribute("aria-pressed", String(state.lang === "ar"));
-      window.addEventListener("beforeprint", () => {
-      root.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
-      routeController?.freezeForPrint?.();
-    });
-    window.addEventListener("afterprint", () => {
-      routeController?.resumeAfterPrint?.();
-    });
-
-    render();
+      render();
     }
 
     function setViewport(vp) {
@@ -9099,15 +10458,7 @@
       document.body.classList.toggle("is-mobile-frame", state.viewport === "mobile");
       document.getElementById("btn-view-desktop").setAttribute("aria-pressed", String(state.viewport === "desktop"));
       document.getElementById("btn-view-mobile").setAttribute("aria-pressed", String(state.viewport === "mobile"));
-      window.addEventListener("beforeprint", () => {
-      root.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
-      routeController?.freezeForPrint?.();
-    });
-    window.addEventListener("afterprint", () => {
-      routeController?.resumeAfterPrint?.();
-    });
-
-    render();
+      render();
     }
 
     document.getElementById("btn-lang-en").addEventListener("click", () => setLang("en"));
@@ -9134,11 +10485,9 @@
     });
 
     window.addEventListener("beforeprint", () => {
-      root.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
-      routeController?.freezeForPrint?.();
-    });
-    window.addEventListener("afterprint", () => {
-      routeController?.resumeAfterPrint?.();
+      const pdfRoot = document.getElementById("pdf-brochure-root");
+      if (pdfRoot) pdfRoot.querySelectorAll("img").forEach((img) => { img.loading = "eager"; });
+      pdfLeafletMap?._refitForPrint?.();
     });
 
     render();
